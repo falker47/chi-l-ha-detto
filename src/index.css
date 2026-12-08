@@ -55,6 +55,20 @@
 }
 
 @layer components {
+  /* Griglia delle risposte (e animazioni che la sostituiscono): carte circa 3:4
+     finché c'è spazio, poi si accorciano invece di spingere la pagina sotto il bordo. */
+  .choice-grid {
+    width: 100%;
+    aspect-ratio: 3 / 4; /* 2 colonne × 2 righe */
+    min-height: 0;
+    max-height: 100%;
+  }
+  @media (min-width: 768px) {
+    .choice-grid {
+      aspect-ratio: 3 / 1; /* 4 colonne × 1 riga */
+    }
+  }
+
   .btn {
     @apply inline-flex items-center justify-center rounded-full border-0 px-5 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0;
   }
@@ -239,6 +253,13 @@
     button.w-65.h-32 {
       width: 16.25rem; /* 260px * 0.9 */
       height: 7.2rem;  /* 128px * 0.9 */
+    }
+  }
+
+  /* Telefono: bottoni modalità più bassi, così il menu sta tutto nella prima vista */
+  @media (max-width: 640px) {
+    button.w-65.h-32 {
+      height: 6rem;
     }
   }
   

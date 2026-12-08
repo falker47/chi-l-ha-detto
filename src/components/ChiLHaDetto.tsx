@@ -1067,7 +1067,7 @@ export default function ChiLHaDetto({
   return (
     <>
     <HeroImagePreloader>
-      <div className="relative min-h-screen optimize-mobile">
+      <div className="relative h-dvh optimize-mobile">
         {/* Background Image dinamico */}
         <div className="absolute inset-0">
           <img 
@@ -1081,9 +1081,9 @@ export default function ChiLHaDetto({
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
         
         {/* Content Layer */}
-        <div className="relative z-10 max-w-7xl mx-auto p-2 sm:p-4 md:p-6 lg:p-8">
+        <div className="relative z-10 max-w-7xl mx-auto h-full flex flex-col p-2 sm:p-4 md:p-6 lg:p-8">
                  {/* Header compatto ottimizzato - layout orizzontale su mobile */}
-         <div className="flex flex-row items-center justify-between mb-2 sm:mb-2 bg-black/40 backdrop-blur-md p-2 sm:p-3 rounded-xl shadow-2xl border border-white/20">
+         <div className="shrink-0 flex flex-row items-center justify-between bg-black/40 backdrop-blur-md p-1.5 sm:p-3 rounded-xl shadow-2xl border border-white/20">
            <h1 className="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight text-white text-left truncate flex-1 mr-2"
                style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1)' }}>
              Chi l'ha detto? — {gameMode === 'millionaire' ? 'Le fatiche di Ercole' : 'Aristeia di Achille'}
@@ -1120,7 +1120,7 @@ export default function ChiLHaDetto({
 
 
                  {/* Barra di progresso e timer responsive - compatta - layout orizzontale su mobile */}
-         <div className="mt-2 sm:mt-2 flex flex-row items-center justify-between gap-2 bg-black/20 backdrop-blur-sm p-2 rounded-lg border border-white/10">
+         <div className="shrink-0 mt-2 flex flex-row items-center justify-between gap-2 bg-black/20 backdrop-blur-sm p-1.5 sm:p-2 rounded-lg border border-white/10">
           <div className="text-xs sm:text-sm text-white font-semibold text-center sm:text-left drop-shadow-lg"
                style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
             {gameMode === 'millionaire' ? (
@@ -1268,16 +1268,16 @@ export default function ChiLHaDetto({
         </div>
 
                  {/* Container principale della domanda - compatto */}
-         <div className="mt-2 sm:mt-2 p-2 sm:p-3 bg-black/30 backdrop-blur-md rounded-xl shadow-2xl border border-white/20">
+         <div className="mt-2 min-h-0 flex flex-col p-2 sm:p-3 bg-black/30 backdrop-blur-md rounded-xl shadow-2xl border border-white/20">
                      {/* Citazione con font size responsive - compatto */}
-           <blockquote className="text-sm sm:text-base md:text-lg leading-relaxed font-serif text-white italic text-center sm:text-left drop-shadow-lg"
+           <blockquote className="shrink-0 text-sm sm:text-base md:text-lg leading-snug sm:leading-relaxed font-serif text-white italic text-center sm:text-left drop-shadow-lg"
                         style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1)' }}>
              "{current.quote}"
            </blockquote>
 
                                            {/* Bottoni degli aiuti con layout responsive e grafiche accattivanti - solo per Verso l'Olimpo - compatti */}
-            {gameMode === 'millionaire' && (
-              <div className="mt-2 sm:mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+            {gameMode === 'millionaire' && !revealed && (
+              <div className="shrink-0 mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
              <button
                onClick={use5050}
                disabled={used5050 || revealed || gameOver}
@@ -1346,28 +1346,28 @@ export default function ChiLHaDetto({
            )}
 
            {/* Visualizzazione degli hint con animazioni e stili migliorati */}
-           {hintRevealed && (
-             <div className="mt-2 animate-fadeIn">
-               <div className="px-4 py-3 rounded-xl bg-black/40 backdrop-blur-sm border-2 border-amber-400/50 shadow-2xl">
-                 <div className="flex items-center gap-2 mb-2">
-                   <span className="text-2xl drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.8))' }}>💡</span>
-                   <span className="font-bold text-amber-300 text-sm drop-shadow-lg">Hint Attivo</span>
-                 </div>
-                 <p className="text-white text-sm leading-relaxed drop-shadow-lg"
-                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>{current.hint_short}</p>
+           {hintRevealed && !revealed && (
+             <div className="shrink-0 mt-2 animate-fadeIn">
+               <div className="px-3 py-1.5 sm:py-2 rounded-xl bg-black/40 backdrop-blur-sm border-2 border-amber-400/50 shadow-2xl">
+                 <p className="text-white text-xs sm:text-sm leading-snug drop-shadow-lg"
+                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
+                   <span className="mr-1.5" style={{ filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.8))' }}>💡</span>
+                   <span className="font-bold text-amber-300 mr-1.5">Hint:</span>
+                   {current.hint_short}
+                 </p>
                </div>
              </div>
            )}
-           
-           {superHintRevealed && (
-             <div className="mt-2 animate-fadeIn">
-               <div className="px-4 py-3 rounded-xl bg-gradient-to-r from-green-900/60 to-emerald-800/60 backdrop-blur-sm border-2 border-green-400/50 shadow-2xl">
-                 <div className="flex items-center gap-2 mb-2">
-                   <span className="text-2xl drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.8))' }}>🚀</span>
-                   <span className="font-bold text-green-300 text-sm drop-shadow-lg">Super Hint Attivo</span>
-                 </div>
-                 <p className="text-white text-sm leading-relaxed drop-shadow-lg"
-                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>{current.hint_more}</p>
+
+           {superHintRevealed && !revealed && (
+             <div className="shrink-0 mt-2 animate-fadeIn">
+               <div className="px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-green-900/60 to-emerald-800/60 backdrop-blur-sm border-2 border-green-400/50 shadow-2xl">
+                 <p className="text-white text-xs sm:text-sm leading-snug drop-shadow-lg"
+                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
+                   <span className="mr-1.5" style={{ filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.8))' }}>🚀</span>
+                   <span className="font-bold text-green-300 mr-1.5">Super Hint:</span>
+                   {current.hint_more}
+                 </p>
                </div>
              </div>
            )}
@@ -1375,10 +1375,10 @@ export default function ChiLHaDetto({
 
 
                      {/* Container delle opzioni con grid responsive migliorato - compatto */}
-           <div className="mt-2 sm:mt-3 relative min-h-[350px]">
+           <div className="mt-2 sm:mt-3 relative min-h-0 flex flex-col">
             {/* FASE 1: Cards dei personaggi OPPURE Animazione Game Over */}
             {!gameOver && !revealed && !showGameOverAnimation && (
-                         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4 scale-80 sm:scale-100">
+                         <div className="choice-grid grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1 gap-2 sm:gap-3 md:gap-4">
               {mappedChoices.map((c, idx) => {
                 const isDisabled = disabledOptions.includes(idx);
                 const isWrongSelection = isDisabled && used2ndChance; // È l'opzione sbagliata selezionata
@@ -1387,7 +1387,7 @@ export default function ChiLHaDetto({
                     key={idx}
                     disabled={isDisabled}
                     onClick={() => onAnswer(idx)}
-                    className={`group overflow-hidden rounded-xl border transition shadow-lg aspect-[3/4] flex flex-col ${
+                    className={`group overflow-hidden rounded-xl border transition shadow-lg h-full min-h-0 flex flex-col ${
                       isWrongSelection 
                         ? 'border-red-500 bg-red-900/40 backdrop-blur-sm text-left opacity-70 cursor-not-allowed' 
                         : isDisabled 
@@ -1395,7 +1395,7 @@ export default function ChiLHaDetto({
                         : 'border-white/20 bg-black/20 backdrop-blur-sm text-left hover:shadow-2xl hover:border-white/40 hover:scale-105 hover:bg-black/30 transition-all duration-300'
                     }`}
                   >
-                    <div className="w-full overflow-hidden relative flex-grow">
+                    <div className="w-full min-h-0 overflow-hidden relative flex-grow">
                       <img
                         src={getPortrait(c.label)}
                         alt={c.label}
@@ -1425,7 +1425,7 @@ export default function ChiLHaDetto({
 
             {/* FASE 1.5: Animazione Game Over (sostituisce le cards quando si sbaglia) */}
             {!revealed && showGameOverAnimation && (
-              <div className="w-full h-full bg-gradient-to-br from-red-900/95 via-red-800/90 to-red-600/95 backdrop-blur-xl rounded-3xl border-2 border-red-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+              <div className="choice-grid w-full bg-gradient-to-br from-red-900/95 via-red-800/90 to-red-600/95 backdrop-blur-xl rounded-3xl border-2 border-red-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
                 {/* Particelle animate di sfondo rosse */}
                 <div className="absolute inset-0 overflow-hidden">
                   <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-red-300/60 rounded-full animate-ping" style={{ animationDelay: '0s' }}></div>
@@ -1471,7 +1471,7 @@ export default function ChiLHaDetto({
 
             {/* FASE 2: Animazione di scalata (risposta corretta) */}
             {!gameOver && revealed && selected !== null && mappedChoices[selected]?.isCorrect && showClimbingAnimation && (
-              <div className="w-full h-full bg-gradient-to-br from-purple-900/95 via-purple-800/90 to-purple-600/95 backdrop-blur-xl rounded-3xl border-2 border-purple-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+              <div className="choice-grid w-full bg-gradient-to-br from-purple-900/95 via-purple-800/90 to-purple-600/95 backdrop-blur-xl rounded-3xl border-2 border-purple-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
                 {/* Particelle animate di sfondo */}
                 <div className="absolute inset-0 overflow-hidden">
                   <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-purple-300/60 rounded-full animate-ping" style={{ animationDelay: '0s' }}></div>
@@ -1544,17 +1544,19 @@ export default function ChiLHaDetto({
 
             {/* FASE 4: Overlay della risposta con spiegazioni e bottoni (dopo l'animazione) */}
             {revealed && (selected !== null || isTimeoutGameOver || (gameMode === 'millionaire' && gameOver)) && !showClimbingAnimation && !showGameOverAnimation && (
-              <div className="w-full h-full bg-black/80 backdrop-blur-md rounded-2xl border-2 border-white/30 shadow-2xl flex items-center justify-center p-3 sm:p-6">
-                                 <div className="text-center max-w-xs sm:max-w-2xl w-full py-1 sm:py-2">
-                  <div className="mb-3 sm:mb-4">
+              <div className="w-full max-h-full min-h-0 flex flex-col bg-black/80 backdrop-blur-md rounded-2xl border-2 border-white/30 shadow-2xl">
+                {/* Spiegazione: testo lungo, scorre dentro il pannello; le azioni restano sempre visibili sotto */}
+                <div data-long-content className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 sm:px-6 sm:pt-5">
+                                 <div className="text-center max-w-2xl mx-auto w-full">
+                  <div className="mb-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
                     {isTimeoutGameOver ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 mb-2 drop-shadow-lg">⏰ Tempo Scaduto!</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">⏰ Tempo Scaduto!</div>
                     ) : (gameMode === 'millionaire' && gameOver) ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 mb-2 drop-shadow-lg">⏰ Tempo Scaduto!</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">⏰ Tempo Scaduto!</div>
                     ) : (selected !== null && mappedChoices[selected]?.isCorrect) ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-green-400 mb-2 drop-shadow-lg">✅ Corretto!</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-green-400 drop-shadow-lg">✅ Corretto!</div>
                     ) : (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 mb-2 drop-shadow-lg">❌ Errato.</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">❌ Errato.</div>
                     )}
                     <div className="text-base sm:text-lg text-white drop-shadow-lg"
                          style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
@@ -1587,18 +1589,23 @@ export default function ChiLHaDetto({
                       href={current.source_link}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3 sm:px-4 py-2 rounded-lg border border-white/30 bg-black/30 backdrop-blur-sm hover:bg-black/50 text-xs sm:text-sm font-medium transition-colors text-white text-center w-full sm:w-auto drop-shadow-lg"
+                      className="inline-flex items-center justify-center min-h-11 px-3 sm:px-4 py-1.5 rounded-lg border border-white/30 bg-black/30 backdrop-blur-sm hover:bg-black/50 text-xs sm:text-sm font-medium transition-colors text-white text-center w-full sm:w-auto drop-shadow-lg"
                       style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
                     >
                       📚 Fonte: {current.source_title}
                     </a>
                   </div>
+                                 </div>
+                </div>
 
+                {/* Esito e azioni: sempre visibili in fondo al pannello */}
+                <div className="shrink-0 px-3 pb-3 pt-2 sm:px-6 sm:pb-5 border-t border-white/10">
+                                 <div className="text-center max-w-2xl mx-auto w-full">
                                     {/* Statistiche finali per Battaglia di Achille quando si sbaglia o scade il tempo, e per Verso l'Olimpo quando si sbaglia o scade il tempo */}
-                  {(gameMode !== 'millionaire' && (isTimeoutGameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) || 
+                  {(gameMode !== 'millionaire' && (isTimeoutGameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ||
                    (gameMode === 'millionaire' && (gameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ? (
-                      <div className="mb-3 sm:mb-4 text-center">
-                        <div className="grid grid-cols-2 gap-3 mb-3">
+                      <div className="mb-2 sm:mb-3 text-center">
+                        <div className="grid grid-cols-2 gap-2 sm:gap-3">
                           <div className={`backdrop-blur-sm rounded-lg border-2 p-2 flex items-center justify-between ${
                             gameMode === 'millionaire' 
                               ? 'bg-gradient-to-r from-purple-900/60 to-blue-800/60 border-purple-400/50' 
@@ -1629,14 +1636,14 @@ export default function ChiLHaDetto({
                   ) : null}
 
                   {/* Bottoni di azione con layout responsive */}
-                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center">
+                  <div className="flex flex-row gap-2 sm:gap-3 justify-center items-stretch sm:items-center">
                                         {/* Bottoni diversi per modalità Verso l'Olimpo se si è sbagliato O se si è vinto, e per Battaglia di Achille se si è sbagliato O se è scaduto il tempo */}
                     {(gameMode === 'millionaire' && (gameOver || (selected !== null && (!mappedChoices[selected]?.isCorrect || (mappedChoices[selected]?.isCorrect && i === getQuestionsPerGame(currentTheme, gameMode) - 1))))) || 
                      (gameMode !== 'millionaire' && (isTimeoutGameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ? (
                       <>
                         <button 
                           onClick={onBackToMenu} 
-                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold hover:from-red-600 hover:to-red-700 transition-colors shadow-lg text-sm sm:text-base w-full sm:w-auto drop-shadow-lg"
+                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold hover:from-red-600 hover:to-red-700 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
                           style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
                         >
                           🏠 Torna al Menu
@@ -1746,7 +1753,7 @@ export default function ChiLHaDetto({
                               }
                             }
                           }} 
-                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold hover:from-purple-600 hover:to-purple-700 transition-colors shadow-lg text-sm sm:text-base w-full sm:w-auto drop-shadow-lg"
+                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold hover:from-purple-600 hover:to-purple-700 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
                           style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
                         >
                           🔄 Nuova Partita
@@ -1755,7 +1762,7 @@ export default function ChiLHaDetto({
                     ) : (
                       <button 
                         onClick={next} 
-                        className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold hover:from-amber-600 hover:to-orange-600 transition-colors shadow-lg text-sm sm:text-base w-full sm:w-auto drop-shadow-lg"
+                        className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold hover:from-amber-600 hover:to-orange-600 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
                         style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
                       >
                         {gameMode === 'millionaire' 
@@ -1765,6 +1772,7 @@ export default function ChiLHaDetto({
                       </button>
                     )}
                   </div>
+                </div>
                 </div>
               </div>
             )}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import ChiLHaDetto from "./components/ChiLHaDetto";
 import Leaderboard from "./components/Leaderboard";
 
@@ -311,7 +311,7 @@ function MainMenu({
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-dvh flex flex-col overflow-hidden">
       {/* Background Image dinamico */}
       <div className="absolute inset-0">
         <img 
@@ -340,7 +340,7 @@ function MainMenu({
       <div className="absolute bottom-20 right-20 w-40 h-40 bg-white/5 rounded-full blur-xl animate-pulse delay-1000"></div>
       
       {/* Content Layer */}
-      <div className="relative z-10 flex flex-col items-center justify-start pt-8 sm:justify-center min-h-screen text-white p-4 sm:p-6 md:p-8 pb-16">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-white p-4 sm:p-6 md:p-8">
         <div className="text-center max-w-7xl mx-auto scale-96 sm:scale-100">
                      <div className="relative mb-3 sm:mb-6">
              <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-white drop-shadow-2xl relative z-10" 
@@ -355,7 +355,7 @@ function MainMenu({
              </h1>
            </div>
            
-           <div className="relative mb-8">
+           <div className="relative mb-5 sm:mb-8">
             <p className="text-xs sm:text-xs md:text-sm text-center max-w-3xl leading-relaxed text-white font-medium relative z-10 px-3"
                style={{ 
                  textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1), 0 0 15px rgba(0, 0, 0, 0.7)' 
@@ -367,7 +367,7 @@ function MainMenu({
           </div>
           
                                          {/* Toggle per contenuti sensibili e Tutorial - Design accattivante */}
-           <div className="mb-6 flex flex-row items-center justify-center gap-2 sm:gap-3">
+           <div className="mb-4 sm:mb-6 flex flex-row items-center justify-center gap-2 sm:gap-3">
             {/* Container bottoni Top 5, Contenuti Sensibili e Tutorial */}
             <div className="flex flex-row items-center justify-center gap-1 sm:gap-3">
               {/* Bottone Leaderboard */}
@@ -436,7 +436,7 @@ function MainMenu({
 
                      {/* Selezione Modalità di Gioco - PRINCIPALE */}
            <div className="mb-4 flex items-center justify-center gap-4">
-                         <div className="flex flex-col items-center space-y-3 bg-gradient-to-b from-black/50 to-black/40 backdrop-blur-lg rounded-3xl px-6 py-5 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                         <div className="flex flex-col items-center space-y-3 bg-gradient-to-b from-black/50 to-black/40 backdrop-blur-lg rounded-3xl px-4 py-4 sm:px-6 sm:py-5 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-transform duration-300">
               
                                                                                      <div className="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-3">
                                     <button
@@ -599,7 +599,7 @@ function MainMenu({
                                                                                                                                                                                <button
                 onClick={() => onStartGame(getBackgroundImage())}
                 disabled={!gameMode}
-                className={`group font-bold py-4 px-14 rounded-full shadow-2xl transition-all duration-300 transform text-xl border-2 relative overflow-hidden backdrop-blur-sm ${
+                className={`group font-bold py-3 sm:py-4 px-14 rounded-full shadow-2xl transition-all duration-300 transform text-lg sm:text-xl border-2 relative overflow-hidden backdrop-blur-sm ${
                   getStartButtonColors().base
                 }`}
               >
@@ -625,7 +625,7 @@ function MainMenu({
       </div>
       
       {/* Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 bg-black py-3 z-50">
+      <footer className="relative z-10 bg-black py-3">
         <div className="text-center">
           <a 
             href="https://falker47.github.io/" 
@@ -641,48 +641,76 @@ function MainMenu({
   );
 }
 
+// Schede del tutorial: ogni scheda sta nella prima vista, anche sul telefono
+const TUTORIAL_TABS = [
+  { id: 'gioco', label: 'Come si gioca' },
+  { id: 'modalita', label: 'Modalità' },
+  { id: 'aiuti', label: 'Aiuti e punti' },
+  { id: 'classifica', label: 'Classifica' },
+] as const;
+type TutorialTab = typeof TUTORIAL_TABS[number]['id'];
+
 function TutorialScreen({ onBackToMenu }: { onBackToMenu: () => void }) {
+  const [activeTab, setActiveTab] = useState<TutorialTab>('gioco');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
   // Determina l'immagine di background per il tutorial
   const getTutorialBackgroundImage = () => {
     const isMobile = window.innerWidth < 768; // Breakpoint sm di Tailwind
     return isMobile ? 'images/hero-bg-mobile.png' : 'images/hero-bg.png';
   };
 
+  // Frecce, Home e Fine spostano la scheda attiva (pattern ARIA "tabs")
+  const onTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = TUTORIAL_TABS.length - 1;
+    const next =
+      event.key === 'ArrowRight' ? (index === last ? 0 : index + 1) :
+      event.key === 'ArrowLeft' ? (index === 0 ? last : index - 1) :
+      event.key === 'Home' ? 0 :
+      event.key === 'End' ? last : null;
+    if (next === null) return;
+    event.preventDefault();
+    setActiveTab(TUTORIAL_TABS[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4">
+    <div className="min-h-dvh relative flex flex-col">
       {/* Background image */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={getTutorialBackgroundImage()} 
-          alt="Background" 
+        <img
+          src={getTutorialBackgroundImage()}
+          alt="Background"
           className="w-full h-full object-cover"
         />
         {/* Overlay scuro per migliorare la leggibilità */}
         <div className="absolute inset-0 bg-black/60"></div>
       </div>
-      <div className="max-w-4xl w-full relative z-10 pb-16">
+      <div className="relative z-10 flex-1 flex items-center justify-center p-4">
+      <div className="max-w-4xl w-full">
         {/* Header con bottone torna al menu */}
-        <div className="mb-8 flex items-center justify-between">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg"
+        <div className="mb-3 sm:mb-4 flex items-center justify-between">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white drop-shadow-lg"
               style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)' }}>
             Tutorial
           </h1>
-          
+
           {/* Bottone Torna al Menu - identico a quello nella schermata di gioco */}
           <button
             onClick={onBackToMenu}
+            aria-label="Esci"
             className="group relative px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white border border-slate-500/30 shadow-lg hover:shadow-xl backdrop-blur-sm"
           >
             <div className="flex items-center justify-center gap-2">
               {/* Freccia curva che torna indietro */}
               <div className="w-4 h-4 sm:w-5 sm:h-5 relative flex items-center justify-center">
-                <svg 
-                  className="w-full h-full text-white/90 group-hover:text-white transition-colors duration-300" 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
+                <svg
+                  className="w-full h-full text-white/90 group-hover:text-white transition-colors duration-300"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 >
                   <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -690,206 +718,227 @@ function TutorialScreen({ onBackToMenu }: { onBackToMenu: () => void }) {
               </div>
               <span className="hidden sm:inline font-medium">Esci</span>
             </div>
-            
+
             {/* Effetto hover */}
             <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-white/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </button>
         </div>
 
         {/* Contenuto del tutorial */}
-        <div className="bg-black/80 backdrop-blur-sm rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/30">
-          <div className="space-y-4">
-            <div className="text-center mb-6">
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-3 drop-shadow-lg"
-                  style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)' }}>
-                Benvenuto in "Chi l'ha detto?"
-              </h2>
-              <p className="text-sm md:text-base text-white/90 drop-shadow-lg"
-                 style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                Scegli il tuo tema e diventa un maestro delle citazioni!
-              </p>
-            </div>
+        <div className="bg-black/80 backdrop-blur-sm rounded-3xl p-3 sm:p-5 shadow-2xl border border-white/30">
+          {/* Schede */}
+          <div role="tablist" aria-label="Sezioni del tutorial" className="grid grid-cols-4 gap-1 p-1 mb-3 sm:mb-4 bg-white/10 rounded-xl">
+            {TUTORIAL_TABS.map((tab, index) => (
+              <button
+                key={tab.id}
+                ref={(el) => { tabRefs.current[index] = el; }}
+                id={`tutorial-tab-${tab.id}`}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls="tutorial-panel"
+                tabIndex={activeTab === tab.id ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => onTabKeyDown(event, index)}
+                className={`min-h-11 px-1 rounded-lg text-xs sm:text-sm font-semibold leading-tight transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  activeTab === tab.id
+                    ? 'bg-white text-slate-900 shadow-lg'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-            {/* Come giocare */}
-            <div className="bg-gradient-to-r from-green-900/60 to-emerald-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-green-400/50">
-              <h3 className="text-sm md:text-lg font-bold text-green-200 mb-3 flex items-center gap-2">
-                🎯 Come Giocare
-              </h3>
-              <div className="grid md:grid-cols-2 gap-3 text-xs md:text-sm text-green-100">
-                <div>
-                  <h4 className="font-bold mb-1">📖 Leggi la Citazione</h4>
-                  <p className="text-xs">Ogni domanda presenta una citazione storica famosa</p>
+          <div id="tutorial-panel" role="tabpanel" aria-labelledby={`tutorial-tab-${activeTab}`} className="space-y-3 sm:space-y-4">
+            {activeTab === 'gioco' && (
+              <>
+                {/* Come giocare */}
+                <div className="bg-gradient-to-r from-green-900/60 to-emerald-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-green-400/50">
+                  <h3 className="text-sm md:text-lg font-bold text-green-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    🎯 Come Giocare
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 text-xs md:text-sm text-green-100">
+                    <div>
+                      <h4 className="font-bold mb-1">📖 Leggi la Citazione</h4>
+                      <p className="text-xs">Ogni domanda presenta una citazione storica famosa</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🤔 Scegli l'Autore</h4>
+                      <p className="text-xs">Indovina fra 4 opzioni l'autore della citazione</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">⏰ Attenzione al Tempo</h4>
+                      <p className="text-xs">Hai 60s (Eracle) o 45s (Achille) per rispondere!</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">📚 Impara la Storia</h4>
+                      <p className="text-xs">Scopri il contesto e approfondisci con le fonti allegate!</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold mb-1">🤔 Scegli l'Autore</h4>
-                  <p className="text-xs">Indovina fra 4 opzioni l'autore della citazione</p>
+
+                {/* Temi Disponibili */}
+                <div className="bg-gradient-to-r from-yellow-900/60 to-amber-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-yellow-400/50">
+                  <h3 className="text-sm md:text-lg font-bold text-yellow-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    🌟 Temi Disponibili
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 text-xs md:text-sm text-yellow-100">
+                    <div>
+                      <h4 className="font-bold mb-1">🏛️ Classica</h4>
+                      <p className="text-xs">Eracle (12 livelli) + Achille (infinito)</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🎬 Intrattenimento</h4>
+                      <p className="text-xs">Hollywood (12 livelli) + Superstar (infinito)</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🗑️ Trash</h4>
+                      <p className="text-xs">Viral (12 livelli) + Memelord (infinito)</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🌟 Mista</h4>
+                      <p className="text-xs">Gran Sapiarca (15 livelli) + Il Supremo (infinito)</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold mb-1">⏰ Attenzione al Tempo</h4>
-                  <p className="text-xs">Hai 60s (Eracle) o 45s (Achille) per rispondere!</p>
+              </>
+            )}
+
+            {activeTab === 'modalita' && (
+              <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+                {/* Modalità Fatiche */}
+                <div className="bg-gradient-to-br from-purple-900/60 to-blue-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-purple-400/50">
+                  <h3 className="text-sm md:text-base font-bold text-purple-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    🏔️ Modalità Livelli
+                  </h3>
+                  <ul className="space-y-2 text-xs text-purple-100">
+                    <li className="flex items-start gap-2">
+                      <span className="text-purple-300 font-bold">•</span>
+                      <span>12-15 domande progressive (15 solo per Gran Sapiarca)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-purple-300 font-bold">•</span>
+                      <span>4 aiuti: 50/50, Hint, Super Hint, 2nd Chance</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-purple-300 font-bold">•</span>
+                      <span>Un errore = game over (tranne con 2nd Chance)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-purple-300 font-bold">•</span>
+                      <span>Obiettivo: Completare tutte i livelli</span>
+                    </li>
+                  </ul>
                 </div>
-                <div>
-                  <h4 className="font-bold mb-1">📚 Impara la Storia</h4>
-                  <p className="text-xs">Scopri il contesto e approfondisci con le fonti allegate!</p>
+
+                {/* Modalità Infinita */}
+                <div className="bg-gradient-to-br from-orange-900/60 to-red-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-orange-400/50">
+                  <h3 className="text-sm md:text-base font-bold text-orange-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    ⚔️ Modalità Infinita
+                  </h3>
+                  <ul className="space-y-2 text-xs text-orange-100">
+                    <li className="flex items-start gap-2">
+                      <span className="text-orange-300 font-bold">•</span>
+                      <span>Partita infinita senza aiuti</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-orange-300 font-bold">•</span>
+                      <span>Difficoltà progressiva automatica</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-orange-300 font-bold">•</span>
+                      <span>Sistema di streak per tracciare i successi</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-orange-300 font-bold">•</span>
+                      <span>Obiettivo: Resistere il più a lungo possibile</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Temi Disponibili */}
-            <div className="bg-gradient-to-r from-yellow-900/60 to-amber-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-yellow-400/50">
-              <h3 className="text-sm md:text-lg font-bold text-yellow-200 mb-3 flex items-center gap-2">
-                🌟 Temi Disponibili
-              </h3>
-              <div className="grid md:grid-cols-2 gap-3 text-xs md:text-sm text-yellow-100">
-                <div>
-                  <h4 className="font-bold mb-1">🏛️ Classica</h4>
-                  <p className="text-xs">Eracle (12 livelli) + Achille (infinito)</p>
+            {activeTab === 'aiuti' && (
+              <>
+                {/* Aiuti Disponibili */}
+                <div className="bg-gradient-to-r from-cyan-900/60 to-teal-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-cyan-400/50">
+                  <h3 className="text-sm md:text-lg font-bold text-cyan-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    🛠️ Aiuti Disponibili (Solo Modalità Fatiche)
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 text-xs md:text-sm text-cyan-100">
+                    <div>
+                      <h4 className="font-bold mb-1">🎯 50/50</h4>
+                      <p className="text-xs">Elimina 2 risposte sbagliate</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">💡 Hint</h4>
+                      <p className="text-xs">Suggerimento breve sull'autore</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🔍 Super Hint</h4>
+                      <p className="text-xs">Suggerimento dettagliato</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1">🔄 2nd Chance</h4>
+                      <p className="text-xs">Seconda possibilità dopo un errore</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold mb-1">🎬 Intrattenimento</h4>
-                  <p className="text-xs">Hollywood (12 livelli) + Superstar (infinito)</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1">🗑️ Trash</h4>
-                  <p className="text-xs">Viral (12 livelli) + Memelord (infinito)</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1">🌟 Mista</h4>
-                  <p className="text-xs">Gran Sapiarca (15 livelli) + Il Supremo (infinito)</p>
-                </div>
-              </div>
-            </div>
 
-            <div className="grid md:grid-cols-2 gap-4">
-              {/* Modalità Fatiche */}
-              <div className="bg-gradient-to-br from-purple-900/60 to-blue-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-purple-400/50">
-                <h3 className="text-xs md:text-base font-bold text-purple-200 mb-3 flex items-center gap-2">
-                  🏔️ Modalità Livelli
+                {/* Sistema di Punteggio */}
+                <div className="bg-gradient-to-r from-blue-900/60 to-indigo-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-blue-400/50">
+                  <h3 className="text-sm md:text-lg font-bold text-blue-200 mb-2 sm:mb-3 flex items-center gap-2">
+                    🏆 Sistema di Punteggio
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-2 sm:gap-3 text-xs md:text-sm text-blue-100">
+                    <div>
+                      <h4 className="font-bold mb-1 text-purple-200">🏔️ Modalità Fatiche</h4>
+                      <p className="text-xs mb-1">Punti base: 100 × moltiplicatore livello × moltiplicatore tempo</p>
+                      <p className="text-xs">Bonus finale: +50% per ogni aiuto non utilizzato</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold mb-1 text-orange-200">⚔️ Modalità Infinita</h4>
+                      <p className="text-xs mb-1">Punti base: 50 × difficoltà × velocità di risposta</p>
+                      <p className="text-xs">Moltiplicatore streak: cresce con i successi consecutivi</p>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+
+            {activeTab === 'classifica' && (
+              <div className="bg-gradient-to-r from-violet-900/60 to-purple-800/60 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border-2 border-violet-400/50">
+                <h3 className="text-sm md:text-lg font-bold text-violet-200 mb-2 sm:mb-3 flex items-center gap-2">
+                  🏅 Classifica Top 5
                 </h3>
-                <ul className="space-y-2 text-xs md:text-xs text-purple-100">
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-300 font-bold">•</span>
-                    <span>12-15 domande progressive (15 solo per Gran Sapiarca)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-300 font-bold">•</span>
-                    <span>4 aiuti: 50/50, Hint, Super Hint, 2nd Chance</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-300 font-bold">•</span>
-                    <span>Un errore = game over (tranne con 2nd Chance)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-300 font-bold">•</span>
-                    <span>Obiettivo: Completare tutte i livelli</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Modalità Infinita */}
-              <div className="bg-gradient-to-br from-orange-900/60 to-red-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-orange-400/50">
-                <h3 className="text-xs md:text-base font-bold text-orange-200 mb-3 flex items-center gap-2">
-                  ⚔️ Modalità Infinita
-                </h3>
-                <ul className="space-y-2 text-xs md:text-xs text-orange-100">
-                  <li className="flex items-start gap-2">
-                    <span className="text-orange-300 font-bold">•</span>
-                    <span>Partita infinita senza aiuti</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-orange-300 font-bold">•</span>
-                    <span>Difficoltà progressiva automatica</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-orange-300 font-bold">•</span>
-                    <span>Sistema di streak per tracciare i successi</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-orange-300 font-bold">•</span>
-                    <span>Obiettivo: Resistere il più a lungo possibile</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Aiuti Disponibili */}
-            <div className="bg-gradient-to-r from-cyan-900/60 to-teal-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-cyan-400/50">
-              <h3 className="text-sm md:text-lg font-bold text-cyan-200 mb-3 flex items-center gap-2">
-                🛠️ Aiuti Disponibili (Solo Modalità Fatiche)
-              </h3>
-              <div className="grid md:grid-cols-2 gap-3 text-xs md:text-sm text-cyan-100">
-                <div>
-                  <h4 className="font-bold mb-1">🎯 50/50</h4>
-                  <p className="text-xs">Elimina 2 risposte sbagliate</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1">💡 Hint</h4>
-                  <p className="text-xs">Suggerimento breve sull'autore</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1">🔍 Super Hint</h4>
-                  <p className="text-xs">Suggerimento dettagliato</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1">🔄 2nd Chance</h4>
-                  <p className="text-xs">Seconda possibilità dopo un errore</p>
+                <div className="text-xs md:text-sm text-violet-100">
+                  <p className="mb-2">Ogni modalità ha la sua classifica separata:</p>
+                  <ul className="space-y-1">
+                    <li className="flex items-start gap-2">
+                      <span className="text-violet-300 font-bold">•</span>
+                      <span><strong>Eracle:</strong> Ordinata per fatiche superate, poi per punteggio</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-violet-300 font-bold">•</span>
+                      <span><strong>Achille:</strong> Ordinata per streak raggiunta, poi per punteggio</span>
+                    </li>
+                  </ul>
+                  <p className="mt-2 text-xs">Se entri nella Top 5, potrai salvare il tuo record!</p>
                 </div>
               </div>
-            </div>
-
-            {/* Sistema di Punteggio */}
-            <div className="bg-gradient-to-r from-blue-900/60 to-indigo-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-blue-400/50">
-              <h3 className="text-sm md:text-lg font-bold text-blue-200 mb-3 flex items-center gap-2">
-                🏆 Sistema di Punteggio
-              </h3>
-              <div className="grid md:grid-cols-2 gap-3 text-xs md:text-sm text-blue-100">
-                <div>
-                  <h4 className="font-bold mb-1 text-purple-200">🏔️ Modalità Fatiche</h4>
-                  <p className="text-xs mb-1">Punti base: 100 × moltiplicatore livello × moltiplicatore tempo</p>
-                  <p className="text-xs">Bonus finale: +50% per ogni aiuto non utilizzato</p>
-                </div>
-                <div>
-                  <h4 className="font-bold mb-1 text-orange-200">⚔️ Modalità Infinita</h4>
-                  <p className="text-xs mb-1">Punti base: 50 × difficoltà × velocità di risposta</p>
-                  <p className="text-xs">Moltiplicatore streak: cresce con i successi consecutivi</p>
-                </div>
-              </div>
-            </div>
-
-            
-
-            {/* Leaderboard */}
-            <div className="bg-gradient-to-r from-violet-900/60 to-purple-800/60 backdrop-blur-sm rounded-2xl p-4 border-2 border-violet-400/50">
-              <h3 className="text-sm md:text-lg font-bold text-violet-200 mb-3 flex items-center gap-2">
-                🏅 Classifica Top 5
-              </h3>
-              <div className="text-xs md:text-sm text-violet-100">
-                <p className="mb-2">Ogni modalità ha la sua classifica separata:</p>
-                <ul className="space-y-1">
-                  <li className="flex items-start gap-2">
-                    <span className="text-violet-300 font-bold">•</span>
-                    <span><strong>Eracle:</strong> Ordinata per fatiche superate, poi per punteggio</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-violet-300 font-bold">•</span>
-                    <span><strong>Achille:</strong> Ordinata per streak raggiunta, poi per punteggio</span>
-                  </li>
-                </ul>
-                <p className="mt-2 text-xs">Se entri nella Top 5, potrai salvare il tuo record!</p>
-              </div>
-            </div>
-
-
+            )}
           </div>
         </div>
       </div>
-      
+      </div>
+
       {/* Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 bg-black py-3 z-50">
+      <footer className="relative z-10 bg-black py-3">
         <div className="text-center">
-          <a 
-            href="https://falker47.github.io/" 
-            target="_blank" 
+          <a
+            href="https://falker47.github.io/"
+            target="_blank"
             rel="noopener noreferrer"
             className="text-gray-300 hover:text-amber-300 transition-colors duration-300 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-black rounded-sm px-1 py-0.5 active:scale-95 transform transition-transform duration-150 text-sm"
           >

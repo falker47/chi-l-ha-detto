@@ -570,24 +570,24 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
             <h3 className={`${isEracleMode ? 'text-purple-200' : 'text-green-200'} font-bold mb-2 flex items-center gap-2 text-sm`}>
               🎉 Sei nella Top 5!
             </h3>
-            <p className={`${isEracleMode ? 'text-purple-100' : 'text-green-100'} text-xs mb-3`}>
+            <p className={`${isEracleMode ? 'text-purple-100' : 'text-green-100'} text-xs mb-2 sm:mb-3`}>
               Inserisci il tuo nome per confermare il record:
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-row gap-2">
               <input
                 type="text"
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
                 placeholder="Il tuo nome..."
-                className={`w-full sm:flex-1 px-3 py-2 bg-black/40 border ${isEracleMode ? 'border-purple-400/30 focus:border-purple-400' : 'border-green-400/30 focus:border-green-400'} rounded-lg text-white placeholder-gray-400 focus:outline-none text-sm`}
+                className={`flex-1 min-w-0 px-3 py-2 bg-black/40 border ${isEracleMode ? 'border-purple-400/30 focus:border-purple-400' : 'border-green-400/30 focus:border-green-400'} rounded-lg text-white placeholder-gray-400 focus:outline-none text-sm`}
                 maxLength={20}
                 onKeyPress={(e) => e.key === 'Enter' && handleSaveRecord()}
               />
               <button
                 onClick={handleSaveRecord}
                 disabled={!playerName.trim() || saving}
-                className={`w-full sm:w-auto px-4 py-2 ${isEracleMode ? 'bg-purple-600 hover:bg-purple-700' : 'bg-green-600 hover:bg-green-700'} disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors duration-200 text-sm`}
+                className={`shrink-0 px-4 py-2 ${isEracleMode ? 'bg-purple-600 hover:bg-purple-700' : 'bg-green-600 hover:bg-green-700'} disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors duration-200 text-sm`}
               >
                 {saving ? 'Salvando...' : 'Conferma'}
               </button>
@@ -616,7 +616,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
               return (
                 <div
                   key={entry.id}
-                  className={`flex items-center justify-between p-3 rounded-xl border-2 transition-all duration-200 ${
+                  className={`flex items-center justify-between px-3 py-2 sm:p-3 rounded-xl border-2 transition-all duration-200 ${
                     isTemporary
                       ? 'bg-gradient-to-r from-green-600/60 to-emerald-600/60 border-green-400/70 shadow-xl animate-pulse'
                       : getPositionColors(index)
