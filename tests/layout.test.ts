@@ -80,6 +80,22 @@ const VIOLATIONS = `(() => { ${HELPERS}
   return out;
 })()`;
 
+// Nella home l'illustrazione si vede in tutta la sua larghezza e nessuna scritta di temi e modalità resta tagliata.
+const HOME = `(() => {
+  const out = [];
+  const art = [...document.querySelectorAll('.home .poster-art img')].pop();
+  const seen = (art.clientWidth / art.clientHeight) / (art.naturalWidth / art.naturalHeight);
+  if (!(seen > 0.95)) out.push('illustrazione tagliata di lato: se ne vede il ' + Math.round(seen * 100) + '%');
+  for (const el of document.querySelectorAll('.theme, .mode-text')) {
+    const box = el.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    if (r.right > box.right + 1 || r.bottom > box.bottom + 1) out.push('scritta tagliata: ' + el.textContent);
+  }
+  return out;
+})()`;
+
 const js = JSON.stringify;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -131,6 +147,11 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     await check('menu');
     await click('button', 'Eracle');
     await check('menu, modalità scelta');
+    for (const theme of ['Trash', 'Mista', 'Intrattenimento', 'Classica']) {
+      await click('button', `^${theme}$`);
+      await check(`menu, tema ${theme}`);
+      for (const v of await page.evaluate<string[]>(HOME)) failures.push(`${where} menu, tema ${theme}: ${v}`);
+    }
     await click('button', 'Tutorial');
     await shows('^Tutorial$');
     const tabs = await page.evaluate<number>(`document.querySelectorAll('[role="tab"]').length`);
