@@ -90,7 +90,7 @@ function MainMenu({ gameMode, setGameMode, currentTheme, setCurrentTheme, onStar
                 <span className="mode-art"><img src={modeArt(currentTheme, toMode(mode))} alt="" /></span>
                 <span className="mode-text">
                   <span className="text-lg font-semibold leading-6 md:text-[22px] md:leading-7">{text.name}</span>
-                  <span className="text-balance text-xs text-soft md:text-sm">{text.tagline}</span>
+                  <span className="text-balance text-xs text-soft md:text-sm xl:text-xs">{text.tagline}</span>
                 </span>
               </button>
             );

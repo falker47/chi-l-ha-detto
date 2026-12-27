@@ -44,19 +44,20 @@
 
   /* Home: l'illustrazione è una fascia larga quanto lo schermo, così nessun soggetto resta tagliato di lato;
      il titolo del manifesto sta a cavallo del bordo, sotto ci sono temi e modalità con le loro illustrazioni. */
-  .home { grid-template-rows: minmax(120px, 30fr) minmax(min-content, 70fr); }
+  .home { grid-template-rows: minmax(110px, 1fr) minmax(min-content, 70dvh); }
   .home .poster-art img { object-position: 50% var(--top); }
   .console { @apply gap-2; padding-top: calc(var(--title) * 0.1 + 6px); --title: min(82vw, 330px); }
   .console-title { @apply absolute left-1/2 top-0; width: var(--title); transform: translate(-50%, -42%); }
-  .themes { @apply grid grid-cols-2 gap-1.5; }
+  /* Il font è quello di sistema: ogni colonna si allarga se la sua scritta è più lunga della parte che le spetta. */
+  .themes { @apply grid gap-1.5; grid-template-columns: repeat(var(--columns, 2), minmax(min-content, 1fr)); }
   .theme, .mode { @apply overflow-hidden rounded-xl bg-raised text-left ring-1 ring-inset ring-line transition-colors; position: relative; }
   .theme { @apply flex h-10 items-center gap-2.5 rounded-[10px] pr-2 text-soft; }
-  .theme img { @apply h-full w-11 object-cover; }
+  .theme img { @apply h-full w-11 shrink-0 object-cover; }
   .modes { @apply grid min-h-0 flex-1 grid-cols-2 gap-2; }
   .mode { @apply flex flex-col; }
   .mode-art { @apply relative min-h-16 flex-1 self-stretch overflow-hidden; }
   .mode-art img { @apply absolute inset-0 h-full w-full object-cover transition-transform duration-300; object-position: 50% 25%; }
-  .mode-text { @apply flex flex-col gap-0.5 p-3 pt-2; }
+  .mode-text { @apply flex flex-col gap-0.5 p-3 pt-2; overflow-wrap: anywhere; }
   .theme::after, .mode::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--ring, transparent); }
   .theme[aria-pressed="true"] { @apply font-semibold text-cream; }
   .theme[aria-pressed="true"], .mode[aria-pressed="true"] { --ring: theme("colors.gold"); }
@@ -102,9 +103,9 @@
 
   @media (min-width: 768px) {
     .poster-panel { @apply px-16 pt-8; }
-    .home { grid-template-rows: minmax(120px, 42fr) minmax(min-content, 58fr); }
+    .home { grid-template-rows: minmax(120px, 1fr) minmax(min-content, 58dvh); }
     .console { @apply gap-3; padding-top: calc(var(--title) * 0.1 + 14px); --title: 520px; }
-    .themes { @apply grid-cols-4 gap-2; }
+    .themes { @apply gap-2; --columns: 4; }
     .theme { @apply h-12 gap-2 pr-1 text-[13px]; }
     .theme img { @apply w-9; }
     .modes { @apply gap-3; }
@@ -138,7 +139,7 @@
       grid-template: 44px clamp(136px, calc(100vh - 43vw - 90px), 190px) / 320px minmax(0, 1fr) 320px; row-gap: clamp(8px, 2vh, 20px);
     }
     .console-links { grid-area: 1 / 1 / 2 / -1; }
-    .themes { @apply grid-cols-2; }
+    .themes { --columns: 2; }
     .theme { @apply h-auto pl-1.5; }
     .theme img { @apply h-9 rounded-md; }
     .start p { @apply text-sm; }
@@ -154,7 +155,7 @@
   @media (min-width: 1280px) {
     .mode { @apply flex-row-reverse; }
     .mode-art { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
-    .mode-text { @apply w-[56%] justify-center py-4 pl-3.5 pr-0; }
+    .mode-text { @apply w-[58%] justify-center py-4 pl-3.5 pr-0; }
   }
 
   @container (max-height: 230px) {
