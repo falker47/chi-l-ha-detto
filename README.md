@@ -172,7 +172,7 @@ npm run build
 
 `npm test` exercises the leaderboard implementation using PostgreSQL-compatible PGlite tests. Coverage includes the eight theme/mode combinations, ranking, submission validation, updates, historical-schema compatibility, API error handling, and local cache behavior.
 
-`npm run validate` checks the structure and selected consistency rules of **`src/data/quotes.json` only**. It does not currently validate the entertainment and trash datasets. It also does not check whether quotations are historically authentic or independently confirm their source references.
+`npm run validate` checks the structure and selected consistency rules of all three datasets. It also rejects hints that contain words of the answer or of the quotation; entries not yet reviewed are listed in [`scripts/hint-da-rivedere.json`](scripts/hint-da-rivedere.json), and that list may only shrink. It does not check whether quotations are historically authentic or independently confirm their source references.
 
 The tests do not replace production database verification, real multi-connection concurrency tests, or end-to-end browser gameplay tests.
 

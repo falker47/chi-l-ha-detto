@@ -34,7 +34,17 @@ Apri `src/data/quotes.json` e aggiungi nuovi elementi seguendo questo schema:
 - **`spiciness`**: 0 (classico), 1 (misto), 2 (controverso)
 - **`sensitive`**: `true` solo per contenuti storici sensibili
 
-### 3. Validazione
+### 3. Come si scrivono fonti, hint e spiegazioni
+- **Fonte**: ogni affermazione sta in una pagina aperta e letta. Quello che non trova conferma si toglie. `source_link` porta alla pagina che contiene la frase, non a una voce generica.
+- **`context`**: racconta un fatto (chi, dove, quando, un dettaglio che resta), entro circa 300 caratteri. Niente parafrasi della citazione, niente «sviluppò una filosofia…».
+- **`ambiguity_note`**: dice cosa è incerto o cosa si cita male. Non elenca le opzioni.
+- **`hint_short`** dà epoca o luogo, **`hint_more`** un fatto sulla persona o sulla scena. Mai parole della risposta o della citazione.
+- **Film**: la battuta è quella del doppiaggio italiano, parola per parola.
+- Modelli già rivisti: q22, q40, q58, q80, q101, q104, q106, q146, e2, e6, e71, t1.
+
+### 4. Validazione
+Le schede non ancora riviste stanno in `scripts/hint-da-rivedere.json`: quando ne sistemi una, togli il suo ID.
+
 Dopo aver aggiunto domande, esegui:
 ```bash
 npm run validate

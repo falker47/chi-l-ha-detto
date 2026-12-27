@@ -575,9 +575,9 @@
       "Adolf Hitler"
     ],
     "correctIndex": 0,
-    "year_or_period": "I sec. d.C.",
-    "source_title": "Lettere a Lucilio (I sec. d.C.)",
-    "source_link": "https://it.wikipedia.org/wiki/Epistulae_morales_ad_Lucilium",
+    "year_or_period": "62-65 d.C.",
+    "source_title": "Lettere a Lucilio, 104, 26",
+    "source_link": "https://it.wikiquote.org/wiki/Lucio_Anneo_Seneca",
     "tags": [
       "stoicismo",
       "etica",
@@ -585,11 +585,11 @@
     ],
     "difficulty": 5,
     "spiciness": 0,
-    "hint_short": "Filosofia romana del I secolo",
-    "hint_more": "Filosofo stoico romano del I secolo d.C., precettore di Nerone, autore delle 'Lettere a Lucilio' e noto per i suoi insegnamenti sulla virtù e la saggezza.",
-    "ambiguity_note": "Le opzioni includono Marco Aurelio (altro stoico) e Alessandro Magno (conquistatore), entrambi associati al coraggio. Hitler è fuorviante perché è un dittatore moderno. Seneca era precettore di Nerone.",
+    "hint_short": "Filosofo romano del I secolo d.C.",
+    "hint_more": "Fu maestro e consigliere di Nerone. La frase sta in una delle 124 lettere scritte negli ultimi anni di vita.",
+    "ambiguity_note": "Nessun dubbio sull'attribuzione: il testo latino è conservato e la traduzione lo segue da vicino.",
     "language_orig": "LA",
-    "context": "Nella Roma del I secolo d.C., Seneca sviluppò una filosofia stoica basata sulla psicologia del coraggio. Credeva che la paura fosse il vero ostacolo, non la difficoltà oggettiva, trasformando la filosofia in terapia morale."
+    "context": "È nella lettera 104 a Lucilio. In latino è un gioco di specchi: «Non quia difficilia sunt non audemus, sed quia non audemus difficilia sunt», le stesse parole rigirate per ribaltare causa ed effetto. Seneca scrisse le lettere tra il 62 e il 65, dopo aver lasciato la vita politica."
   },
   {
     "id": "q23",
@@ -1061,9 +1061,9 @@
       "John Stuart Mill"
     ],
     "correctIndex": 0,
-    "year_or_period": "1875",
+    "year_or_period": "1875 (pubblicato nel 1891)",
     "source_title": "Critica al Programma di Gotha (1875)",
-    "source_link": "https://en.wikipedia.org/wiki/From_each_according_to_his_ability,_to_each_according_to_his_needs",
+    "source_link": "https://en.wikipedia.org/wiki/Critique_of_the_Gotha_Programme",
     "tags": [
       "economia",
       "socialismo",
@@ -1071,11 +1071,11 @@
     ],
     "difficulty": 4,
     "spiciness": 1,
-    "hint_short": "Filosofia tedesca del XIX secolo",
-    "hint_more": "Filosofo tedesco del XIX secolo, autore del 'Manifesto del Partito Comunista' insieme a Engels, noto per la sua critica del capitalismo e per aver influenzato il pensiero socialista.",
-    "ambiguity_note": "Le opzioni includono Engels (collaboratore di Marx) e Proudhon (anarchico), entrambi associati al tema del socialismo. Mill è fuorviante perché è un liberale. Marx scrisse questo per criticare il programma del Partito Socialdemocratico tedesco.",
+    "hint_short": "Filosofo tedesco dell'Ottocento",
+    "hint_more": "Scrisse la frase a Londra, in note polemiche che uscirono solo otto anni dopo la sua morte.",
+    "ambiguity_note": "Marx ha reso famosa la formula, non l'ha inventata. Sulla prima apparizione le fonti non concordano: Wikipedia francese indica Louis Blanc, 1851.",
     "language_orig": "IT",
-    "context": "Nella Germania del 1875, Marx sviluppò una filosofia del socialismo basata sulla distribuzione equa. Credeva che la società comunista dovesse distribuire secondo i bisogni, non secondo il merito, trasformando il socialismo in teoria scientifica e influenzando movimenti rivoluzionari in tutto il mondo."
+    "context": "Marx la scrisse a Londra, in note critiche sul programma del nuovo partito operaio tedesco. I dirigenti le tennero nascoste: le pubblicò Engels nel 1891, otto anni dopo la morte dell'autore. Lo slogan però non era suo: tra i socialisti francesi girava già, in forme simili, con Cabet e Louis Blanc."
   },
   {
     "id": "q41",
@@ -1549,7 +1549,7 @@
       "John F. Kennedy"
     ],
     "correctIndex": 0,
-    "year_or_period": "1963",
+    "year_or_period": "28 agosto 1963",
     "source_title": "Discorso \"I Have a Dream\" (1963)",
     "source_link": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
     "tags": [
@@ -1559,11 +1559,11 @@
     ],
     "difficulty": 1,
     "spiciness": 0,
-    "hint_short": "Storia americana del XX secolo",
-    "hint_more": "Pastore battista e attivista americano del XX secolo, leader del movimento per i diritti civili, noto per il suo discorso 'I have a dream' e per la sua filosofia della nonviolenza.",
-    "ambiguity_note": "Le opzioni includono Malcolm X e Mandela (altri leader della libertà), entrambi associati al tema dell'uguaglianza. Kennedy è fuorviante perché è un presidente bianco. MLK pronunciò questo discorso durante la Marcia su Washington.",
+    "hint_short": "Washington, agosto 1963",
+    "hint_more": "Pastore battista: quel giorno lasciò il testo preparato e improvvisò il finale.",
+    "ambiguity_note": "Non si sa se King abbia sentito il grido di Mahalia Jackson: raccontò di essersi aggrappato alle prime parole che gli vennero.",
     "language_orig": "EN",
-    "context": "Nell'America del 1963, MLK sviluppò una filosofia della speranza basata sul sogno dell'uguaglianza. Credeva che 'I have a dream' potesse cambiare l'America, trasformando la retorica in speranza rivoluzionaria e guidando il movimento per i diritti civili."
+    "context": "Davanti al Lincoln Memorial, a oltre 250.000 persone, King lasciò il testo scritto e improvvisò il finale. Dietro di lui la cantante Mahalia Jackson gridava: «Raccontagli del sogno, Martin!». Il ritornello non era nuovo: lo aveva già usato a Rocky Mount nel 1962 e a Detroit due mesi prima."
   },
   {
     "id": "q59",
@@ -2138,8 +2138,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "III sec. a.C.",
-    "source_title": "Tradizione antica - Vitruvio, De Architectura (I sec. a.C.)",
-    "source_link": "https://it.wikipedia.org/wiki/Eureka",
+    "source_title": "Vitruvio, De architectura, libro IX, introduzione",
+    "source_link": "https://www.gutenberg.org/files/20239/20239-h/20239-h.htm",
     "tags": [
       "scienza",
       "storia antica",
@@ -2147,11 +2147,11 @@
     ],
     "difficulty": 1,
     "spiciness": 0,
-    "hint_short": "Matematica e fisica antica",
-    "hint_more": "Matematico e fisico greco del III secolo a.C., noto per il principio di Archimede, per aver inventato la vite di Archimede e per aver gridato 'Eureka!' dopo aver scoperto il principio della spinta idrostatica.",
-    "ambiguity_note": "Le opzioni includono Churchill (leader moderno), Galileo (altro scienziato) e Cesare (figura storica), tutti associati al tema della scoperta o del successo. Archimede gridò 'Eureka!' secondo la tradizione antica.",
+    "hint_short": "Siracusa, III secolo a.C.",
+    "hint_more": "Matematico: il re gli chiese di scoprire se l'orefice lo avesse imbrogliato sulla corona.",
+    "ambiguity_note": "Vitruvio è il primo a scriverne; Plutarco la riprende più tardi. Alcuni studiosi ne dubitano: la differenza d'acqua sarebbe stata troppo piccola da misurare.",
     "language_orig": "EL",
-    "context": "Nell'antica Grecia del III secolo a.C., Archimede sviluppò una filosofia della scoperta scientifica basata sull'intuizione. Credeva che la verità emergesse improvvisamente attraverso l'osservazione, trasformando 'Eureka!' nel grido universale della scoperta e influenzando il metodo scientifico."
+    "context": "Re Gerone sospettava che l'orefice avesse mescolato argento all'oro di una corona destinata a un tempio. Entrando nella vasca, Archimede vide l'acqua traboccare e capì come smascherarlo. Corse a casa nudo, gridando in greco «Ho trovato!». Lo racconta Vitruvio, circa due secoli dopo."
   },
   {
     "id": "q81",
@@ -2704,9 +2704,9 @@
       "Isaac Newton"
     ],
     "correctIndex": 0,
-    "year_or_period": "Attribuzione apocrifa (1955 / 1977)",
-    "source_title": "Misattribuzione: la frase appare in W. Gaddis 'The Recognitions' (1955) e in una brochure Apple del 1977",
-    "source_link": "https://en.wikiquote.org/wiki/Leonardo_da_Vinci",
+    "year_or_period": "Attribuzione apocrifa (1952 / 2000)",
+    "source_title": "Quote Investigator: Simplicity is the Ultimate Sophistication",
+    "source_link": "https://quoteinvestigator.com/2015/04/02/simple/",
     "tags": [
       "design",
       "arte",
@@ -2715,10 +2715,10 @@
     "difficulty": 3,
     "spiciness": 0,
     "hint_short": "Rinascimento italiano",
-    "hint_more": "Artista e inventore italiano del Rinascimento, noto per opere come 'La Gioconda' e 'L'Ultima Cena'. La frase gli è comunemente attribuita ma NON compare nei suoi manoscritti: è una misattribuzione moderna.",
-    "ambiguity_note": "Le opzioni includono Michelangelo (altro artista rinascimentale), Jobs (che la riprese per Apple) e Newton (scienziato). La frase è popolarmente attribuita a Leonardo ma non ha riscontro nei Codici vinciani; la sua prima attestazione nota è in William Gaddis, 'The Recognitions' (1955), e fu resa celebre da una brochure Apple del 1977.",
+    "hint_more": "Pittore e ingegnere nato nel 1452. Nei suoi scritti nessuno ha mai trovato questa frase.",
+    "ambiguity_note": "Le date sono le più antiche trovate finora da Quote Investigator. Già nel 1931 Clare Boothe Luce scriveva: «Il massimo della sofisticazione è la semplicità».",
     "language_orig": "EN",
-    "context": "La frase 'Simplicity is the ultimate sophistication' è comunemente attribuita a Leonardo da Vinci, ma gli studiosi non hanno trovato alcuna fonte rinascimentale. La prima attestazione è nel romanzo 'The Recognitions' di William Gaddis (1955) e la sua popolarità nasce da una brochure Apple del 1977 dove fu messa in bocca a Leonardo. È oggi un classico esempio di citazione apocrifa della cultura design."
+    "context": "Non risulta che Leonardo l'abbia mai scritta. La frase, in inglese, compare nel 1952 in un articolo di arredamento di un giornale dell'Illinois. Nel 1977 Apple la stampò sulla brochure dell'Apple II. Il nome di Leonardo spunta solo nel 2000, in una pubblicità della Campari sul New Yorker."
   },
   {
     "id": "q102",
@@ -2785,9 +2785,9 @@
       "Yuri Gagarin"
     ],
     "correctIndex": 0,
-    "year_or_period": "1970",
-    "source_title": "Missione Apollo 13 (13-17 aprile 1970)",
-    "source_link": "https://en.wikipedia.org/wiki/Apollo_13#Oxygen_tank_incident",
+    "year_or_period": "13 aprile 1970",
+    "source_title": "Houston, we have a problem: la frase vera e quella del film",
+    "source_link": "https://en.wikipedia.org/wiki/Houston,_we_have_a_problem",
     "tags": [
       "spazio",
       "NASA",
@@ -2795,11 +2795,11 @@
     ],
     "difficulty": 3,
     "spiciness": 0,
-    "hint_short": "Missione Apollo 13",
-    "hint_more": "Astronauta americano del XX secolo, comandante della missione Apollo 13, noto per aver pronunciato questa celebre frase durante l'emergenza che colpì la missione spaziale.",
-    "ambiguity_note": "Le opzioni includono Armstrong (primo uomo sulla Luna), Eisenhower (generale e presidente) e Gagarin (primo uomo nello spazio), tutti associati al tema dell'esplorazione spaziale. Lovell pronunciò questa frase durante l'emergenza dell'Apollo 13.",
+    "hint_short": "Aprile 1970, in viaggio verso la Luna",
+    "hint_more": "Comandava l'equipaggio. Al cinema lo ha interpretato Tom Hanks.",
+    "ambiguity_note": "La frase vera è al passato e fu detta prima da Swigert, poi da Lovell. La versione celebre è quella del film.",
     "language_orig": "EN",
-    "context": "Negli Stati Uniti del 1970, durante l'era spaziale, Lovell sviluppò una comunicazione di emergenza basata sulla chiarezza. Credeva che 'Houston, we have a problem' fosse il modo più diretto di comunicare un'emergenza, trasformando la comunicazione spaziale in modello di efficienza e influenzando la cultura popolare."
+    "context": "Il primo a parlare fu Jack Swigert: «Okay, Houston, we've had a problem here». Da terra chiesero di ripetere e Lovell, il comandante, disse: «Houston, we've had a problem», abbiamo avuto un problema. Il presente «we have» viene dal film Apollo 13 (1995): allo sceneggiatore sembrava più drammatico."
   },
   {
     "id": "q105",
@@ -2839,9 +2839,9 @@
       "Decimo Giunio Giovenale"
     ],
     "correctIndex": 0,
-    "year_or_period": "XVIII secolo (attribuzione; formula attestata in Rousseau)",
-    "source_title": "Rousseau, Les Confessions VI (1782); leggenda su Maria Antonietta",
-    "source_link": "https://it.wikipedia.org/wiki/Se_non_hanno_pane,_mangino_brioche",
+    "year_or_period": "1765 (Rousseau); attribuita a lei nel 1843",
+    "source_title": "Rousseau, Le confessioni, libro VI",
+    "source_link": "https://en.wikipedia.org/wiki/Let_them_eat_cake",
     "tags": [
       "rivoluzione francese",
       "monarchia",
@@ -2849,11 +2849,11 @@
     ],
     "difficulty": 1,
     "spiciness": 1,
-    "hint_short": "Storia francese del XVIII secolo",
-    "hint_more": "Regina di Francia del XVIII secolo, moglie di Luigi XVI, nota per aver vissuto nel lusso durante la crisi economica e per essere stata ghigliottinata durante la Rivoluzione francese.",
-    "ambiguity_note": "Le opzioni includono Rousseau (filosofo che la scrisse), Mandela (leader moderno) e Giovenale (satirico romano), tutti associati al tema della giustizia sociale. Maria Antonietta non pronunciò mai questa frase, ma divenne il simbolo dell'insensibilità aristocratica.",
+    "hint_short": "Versailles, Settecento",
+    "hint_more": "Arrivò in Francia dall'Austria nel 1770, a quattordici anni.",
+    "ambiguity_note": "Chi fosse la principessa non si sa, e Rousseau potrebbe averla inventata. Nella famiglia reale si credeva fosse Maria Teresa, moglie di Luigi XIV.",
     "language_orig": "FR",
-    "context": "Nella Francia del XVIII secolo, durante la Rivoluzione, Maria Antonietta divenne il simbolo dell'insensibilità aristocratica attraverso questa frase apocrifa. Anche se non la pronunciò mai, la leggenda la associò all'idea che i poveri potessero mangiare brioche invece del pane, trasformando l'aneddoto in simbolo della disconnessione monarchica."
+    "context": "Non la disse lei. Rousseau la racconta nelle Confessioni, in pagine scritte nel 1765, e la attribuisce a «una grande principessa» senza nome: Maria Antonietta aveva nove anni e non era mai stata in Francia. Il suo nome compare solo nel 1843, in «Les Guêpes» di Alphonse Karr."
   },
   {
     "id": "q107",
@@ -3922,9 +3922,9 @@
       "Primo Levi"
     ],
     "correctIndex": 3,
-    "year_or_period": "1986",
-    "source_title": "I sommersi e i salvati (1986)",
-    "source_link": "https://www.einaudi.it/catalogo-libri/storia/storia-moderna/i-sommersi-e-i-salvati-primo-levi-9788858420416/",
+    "year_or_period": "1976",
+    "source_title": "Se questo è un uomo, edizione scolastica Einaudi (1976)",
+    "source_link": "https://it.wikiquote.org/wiki/Primo_Levi",
     "tags": [
       "memoria",
       "Shoah",
@@ -3932,11 +3932,11 @@
     ],
     "difficulty": 5,
     "spiciness": 2,
-    "hint_short": "Memoria come dovere civile",
-    "hint_more": "Autore sopravvissuto all'Olocausto, richiama alla responsabilità di conoscere per prevenire il ripetersi degli orrori.",
-    "ambiguity_note": "Le opzioni includono Nietzsche (filosofo), Arendt (filosofa politica) e Feuerbach (filosofo materialista), tutti associati al tema della comprensione. Levi scrisse questa frase in I sommersi e i salvati, riflettendo sull'Olocausto.",
+    "hint_short": "Un chimico che divenne scrittore",
+    "hint_more": "Deportato ad Auschwitz nel 1944. La frase è nell'edizione per le scuole del suo libro del 1947.",
+    "ambiguity_note": "Autore certo. Wikiquote riporta la frase breve dall'edizione del 1976 e quella completa da un articolo del Post.",
     "language_orig": "IT",
-    "context": "Nell'Italia del 1986, durante la riflessione post-Shoah, Primo Levi sviluppò un'etica della memoria basata sulla responsabilità storica. Credeva che se comprendere è impossibile, conoscere è necessario, trasformando la memoria in dovere civile e influenzando la cultura della testimonianza."
+    "context": "Levi la scrisse per l'edizione scolastica di «Se questo è un uomo», uscita nel 1976, quasi trent'anni dopo la prima. La frase completa spiega perché: «…perché ciò che è accaduto può ritornare, le coscienze possono nuovamente essere sedotte ed oscurate: anche le nostre»."
   },
   {
     "id": "q147",

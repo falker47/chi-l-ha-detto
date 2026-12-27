@@ -22,7 +22,8 @@ const ItemSchema = z.object({
   context: z.string().min(1),
 });
 
-const data = JSON.parse(readFileSync("src/data/quotes.json", "utf8"));
+const DATASETS = ["quotes", "entertainmentQuotes", "trashQuotes"];
+const data = DATASETS.flatMap((name) => JSON.parse(readFileSync(`src/data/${name}.json`, "utf8")));
 const parsed = z.array(ItemSchema).safeParse(data);
 
 let ok = true;
@@ -35,6 +36,20 @@ if (!parsed.success) {
 }
 
 const items = parsed.data;
+
+// Un hint non deve contenere parole (4+ lettere) della risposta o della citazione.
+// Le schede non ancora riviste stanno in hint-da-rivedere.json: l'elenco può solo accorciarsi.
+const STOPWORDS = new Set([
+  "alla", "alle", "allo", "anche", "aver", "come", "dalla", "dalle", "degli", "dell", "della", "delle", "dello", "dopo",
+  "film", "nell", "nella", "nelle", "prima", "quella", "quello", "questa", "questo", "sono",
+]);
+const words = (text: string) =>
+  new Set((text.toLowerCase().match(/\p{L}{4,}/gu) ?? []).filter((w) => !STOPWORDS.has(w)));
+const hintLeaks = (it: (typeof items)[number]) => {
+  const secret = words(`${it.author} ${it.quote}`);
+  return [...words(`${it.hint_short} ${it.hint_more}`)].filter((w) => secret.has(w));
+};
+const toReview = new Set<string>(JSON.parse(readFileSync("scripts/hint-da-rivedere.json", "utf8")));
 
 // Invarianti extra
 const ids = new Set<string>();
@@ -54,6 +69,13 @@ items.forEach((it) => {
   if (it.sensitive && it.spiciness === 0) {
     ok = false; errors.push(`Item ${it.id} è sensitive ma spiciness=0`);
   }
+  const leaks = hintLeaks(it);
+  if (leaks.length > 0 && !toReview.has(it.id)) {
+    ok = false; errors.push(`L'hint di ${it.id} contiene parole della risposta o della citazione: ${leaks.join(", ")}`);
+  }
+  if (leaks.length === 0 && toReview.has(it.id)) {
+    ok = false; errors.push(`L'hint di ${it.id} è a posto: toglilo da scripts/hint-da-rivedere.json`);
+  }
   // Nota: Autori corretti unici non obbligatorio -> solo warning
   if (authorsSeen.has(it.author)) {
     console.warn(`Warning: autore corretto già presente: ${it.author}`);
@@ -62,12 +84,18 @@ items.forEach((it) => {
   }
 });
 
+toReview.forEach((id) => {
+  if (!ids.has(id)) {
+    ok = false; errors.push(`scripts/hint-da-rivedere.json cita un ID inesistente: ${id}`);
+  }
+});
+
 if (!ok) {
   console.error("\nERRORI:");
   errors.forEach((e) => console.error("- " + e));
   process.exit(1);
 } else {
-  console.log(`OK: ${items.length} item validi.`);
+  console.log(`OK: ${items.length} item validi. Hint ancora da rivedere: ${toReview.size}.`);
 }
 
 

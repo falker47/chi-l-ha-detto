@@ -38,8 +38,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1982",
-    "source_title": "Blade Runner",
-    "source_link": "https://en.wikipedia.org/wiki/Blade_Runner",
+    "source_title": "Blade Runner, monologo finale di Roy Batty",
+    "source_link": "https://it.wikiquote.org/wiki/Blade_Runner",
     "tags": [
       "cinema",
       "fantascienza",
@@ -47,11 +47,11 @@
     ],
     "difficulty": 3,
     "spiciness": 1,
-    "hint_short": "Film di fantascienza di Ridley Scott con Harrison Ford",
-    "hint_more": "Film del 1982 diretto da Ridley Scott, con Harrison Ford, Rutger Hauer e Sean Young. Ambientato in un futuro distopico con replicanti.",
-    "ambiguity_note": "Le opzioni includono Alien (horror spaziale), Terminator (azione futuristico) e Matrix (realtà virtuale). Blade Runner è noto per questa frase poetica e malinconica.",
+    "hint_short": "Fantascienza, 1982",
+    "hint_more": "Le ultime parole di un androide, sotto un temporale, all'uomo che gli dava la caccia.",
+    "ambiguity_note": "Quasi tutti la citano male, come «Ho visto cose che voi umani…». Nel doppiaggio italiano comincia con «Io ne ho viste cose».",
     "language_orig": "IT",
-    "context": "Nel film 'Blade Runner' (1982), il replicante Roy Batty (Rutger Hauer) pronunciò questa frase durante il suo monologo finale. La frase esprime la malinconia di un essere artificiale che ha vissuto esperienze incredibili ma che sta per morire, riflettendo sulla natura dell'esistenza e sulla fragilità della vita."
+    "context": "Sono le ultime parole del replicante Roy Batty. Il monologo in copione era più lungo: Rutger Hauer lo tagliò e aggiunse di suo l'immagine delle «lacrime nella pioggia». Racconta di averlo fatto la notte prima delle riprese, e pare che dopo la scena qualcuno della troupe abbia pianto."
   },
   {
     "id": "e3",
@@ -136,7 +136,7 @@
   },
   {
     "id": "e6",
-    "quote": "Tieni i tuoi amici vicini, ma i tuoi nemici più vicini",
+    "quote": "Gli amici tieniteli stretti... ma i nemici, anche più stretti",
     "author": "Il padrino",
     "choices": [
       "Il padrino",
@@ -146,8 +146,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1974",
-    "source_title": "The Godfather: Part II",
-    "source_link": "https://en.wikipedia.org/wiki/The_Godfather_Part_II",
+    "source_title": "Il padrino - Parte II",
+    "source_link": "https://it.wikiquote.org/wiki/Il_padrino_-_Parte_II",
     "tags": [
       "cinema",
       "gangster",
@@ -155,11 +155,11 @@
     ],
     "difficulty": 2,
     "spiciness": 1,
-    "hint_short": "Saga cinematografica sulla mafia di Francis Ford Coppola",
-    "hint_more": "Saga cinematografica diretta da Francis Ford Coppola, con Al Pacino, Robert De Niro e Marlon Brando. Racconta la storia della famiglia Corleone.",
-    "ambiguity_note": "Le opzioni includono Scarface (gangster), Goodfellas (mafia) e Casino (casinò). Il padrino è noto per questa frase che esprime la saggezza del mondo criminale.",
+    "hint_short": "Un consiglio passato di padre in figlio",
+    "hint_more": "È un seguito, uscito nel 1974. La battuta è di Al Pacino.",
+    "ambiguity_note": "Spesso viene attribuita a Sun Tzu o a Machiavelli, ma Wikiquote la riconduce a questo film, scritto da Mario Puzo e Francis Ford Coppola.",
     "language_orig": "IT",
-    "context": "Nel film 'Il padrino – Parte II' (1974), Michael Corleone (Al Pacino) pronunciò questa frase durante una conversazione strategica. La frase esprime la filosofia della mafia: mantenere gli amici sotto controllo e i nemici ancora più vicini per poterli monitorare e anticipare le loro mosse, riflettendo la paranoia e la strategia del potere criminale."
+    "context": "Siamo nella Parte II. Michael Corleone spiega a Frank Pentangeli perché si finge in buoni rapporti con Hyman Roth, che ha cercato di farlo uccidere: è un insegnamento di suo padre, ricevuto in quella stessa stanza. Per l'American Film Institute è la 58ª battuta più celebre del cinema americano."
   },
   {
     "id": "e7",
@@ -519,7 +519,7 @@
     "choices": [
       "The Sixth Sense",
       "Ghost",
-      "The Sixth Sense",
+      "The Others",
       "Beetlejuice"
     ],
     "correctIndex": 0,
@@ -1891,7 +1891,7 @@
   },
   {
     "id": "e71",
-    "quote": "Sono un pesce, non ho bisogno di camminare!",
+    "quote": "Niente paura, le balene non mangiano pesci, mangiano krill",
     "author": "Alla ricerca di Nemo",
     "choices": [
       "Alla ricerca di Nemo",
@@ -1901,8 +1901,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "2003",
-    "source_title": "Finding Nemo",
-    "source_link": "https://en.wikipedia.org/wiki/Finding_Nemo",
+    "source_title": "Alla ricerca di Nemo, dialogo tra Dory e Marlin",
+    "source_link": "https://it.wikiquote.org/wiki/Alla_ricerca_di_Nemo",
     "tags": [
       "animazione",
       "avventura",
@@ -1910,11 +1910,11 @@
     ],
     "difficulty": 1,
     "spiciness": 1,
-    "hint_short": "Film d'animazione Pixar su Nemo e Dory",
-    "hint_more": "Film d'animazione Pixar del 2003 diretto da Andrew Stanton. Racconta la storia di Marlin, un pesce pagliaccio che deve trovare suo figlio Nemo, con l'aiuto di Dory, un pesce chirurgo con problemi di memoria.",
-    "ambiguity_note": "Le opzioni includono Finding Dory (sequel), Shark Tale (commedia) e The Little Mermaid (fiaba). Alla ricerca di Nemo è noto per questa frase comica e per l'umorismo di Dory.",
+    "hint_short": "Animazione sottomarina, 2003",
+    "hint_more": "Un padre attraversa l'oceano per riprendersi il figlio, insieme a una compagna smemorata.",
+    "ambiguity_note": "Battuta ripresa dal dialogo italiano riportato su Wikiquote.",
     "language_orig": "IT",
-    "context": "Nel film d'animazione 'Alla ricerca di Nemo' (2003), questa frase viene pronunciata da Dory (Ellen DeGeneres) per esprimere la sua logica semplice ma efficace. La frase esprime l'umorismo del personaggio: invece di complicare le cose, trova sempre una soluzione diretta e pratica, riflettendo l'umorismo del film e la sua celebrazione della semplicità."
+    "context": "Dory lo dice per tranquillizzare Marlin, dopo aver provato a parlare «in megatterese» con una balena. Subito dopo passa un banco di krill in fuga, Dory esclama «Oh, guarda, krill!» e la balena inghiotte lei e Marlin. Nella versione italiana la voce di Dory è di Carla Signoris."
   },
   {
     "id": "e72",
