@@ -116,13 +116,13 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
   };
   const openMenu = async () => {
     await page.goto(baseURL);
-    await shows('Inizia la Partita');
+    await shows('Inizia la partita');
     await until(`!document.body.textContent.includes("Preparando l'epica")`, 'la fine del caricamento');
   };
   const startGame = async (mode: string) => {
     await openMenu();
     await click('button', mode);
-    await click('button', 'Inizia la Partita');
+    await click('button', 'Inizia la partita');
     await until(`!!document.querySelector('blockquote')`, 'la domanda', 20000);
   };
 
@@ -140,7 +140,7 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     }
     await openMenu();
     await click('button', 'Top 5');
-    await shows('^Leaderboard ');
+    await shows('^Classifica ');
     await check('classifica dal menu');
 
     await startGame('Eracle');
@@ -149,23 +149,23 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     await click('button', 'Super Hint');
     await check('Eracle, domanda con aiuti');
     await clickChoice(longest.author);
-    await shows('Prossima Domanda');
+    await shows('Prossima domanda');
     await check('Eracle, risposta giusta');
-    await click('button', 'Prossima Domanda');
-    await until(`!!document.querySelector('blockquote') && !document.body.textContent.includes('Prossima Domanda')`, 'la seconda domanda');
+    await click('button', 'Prossima domanda');
+    await until(`!!document.querySelector('blockquote') && !document.body.textContent.includes('Prossima domanda')`, 'la seconda domanda');
     await sleep(300);
     await clickChoice(wrongChoice);
     await sleep(300);
     await check('Eracle, risposta sbagliata (animazione)');
-    await shows('Nuova Partita');
+    await shows('Nuova partita');
     await check('Eracle, risultato');
-    await shows('Sei nella Top 5!');
+    await shows('Sei nella Top 5');
     await check('Eracle, classifica con salvataggio');
 
     await startGame('Achille');
     await check('Achille, domanda');
     await clickChoice(longest.author);
-    await shows('Prossima Domanda');
+    await shows('Prossima domanda');
     await check('Achille, risposta giusta');
   } finally {
     await page.close();

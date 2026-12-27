@@ -4,8 +4,10 @@ import itemsRaw from "../data/quotes.json";
 import entertainmentQuotes from "../data/entertainmentQuotes.json";
 import trashQuotes from "../data/trashQuotes.json";
 import { personaggiImageMap } from "../data/imageMappings";
-import HeroImagePreloader from "./HeroImagePreloader";
+import { THEME_TEXT, formatPoints, toMode, type GameMode } from "../lib/modes";
+import type { Theme } from "../../shared/leaderboard";
 import Leaderboard from "./Leaderboard";
+import { BackButton, Icon, Loading } from "./ui";
 
 // Importa tutti i file JSON
 const CLASSIC_QUOTES = itemsRaw as Item[];
@@ -104,16 +106,13 @@ const selectWeightedQuestions = (questionsCount: number, usedQuestions: Set<stri
 
 export default function ChiLHaDetto({
   gameMode,
-  backgroundImage,
   onBackToMenu,
   currentTheme
 }: { 
-  gameMode: 'classic' | 'millionaire';
-  backgroundImage: string;
+  gameMode: GameMode;
   onBackToMenu: () => void;
-  currentTheme?: 'classica' | 'intrattenimento' | 'trash' | 'mista';
+  currentTheme: Theme;
 }) {
-  const [historicalMode, setHistoricalMode] = useState(true);
   const [order, setOrder] = useState<number[]>([]);
   const [i, setI] = useState(0);
   const [timeLeft, setTimeLeft] = useState(gameMode === 'millionaire' ? 60 : 45);
@@ -174,6 +173,7 @@ export default function ChiLHaDetto({
   const [imagesPreloaded, setImagesPreloaded] = useState(false);
   const [showGameOverAnimation, setShowGameOverAnimation] = useState(false);
   const [isTimeoutGameOver, setIsTimeoutGameOver] = useState(false);
+  const [chosenX, setChosenX] = useState(0); // Centro del volto scelto: lì punta la coda del fumetto
   const [loadedImagesCache, setLoadedImagesCache] = useState<Set<string>>(new Set());
   const [isPreloading, setIsPreloading] = useState(false);
   
@@ -586,93 +586,7 @@ export default function ChiLHaDetto({
   }, [current, imagesPreloaded, isPreloading]);
 
   if (!current || !imagesPreloaded) {
-    return (
-      <div className="relative min-h-screen overflow-hidden flex items-center justify-center">
-        {/* Background Image dinamico */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${backgroundImage})` }}
-        >
-          <div className="absolute inset-0 bg-black/60"></div>
-        </div>
-        
-        {/* Container principale */}
-        <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
-          {/* Titolo principale */}
-          <div className="mb-8">
-            <h1 className="text-4xl sm:text-6xl font-black text-white mb-4 drop-shadow-2xl"
-                style={{ textShadow: '0 0 30px rgba(255, 255, 255, 0.5), 0 0 60px rgba(255, 255, 255, 0.3)' }}>
-              Chi l'ha detto?
-            </h1>
-          </div>
-          
-          {/* Loading animation */}
-          <div className="mb-8">
-            <div className="inline-flex items-center space-x-3 bg-black/40 backdrop-blur-sm rounded-2xl px-6 py-4 border border-white/20">
-              {/* Spinner animato */}
-              <div className="relative">
-                <div className="w-8 h-8 border-4 border-purple-300/30 border-t-purple-400 rounded-full animate-spin"></div>
-                <div className="absolute inset-0 w-8 h-8 border-4 border-transparent border-t-purple-200 rounded-full animate-spin" 
-                     style={{ animationDirection: 'reverse', animationDuration: '0.8s' }}></div>
-              </div>
-              
-              {/* Testo di caricamento */}
-              <div className="text-white font-semibold">
-                <span className="inline-block animate-pulse">Caricamento</span>
-                <span className="inline-block animate-bounce ml-1" style={{ animationDelay: '0.1s' }}>.</span>
-                <span className="inline-block animate-bounce ml-1" style={{ animationDelay: '0.2s' }}>.</span>
-                <span className="inline-block animate-bounce ml-1" style={{ animationDelay: '0.3s' }}>.</span>
-              </div>
-            </div>
-          </div>
-          
-          {/* Indicatore di progresso */}
-          <div className="mb-6">
-            <div className="w-full max-w-md mx-auto bg-black/30 backdrop-blur-sm rounded-full h-2 border border-white/20 overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-purple-500 via-purple-400 to-purple-300 rounded-full animate-pulse"
-                   style={{ 
-                     width: '100%',
-                     background: 'linear-gradient(90deg, #8b5cf6, #a78bfa, #c4b5fd, #ddd6fe)',
-                     backgroundSize: '200% 100%',
-                     animation: 'shimmer 2s ease-in-out infinite'
-                   }}>
-              </div>
-            </div>
-          </div>
-          
-          {/* Messaggio motivazionale */}
-          <div className="text-gray-300 text-sm sm:text-base">
-            <p className="animate-fade-in">
-              Preparando la prossima sfida...
-            </p>
-          </div>
-        </div>
-        
-        {/* Particelle animate di sfondo */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-purple-300/40 rounded-full animate-ping" style={{ animationDelay: '0s' }}></div>
-          <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-200/60 rounded-full animate-ping" style={{ animationDelay: '0.5s' }}></div>
-          <div className="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-purple-400/30 rounded-full animate-ping" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute bottom-1/4 left-1/2 w-1 h-1 bg-purple-300/50 rounded-full animate-ping" style={{ animationDelay: '0.3s' }}></div>
-          <div className="absolute top-1/3 right-1/3 w-1.5 h-1.5 bg-purple-200/40 rounded-full animate-ping" style={{ animationDelay: '0.8s' }}></div>
-        </div>
-        
-        {/* CSS per animazioni personalizzate */}
-        <style>{`
-          @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-          }
-          @keyframes fade-in {
-            0% { opacity: 0; transform: translateY(10px); }
-            100% { opacity: 1; transform: translateY(0); }
-          }
-          .animate-fade-in {
-            animation: fade-in 1s ease-out;
-          }
-        `}</style>
-      </div>
-    );
+    return <Loading>Preparo la prossima sfida</Loading>;
   }
 
   const answered = revealed || selected !== null;
@@ -1059,734 +973,277 @@ export default function ChiLHaDetto({
       return personaggiImageMap[name];
     }
     
-    // Altrimenti usa placeholder generato come fallback
-    const encoded = encodeURIComponent(name);
-    return `https://ui-avatars.com/api/?name=${encoded}&background=ececec&color=111111&size=256`;
+    // Altrimenti le iniziali, disegnate qui nello stile del gioco (colori: raised-hover e soft)
+    const initials = name.split(/[\s("']+/).map((word) => word.charAt(0)).filter((c) => c !== c.toLowerCase()).slice(0, 2).join('') || name.charAt(0);
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" style="background:#243365"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" style="font:30vmin Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" fill="#c8c2b6">${initials}</text></svg>`)}`;
   }
+
+  // Nuova partita dalla schermata finale
+  function restart() {
+    // Reset completo dello stato
+    setI(0);
+    setScore(0);
+    setStreak(0);
+    setQuestionScores([]);
+    setIsPreloading(false);
+    setUsed5050(false);
+    setUsedHint(false);
+    setUsedSuperHint(false);
+                                setUsed2ndChance(false);
+    setIs2ndChanceActive(false);
+    setHintRevealed(false);
+    setSuperHintRevealed(false);
+    setDisabledOptions([]);
+    setRevealed(false);
+    setSelected(null);
+    setTimeLeft(gameMode === 'millionaire' ? 60 : 45);
+    setShowClimbingAnimation(false);
+    setCurrentLevel(0);
+    setCompletedLevels(0);
+    setShowGameOverAnimation(false);
+    setGameOver(false);
+    setIsTimeoutGameOver(false);
+
+    // Reset del contatore hints per modalità Eracle (solo per nuova partita)
+    if (gameMode === 'millionaire') {
+      setHintsUnused(4);
+    } else {
+      setHintsUnused(0);
+    }
+
+    // Rimescola le domande per la nuova partita
+
+    // Ottieni le domande corrette in base al tema
+    const currentItems = getQuotesByTheme(currentTheme);
+
+    if (gameMode === 'millionaire') {
+      // Modalità Verso l'Olimpo: seleziona nuove domande per difficoltà progressiva
+      const selectedQuestions: number[] = [];
+      const questionsPerGame = getQuestionsPerGame(currentTheme, gameMode);
+      const difficultyMap = getDifficultyMap(questionsPerGame);
+
+      if (currentTheme === 'mista') {
+        // Per il tema misto (Gran Sapiarca), usa selezione ponderata
+        const weightedQuestions = selectWeightedQuestions(questionsPerGame, usedQuestions);
+        const allItems = [...CLASSIC_QUOTES, ...ENTERTAINMENT_QUOTES, ...TRASH_QUOTES];
+
+        // Trova gli indici delle domande selezionate
+        for (const question of weightedQuestions) {
+          const originalIndex = allItems.findIndex(item => item.id === question.id);
+          if (originalIndex !== -1) {
+            selectedQuestions.push(originalIndex);
+          }
+        }
+      } else {
+        // Per gli altri temi, usa la logica originale
+        for (let i = 0; i < questionsPerGame; i++) {
+          const difficultyRange = difficultyMap[i];
+          const availableQuestions = currentItems.filter(item =>
+            item.difficulty >= difficultyRange.min && item.difficulty <= difficultyRange.max
+          );
+
+          if (availableQuestions.length > 0) {
+            const randomQuestion = availableQuestions[Math.floor(Math.random() * availableQuestions.length)];
+            const originalIndex = currentItems.findIndex(item => item.id === randomQuestion.id);
+            selectedQuestions.push(originalIndex);
+          } else {
+            // Fallback: se non ci sono domande per questa difficoltà, prendi una casuale
+            const randomIndex = Math.floor(Math.random() * currentItems.length);
+            const fallbackQuestion = currentItems[randomIndex];
+            const originalIndex = currentItems.findIndex(item => item.id === fallbackQuestion.id);
+            selectedQuestions.push(originalIndex);
+          }
+        }
+      }
+
+      setOrder(selectedQuestions);
+    } else {
+      // Modalità classica: estrai casualmente nuove domande
+      if (currentTheme === 'mista') {
+        // Per il tema misto, usa la selezione ponderata anche per la modalità classic
+        const weightedQuestions = selectWeightedQuestions(1, usedQuestions);
+        const allItems = [...CLASSIC_QUOTES, ...ENTERTAINMENT_QUOTES, ...TRASH_QUOTES];
+
+        if (weightedQuestions.length > 0) {
+          const selectedQuestion = weightedQuestions[0];
+          const originalIndex = allItems.findIndex(item => item.id === selectedQuestion.id);
+          if (originalIndex !== -1) {
+            setOrder([originalIndex]);
+          } else {
+            setOrder([]);
+          }
+        } else {
+          setOrder([]);
+        }
+      } else {
+        // Per gli altri temi, usa la logica originale
+        const questionsPerGame = getQuestionsPerGame(currentTheme, gameMode);
+        const shuffledIndices = shuffle(currentItems.map((_, k) => k));
+        setOrder(shuffledIndices.slice(0, questionsPerGame));
+      }
+    }
+  }
+
+  const { level, modes } = THEME_TEXT[currentTheme];
+  const mode = toMode(gameMode);
+  const isLevels = gameMode === 'millionaire';
+  const questionsPerGame = getQuestionsPerGame(currentTheme, gameMode);
+  const isCorrect = selected !== null && !!mappedChoices[selected]?.isCorrect;
+
+  // Fasi della domanda: scelta, esito (i volti restano al loro posto), risposta con la spiegazione
+  const phase = showGameOverAnimation ? 'lost' : showClimbingAnimation ? 'won' : revealed ? 'answer' : 'asking';
+  const isFinished = !isCorrect || (isLevels && i === questionsPerGame - 1); // vale nella fase 'answer'
+
+  const outcome = (() => {
+    if (phase === 'lost') {
+      return { title: `${isTimeoutGameOver ? 'Tempo scaduto' : 'Hai sbagliato'} ${isLevels ? level.at : 'alla domanda'} ${i + 1}`, text: 'Arriva la risposta corretta' };
+    }
+    if (!isLevels) return { title: `Streak ${streak}`, text: `Continua la battaglia, ${formatPoints(score)} punti` };
+    if (currentLevel === questionsPerGame) return { title: 'Vittoria finale', text: `Hai completato ${level.all}` };
+    return { title: `${level.one} ${currentLevel} ${level.passed}`, text: level.climb };
+  })();
+
+  const aids = [
+    { label: '50/50', onUse: use5050, used: used5050 },
+    { label: 'Hint', onUse: useHint, used: usedHint },
+    { label: 'Super Hint', onUse: useSuperHint, used: usedSuperHint },
+    { label: is2ndChanceActive ? 'Attiva' : '2nd Chance', onUse: use2ndChance, used: used2ndChance, active: is2ndChanceActive },
+  ];
+  const hints = [
+    { label: 'Hint', text: current.hint_short, shown: hintRevealed },
+    { label: 'Super Hint', text: current.hint_more, shown: superHintRevealed },
+  ].filter((hint) => hint.shown);
+
+  // La coda del fumetto non indica nessuno finché non si scopre l'autore
+  const tail = phase === 'answer' ? 'calc(var(--portrait) / 2)' : phase === 'won' ? `${chosenX}px` : '50%';
+  const faceState = (idx: number) => {
+    if (phase === 'won') return idx === selected ? 'right' : 'out';
+    if (phase === 'lost') return idx === selected ? 'wrong' : 'out';
+    if (disabledOptions.includes(idx)) return used2ndChance ? 'wrong' : 'out';
+    return undefined;
+  };
 
   return (
     <>
-    <HeroImagePreloader>
-      <div className="relative h-dvh optimize-mobile">
-        {/* Background Image dinamico */}
-        <div className="absolute inset-0">
-          <img 
-            src={backgroundImage} 
-            alt="Personaggi e avvenimenti storici" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        
-        {/* Overlay scuro per migliorare la leggibilità */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
-        
-        {/* Content Layer */}
-        <div className="relative z-10 max-w-7xl mx-auto h-full flex flex-col p-2 sm:p-4 md:p-6 lg:p-8">
-                 {/* Header compatto ottimizzato - layout orizzontale su mobile */}
-         <div className="shrink-0 flex flex-row items-center justify-between bg-black/40 backdrop-blur-md p-1.5 sm:p-3 rounded-xl shadow-2xl border border-white/20">
-           <h1 className="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight text-white text-left truncate flex-1 mr-2"
-               style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1)' }}>
-             Chi l'ha detto? — {gameMode === 'millionaire' ? 'Le fatiche di Ercole' : 'Aristeia di Achille'}
-           </h1>
-           <div className="flex items-center gap-2 text-xs sm:text-sm flex-shrink-0">
-                           {/* Bottone Torna al Menu - freccia curva */}
-              <button
-                onClick={onBackToMenu}
-                className="group relative px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white border border-slate-500/30 shadow-lg hover:shadow-xl backdrop-blur-sm"
-              >
-                <div className="flex items-center justify-center gap-2">
-                  {/* Freccia curva che torna indietro */}
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 relative flex items-center justify-center">
-                    <svg 
-                      className="w-full h-full text-white/90 group-hover:text-white transition-colors duration-300" 
-                      viewBox="0 0 24 24" 
-                      fill="none" 
-                      stroke="currentColor" 
-                      strokeWidth="2.5" 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round"
-                    >
-                      <path d="M19 12H5M12 19l-7-7 7-7"/>
-                    </svg>
-                  </div>
-                  <span className="hidden sm:inline font-medium">Esci</span>
-                </div>
-                
-                {/* Effetto hover */}
-                <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-white/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </button>
-           </div>
-         </div>
-
-
-                 {/* Barra di progresso e timer responsive - compatta - layout orizzontale su mobile */}
-         <div className="shrink-0 mt-2 flex flex-row items-center justify-between gap-2 bg-black/20 backdrop-blur-sm p-1.5 sm:p-2 rounded-lg border border-white/10">
-          <div className="text-xs sm:text-sm text-white font-semibold text-center sm:text-left drop-shadow-lg"
-               style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-            {gameMode === 'millionaire' ? (
-              <>
-                <div className="text-purple-300 font-bold text-lg sm:text-xl">Liv. {i + 1} di {getQuestionsPerGame(currentTheme, gameMode)}</div>
-              </>
-            ) : (
-              <div className="flex items-center gap-3">
-                {/* Streak con più rilevanza */}
-                <span
-                  style={{ 
-                    backgroundColor: '#c2410c',
-                    color: 'white',
-                    border: '2px solid #ea580c',
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)',
-                    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
-                    display: 'inline-block'
-                  }}>
-                  🔥 Streak: {streak}
-                </span>
-                {/* Score */}
-                <span
-                  style={{ 
-                    backgroundColor: '#7c3aed',
-                    color: 'white',
-                    border: '2px solid #a855f7',
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)',
-                    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
-                    display: 'inline-block'
-                  }}>
-                  💎 Pts: {score}
-                </span>
-              </div>
-            )}
+      <main className="game">
+        <header className="flex h-12 shrink-0 items-center gap-3">
+          <BackButton onClick={onBackToMenu} />
+          <div>
+            <h1 className="text-xs leading-4 text-soft">{modes[mode].name}</h1>
+            <p className="text-base font-semibold leading-6 tabular-nums">
+              {isLevels ? `${level.one} ${i + 1} di ${questionsPerGame}` : `Streak ${streak}`}
+            </p>
           </div>
-          
-                     {/* Progress bar accattivante per modalità Verso l'Olimpo - compatta */}
-           {gameMode === 'millionaire' && (
-             <div className="flex-1 mx-3">
-               <div className="w-full h-4 bg-black/50 rounded-full overflow-hidden border-2 border-purple-400/40 shadow-inner relative">
-                {/* Sfondo con pattern sottile */}
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-900/30 to-purple-800/30 opacity-50"></div>
-                
-                {/* Progresso principale con gradiente animato */}
-                <div className="h-full bg-gradient-to-r from-purple-400 via-purple-300 to-purple-500 shadow-lg transition-all duration-700 ease-out relative overflow-hidden"
-                     style={{ width: `${(completedLevels / getQuestionsPerGame(currentTheme, gameMode)) * 100}%` }}>
-                  
-                  {/* Effetto brillante che si muove */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"></div>
-                  
-                  {/* Bordo luminoso interno */}
-                  <div className="absolute inset-0 rounded-full border border-white/30"></div>
-                </div>
-                
-                {/* Indicatori di livello con piccoli punti - allineamento perfetto */}
-                <div className="absolute inset-0 flex items-center justify-between px-1">
-                  {Array.from({ length: getQuestionsPerGame(currentTheme, gameMode) + 1 }, (_, index) => {
-                    // Calcola la posizione esatta del punto (0-12 o 0-15)
-                    const pointPosition = index;
-                    // Calcola la posizione corrente della progress bar - si aggiorna solo dopo risposta corretta
-                    const currentProgress = completedLevels;
-                    // Il punto si illumina solo se la progress bar ha superato la sua posizione
-                    const shouldLightUp = pointPosition < currentProgress;
-                    
-                    return (
-                      <div key={index} className={`w-1 h-1 rounded-full transition-all duration-300 ${
-                        shouldLightUp ? 'bg-purple-200 shadow-sm' : 'bg-purple-800/50'
-                      }`}></div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-          
-                     <div className="flex items-center justify-end gap-2 sm:gap-3">
-            {/* Score per modalità Verso l'Olimpo */}
-            {gameMode === 'millionaire' && (
-              <span
-                style={{ 
-                  backgroundColor: '#7c3aed',
-                  color: 'white',
-                  border: '2px solid #a855f7',
-                  padding: '8px 12px',
-                  borderRadius: '8px',
-                  fontWeight: '600',
-                  fontSize: '12px',
-                  textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)',
-                  boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                  display: 'inline-block'
-                }}>
-                Pts: {score}
-              </span>
-            )}
-            
-                         {/* Timer circolare (tipo orologio) - compatto per mobile */}
-             <div className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12">
-              {/* Sfondo circolare */}
-              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                {/* Sfondo grigio */}
-                <path
-                  d="M18 2.0845
-                    a 15.9155 15.9155 0 0 1 0 31.831
-                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  stroke="rgba(0, 0, 0, 0.3)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                {/* Progresso del tempo - calcolo corretto per cerchio */}
-                <path
-                  d="M18 2.0845
-                    a 15.9155 15.9155 0 0 1 0 31.831
-                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  stroke={gameMode === 'millionaire' ? '#8b5cf6' : '#f59e0b'}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray="100, 100"
-                  strokeDashoffset={100 - ((timeLeft / (gameMode === 'millionaire' ? 60 : 45)) * 100)}
-                  className="transition-all duration-1000 ease-linear"
-                />
-              </svg>
-              {/* Tempo al centro - compatto per mobile */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xs sm:text-sm tabular-nums text-white font-bold drop-shadow-lg leading-none"
-                      style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                  {timeLeft}
-                </span>
-                <span className="text-xs text-white font-semibold drop-shadow-lg leading-none"
-                      style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                  s
-                </span>
-              </div>
-            </div>
+          <p className="ml-auto tabular-nums text-soft">{formatPoints(score)} punti</p>
+          <div className="relative grid h-11 w-11 place-items-center text-[15px] font-semibold tabular-nums" role="timer" aria-label={`${timeLeft} secondi`}>
+            <svg viewBox="0 0 44 44" fill="none" strokeWidth="3" className="absolute inset-0 -rotate-90" aria-hidden="true">
+              <circle cx="22" cy="22" r="19" className="stroke-raised" />
+              <circle cx="22" cy="22" r="19" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - (timeLeft / (isLevels ? 60 : 45)) * 100} className="stroke-gold transition-[stroke-dashoffset] duration-1000 ease-linear" />
+            </svg>
+            {timeLeft}
           </div>
-        </div>
+        </header>
 
-                 {/* Container principale della domanda - compatto */}
-         <div className="mt-2 min-h-0 flex flex-col p-2 sm:p-3 bg-black/30 backdrop-blur-md rounded-xl shadow-2xl border border-white/20">
-                     {/* Citazione con font size responsive - compatto */}
-           <blockquote className="shrink-0 text-sm sm:text-base md:text-lg leading-snug sm:leading-relaxed font-serif text-white italic text-center sm:text-left drop-shadow-lg"
-                        style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1)' }}>
-             "{current.quote}"
-           </blockquote>
+        {isLevels && (
+          <div className="mt-1 flex h-1 shrink-0 gap-1" role="img" aria-label={`${completedLevels} di ${questionsPerGame} ${level.passedMany}`}>
+            {Array.from({ length: questionsPerGame }, (_, index) => (
+              <span key={index} className={`flex-1 rounded-sm transition-colors duration-300 ${index < completedLevels ? 'bg-gold' : 'bg-muted/30'}`} />
+            ))}
+          </div>
+        )}
 
-                                           {/* Bottoni degli aiuti con layout responsive e grafiche accattivanti - solo per Verso l'Olimpo - compatti */}
-            {gameMode === 'millionaire' && !revealed && (
-              <div className="shrink-0 mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
-             <button
-               onClick={use5050}
-               disabled={used5050 || revealed || gameOver}
-               className={`relative px-1.5 sm:px-4 py-0.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 ${
-                 used5050 || revealed || gameOver
-                   ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-500'
-                   : 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white border-0 shadow-lg hover:shadow-xl'
-               }`}
-             >
-               <span className="flex items-center gap-1">
-                 <span className="text-xs sm:text-lg drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 6px rgba(59, 130, 246, 0.7))' }}>🎯</span>
-                 <span>50/50</span>
-               </span>
-             </button>
-             
-             <button
-               onClick={useHint}
-               disabled={hintRevealed || revealed || usedHint || gameOver}
-               className={`relative px-1.5 sm:px-4 py-0.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 ${
-                 hintRevealed || revealed || usedHint || gameOver
-                   ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-500'
-                   : 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0 shadow-lg hover:shadow-xl'
-               }`}
-             >
-               <span className="flex items-center gap-1">
-                 <span className="text-xs sm:text-lg drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 6px rgba(245, 158, 11, 0.7))' }}>💡</span>
-                 <span>Hint</span>
-               </span>
-             </button>
-             
-             <button
-               onClick={useSuperHint}
-               disabled={superHintRevealed || revealed || usedSuperHint || gameOver}
-               className={`relative px-1.5 sm:px-4 py-0.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 ${
-                 superHintRevealed || revealed || usedSuperHint || gameOver
-                   ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-500'
-                   : 'bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white border-0 shadow-lg hover:shadow-xl'
-               }`}
-             >
-               <span className="flex items-center gap-1">
-                 <span className="text-xs sm:text-lg drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 6px rgba(34, 197, 94, 0.7))' }}>🚀</span>
-                 <span>Super Hint</span>
-               </span>
-             </button>
-             
-             {/* Bottone 2nd Chance - solo per modalità Verso l'Olimpo */}
-             {gameMode === 'millionaire' && (
-                              <button
-                 onClick={use2ndChance}
-                 disabled={used2ndChance || revealed || gameOver}
-                 className={`relative px-0.5 sm:px-3 py-0.5 sm:py-1.5 rounded-md font-bold text-xs transition-all duration-300 transform hover:scale-105 active:scale-95 ${
-                   used2ndChance || revealed || gameOver
-                     ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-500'
-                     : is2ndChanceActive
-                     ? 'bg-gradient-to-r from-pink-400 to-rose-500 text-white border-0 shadow-lg animate-pulse'
-                     : 'bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white border-0 shadow-lg hover:shadow-xl'
-                 }`}
-               >
-                 <span className="flex items-center gap-1">
-                                     <span className="text-xs sm:text-lg drop-shadow-lg" style={{ filter: `drop-shadow(0 0 6px ${is2ndChanceActive ? 'rgba(236, 72, 153, 0.7)' : 'rgba(236, 72, 153, 0.7)'})` }}>{is2ndChanceActive ? '✨' : '💖'}</span>
-                  <span>{is2ndChanceActive ? 'Attivo' : '2nd Chance'}</span>
-                 </span>
-               </button>
-             )}
-           </div>
-           )}
+        <blockquote className="speech mt-3 md:mt-4" data-length={current.quote.length > 160 ? 'long' : current.quote.length > 90 ? 'medium' : undefined}>
+          “{current.quote}”
+          <span className="speech-tail" style={{ transform: `translateX(${tail})` }} aria-hidden="true" />
+        </blockquote>
 
-           {/* Visualizzazione degli hint con animazioni e stili migliorati */}
-           {hintRevealed && !revealed && (
-             <div className="shrink-0 mt-2 animate-fadeIn">
-               <div className="px-3 py-1.5 sm:py-2 rounded-xl bg-black/40 backdrop-blur-sm border-2 border-amber-400/50 shadow-2xl">
-                 <p className="text-white text-xs sm:text-sm leading-snug drop-shadow-lg"
-                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                   <span className="mr-1.5" style={{ filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.8))' }}>💡</span>
-                   <span className="font-bold text-amber-300 mr-1.5">Hint:</span>
-                   {current.hint_short}
-                 </p>
-               </div>
-             </div>
-           )}
-
-           {superHintRevealed && !revealed && (
-             <div className="shrink-0 mt-2 animate-fadeIn">
-               <div className="px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-green-900/60 to-emerald-800/60 backdrop-blur-sm border-2 border-green-400/50 shadow-2xl">
-                 <p className="text-white text-xs sm:text-sm leading-snug drop-shadow-lg"
-                    style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                   <span className="mr-1.5" style={{ filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.8))' }}>🚀</span>
-                   <span className="font-bold text-green-300 mr-1.5">Super Hint:</span>
-                   {current.hint_more}
-                 </p>
-               </div>
-             </div>
-           )}
-           
-
-
-                     {/* Container delle opzioni con grid responsive migliorato - compatto */}
-           <div className="mt-2 sm:mt-3 relative min-h-0 flex flex-col">
-            {/* FASE 1: Cards dei personaggi OPPURE Animazione Game Over */}
-            {!gameOver && !revealed && !showGameOverAnimation && (
-                         <div className="choice-grid grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1 gap-2 sm:gap-3 md:gap-4">
-              {mappedChoices.map((c, idx) => {
-                const isDisabled = disabledOptions.includes(idx);
-                const isWrongSelection = isDisabled && used2ndChance; // È l'opzione sbagliata selezionata
-                return (
-                  <button
-                    key={idx}
-                    disabled={isDisabled}
-                    onClick={() => onAnswer(idx)}
-                    className={`group overflow-hidden rounded-xl border transition shadow-lg h-full min-h-0 flex flex-col ${
-                      isWrongSelection 
-                        ? 'border-red-500 bg-red-900/40 backdrop-blur-sm text-left opacity-70 cursor-not-allowed' 
-                        : isDisabled 
-                        ? 'border-white/20 bg-black/20 backdrop-blur-sm text-left opacity-60 cursor-not-allowed'
-                        : 'border-white/20 bg-black/20 backdrop-blur-sm text-left hover:shadow-2xl hover:border-white/40 hover:scale-105 hover:bg-black/30 transition-all duration-300'
-                    }`}
-                  >
-                    <div className="w-full min-h-0 overflow-hidden relative flex-grow">
-                      <img
-                        src={getPortrait(c.label)}
-                        alt={c.label}
-                        className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-300"
-                        loading="lazy"
-                      />
-                      {/* Overlay per l'opzione sbagliata */}
-                      {isWrongSelection && (
-                        <div className="absolute inset-0 bg-red-600/50 backdrop-blur-sm flex items-center justify-center">
-                          <div className="text-4xl sm:text-5xl">❌</div>
-                        </div>
-                      )}
-                      
-                      {/* Overlay per il nome con font size responsive */}
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-1 sm:p-2 group-hover:from-black/95 group-hover:via-black/70 transition-all duration-300">
-                        <div className="font-bold text-xs sm:text-sm md:text-base text-white drop-shadow-lg leading-tight group-hover:text-amber-100 transition-colors duration-300"
-                             style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.9), 1px 1px 2px rgba(0, 0, 0, 1)' }}>
-                          {c.label}
-                        </div>
-                      </div>
-                    </div>
+        {phase !== 'answer' ? (
+          <>
+            {/* Aiuti e, al loro posto, l'esito: stessa altezza, così i volti non si spostano */}
+            <div className="mt-7 flex h-10 shrink-0 items-center gap-2 md:h-11" aria-live="polite">
+              {phase !== 'asking' ? (
+                <p className="rise leading-5 md:text-base">
+                  <span className={`mr-2 text-base font-semibold md:text-lg ${phase === 'won' ? 'text-gold' : 'text-brick'}`}>{outcome.title}</span>
+                  <span className="inline-block text-soft">{outcome.text}</span>
+                </p>
+              ) : isLevels ? (
+                aids.map(({ label, onUse, used, active }) => (
+                  <button key={label} onClick={onUse} disabled={used} className="aid" data-active={active || undefined}>
+                    {label}
                   </button>
-                );
-              })}
+                ))
+              ) : (
+                <p className="text-base text-soft">Chi l'ha detto?</p>
+              )}
             </div>
+
+            {hints.length > 0 && (
+              <dl className="hints">
+                {hints.map(({ label, text }) => (
+                  <div key={label} className="rise">
+                    <dt className="mr-1.5 inline font-semibold text-gold">{label}</dt>
+                    <dd className="inline">{text}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
 
-            {/* FASE 1.5: Animazione Game Over (sostituisce le cards quando si sbaglia) */}
-            {!revealed && showGameOverAnimation && (
-              <div className="choice-grid w-full bg-gradient-to-br from-red-900/95 via-red-800/90 to-red-600/95 backdrop-blur-xl rounded-3xl border-2 border-red-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
-                {/* Particelle animate di sfondo rosse */}
-                <div className="absolute inset-0 overflow-hidden">
-                  <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-red-300/60 rounded-full animate-ping" style={{ animationDelay: '0s' }}></div>
-                  <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-red-200/80 rounded-full animate-ping" style={{ animationDelay: '0.5s' }}></div>
-                  <div className="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-red-400/50 rounded-full animate-ping" style={{ animationDelay: '1s' }}></div>
-                  <div className="absolute bottom-1/4 left-1/2 w-1 h-1 bg-red-300/70 rounded-full animate-ping" style={{ animationDelay: '0.3s' }}></div>
-                </div>
-                
-                {/* Contenuto principale */}
-                <div className="text-center relative z-10 flex flex-col items-center justify-center h-full py-8">
-                  {/* Messaggio di sconfitta */}
-                  <div className="text-xl sm:text-2xl text-red-100 font-semibold mb-4 drop-shadow-lg"
-                       style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)' }}>
-                    {isTimeoutGameOver 
-                      ? (gameMode === 'millionaire' 
-                          ? `Tempo scaduto alla fatica ${i + 1}`
-                          : `Tempo scaduto alla domanda ${i + 1}`)
-                      : (gameMode === 'millionaire' 
-                          ? `Hai sbagliato alla fatica ${i + 1}`
-                          : `Hai sbagliato alla domanda ${i + 1}`)
-                    }
-                  </div>
-                  
-                  {/* Emoji finale */}
-                  <div className="text-5xl animate-bounce" style={{ animationDuration: '0.8s' }}>
-                    {gameMode === 'millionaire' ? '💀' : '⚔️'}
-                  </div>
-                  
-
-                  
-                  {/* Indicatore di caricamento per la risposta corretta */}
-                  <div className="mt-4 flex justify-center">
-                    <div className="text-sm text-red-300">
-                      Mostrando risposta corretta...
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Bordo luminoso animato rosso */}
-                <div className="absolute inset-0 rounded-3xl border-2 border-red-300/40 animate-pulse"></div>
+            <div className="faces-box mt-2 md:mt-4">
+              <div className="faces">
+                {mappedChoices.map((c, idx) => (
+                  <button key={idx} disabled={phase !== 'asking' || disabledOptions.includes(idx)} onClick={({ currentTarget: face }) => { setChosenX(face.offsetLeft + face.offsetWidth / 2); onAnswer(idx); }} className="face" data-state={faceState(idx)}>
+                    <img src={getPortrait(c.label)} alt={c.label} />
+                    <span className="face-name" aria-hidden="true">{c.label}</span>
+                  </button>
+                ))}
               </div>
-            )}
+            </div>
+          </>
+        ) : (
+          <section className="answer rise mt-7">
+            <img className="answer-face" src={getPortrait(current.choices[current.correctIndex])} alt="" />
+            <div className="self-center lg:self-start md:mt-4 lg:mt-0">
+              <p className={`flex items-center gap-1.5 font-semibold md:text-base ${isCorrect ? 'text-gold' : 'text-brick'}`}>
+                {isCorrect && <Icon name="check" />}
+                {isTimeoutGameOver ? "Tempo scaduto, l'ha detto" : isCorrect ? "Esatto, l'ha detto" : "Sbagliato, l'ha detto"}
+              </p>
+              <h2 className="text-balance font-read text-2xl leading-7 md:text-[34px] md:leading-10">{current.author}</h2>
+            </div>
 
-            {/* FASE 2: Animazione di scalata (risposta corretta) */}
-            {!gameOver && revealed && selected !== null && mappedChoices[selected]?.isCorrect && showClimbingAnimation && (
-              <div className="choice-grid w-full bg-gradient-to-br from-purple-900/95 via-purple-800/90 to-purple-600/95 backdrop-blur-xl rounded-3xl border-2 border-purple-300/60 shadow-2xl flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
-                {/* Particelle animate di sfondo */}
-                <div className="absolute inset-0 overflow-hidden">
-                  <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-purple-300/60 rounded-full animate-ping" style={{ animationDelay: '0s' }}></div>
-                  <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-200/80 rounded-full animate-ping" style={{ animationDelay: '0.5s' }}></div>
-                  <div className="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-purple-400/50 rounded-full animate-ping" style={{ animationDelay: '1s' }}></div>
-                  <div className="absolute bottom-1/4 left-1/2 w-1 h-1 bg-purple-300/70 rounded-full animate-ping" style={{ animationDelay: '0.3s' }}></div>
-                </div>
-                
-                {/* Contenuto principale */}
-                <div className="text-center relative z-10 flex flex-col items-center justify-center h-full py-8">
-                  {/* Testo del livello con effetto glow */}
-                  <div className="text-4xl sm:text-5xl font-black text-white mb-3 drop-shadow-2xl"
-                       style={{ 
-                         textShadow: '0 0 20px rgba(168, 85, 247, 0.8), 0 0 40px rgba(168, 85, 247, 0.4)',
-                         animation: 'pulse 2s infinite'
-                       }}>
-                    {gameMode === 'millionaire'
-                      ? (currentLevel === getQuestionsPerGame(currentTheme, gameMode) ? '🏆 VITTORIA FINALE!' : `Fatica ${currentLevel} Superata!`)
-                      : `🔥 Streak: ${streak} 🔥`
-                    }
-                  </div>
-                  
-                  {/* Messaggio motivazionale */}
-                  <div className="text-xl sm:text-2xl text-purple-100 font-semibold mb-4 drop-shadow-lg"
-                       style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)' }}>
-                    {gameMode === 'millionaire'
-                      ? (currentLevel === getQuestionsPerGame(currentTheme, gameMode) 
-                          ? '🎉 Hai completato tutte le Fatiche! 🎉' 
-                          : 'Continua la scalata verso l\'Olimpo!')
-                      : `Continua la battaglia! Pts: ${score}`
-                    }
-                  </div>
-                  
-                  {/* Emoji finale con animazione */}
-                  <div className="text-5xl animate-bounce" style={{ animationDuration: '0.8s' }}>
-                    {gameMode === 'millionaire' 
-                      ? (currentLevel === 12 ? '🏆' : '⬆️')
-                      : '⚔️'
-                    }
-                  </div>
-                  
-                  {/* Barra di progresso animata - solo per Verso l'Olimpo */}
-                  {gameMode === 'millionaire' && (
-                    <>
-                      <div className="mt-4 w-48 h-2 bg-purple-800/50 rounded-full overflow-hidden mx-auto">
-                        <div className="h-full bg-gradient-to-r from-purple-400 to-purple-600 rounded-full animate-pulse"
-                             style={{ width: `${(currentLevel / getQuestionsPerGame(currentTheme, gameMode)) * 100}%` }}></div>
-                      </div>
-                      
-                      {/* Testo progresso */}
-                      <div className="mt-2 text-sm text-purple-200 font-medium">
-                        {currentLevel}/{getQuestionsPerGame(currentTheme, gameMode)} livelli completati
-                      </div>
-                    </>
-                  )}
-                  
+            {/* Spiegazione: testo lungo, scorre nel suo riquadro; le azioni restano sempre visibili sotto */}
+            <div data-long-content className="answer-text">
+              <h3 className="font-semibold text-gold">Contesto</h3>
+              <p>{current.context}</p>
+              <h3 className="mt-3 font-semibold text-gold">Perché trae in inganno</h3>
+              <p>{current.ambiguity_note}</p>
+              <a href={current.source_link} target="_blank" rel="noreferrer" className="link min-h-11 gap-1.5 py-2 text-sm underline underline-offset-4">
+                <span>Fonte: {current.source_title}</span>
+                <Icon name="source" size={16} />
+              </a>
+            </div>
 
-                </div>
-                
-                {/* Bordo luminoso animato */}
-                <div className="absolute inset-0 rounded-3xl border-2 border-purple-300/40 animate-pulse"></div>
+            <div className="answer-actions">
+              {/* Livello e punti restano nella testata; la streak lì è già tornata a zero */}
+              {isFinished && !isLevels && (
+                <p className="mb-2 tabular-nums text-soft md:text-base">
+                  Hai chiuso con una streak di <span className="font-semibold text-cream">{finalStreak}</span>
+                </p>
+              )}
+              <div className="flex gap-2 md:gap-3">
+                {isFinished ? (
+                  <>
+                    <button onClick={onBackToMenu} className="btn-quiet">Torna al menu</button>
+                    <button onClick={restart} className="btn">Nuova partita</button>
+                  </>
+                ) : (
+                  <button onClick={next} className="btn">Prossima domanda</button>
+                )}
               </div>
-            )}
+            </div>
+          </section>
+        )}
+      </main>
 
-
-
-
-
-
-
-            {/* FASE 4: Overlay della risposta con spiegazioni e bottoni (dopo l'animazione) */}
-            {revealed && (selected !== null || isTimeoutGameOver || (gameMode === 'millionaire' && gameOver)) && !showClimbingAnimation && !showGameOverAnimation && (
-              <div className="w-full max-h-full min-h-0 flex flex-col bg-black/80 backdrop-blur-md rounded-2xl border-2 border-white/30 shadow-2xl">
-                {/* Spiegazione: testo lungo, scorre dentro il pannello; le azioni restano sempre visibili sotto */}
-                <div data-long-content className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 sm:px-6 sm:pt-5">
-                                 <div className="text-center max-w-2xl mx-auto w-full">
-                  <div className="mb-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-                    {isTimeoutGameOver ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">⏰ Tempo Scaduto!</div>
-                    ) : (gameMode === 'millionaire' && gameOver) ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">⏰ Tempo Scaduto!</div>
-                    ) : (selected !== null && mappedChoices[selected]?.isCorrect) ? (
-                      <div className="text-2xl sm:text-3xl font-bold text-green-400 drop-shadow-lg">✅ Corretto!</div>
-                    ) : (
-                      <div className="text-2xl sm:text-3xl font-bold text-red-400 drop-shadow-lg">❌ Errato.</div>
-                    )}
-                    <div className="text-base sm:text-lg text-white drop-shadow-lg"
-                         style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>
-                      Autore: <span className="font-bold text-amber-300">{current.author}</span>
-                    </div>
-                  </div>
-
-                  {historicalMode && (
-                    <div className="mb-3 sm:mb-4 text-left space-y-2 sm:space-y-2">
-                      <div className="p-2 sm:p-3 bg-black/40 backdrop-blur-sm rounded-lg border-l-4 border-amber-500 border border-white/20">
-                        <p className="text-xs sm:text-sm leading-relaxed">
-                          <span className="font-semibold text-amber-300 drop-shadow-lg">Contesto:</span> 
-                          <span className="text-white drop-shadow-lg ml-1"
-                                style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>{current.context}</span>
-                        </p>
-                      </div>
-                      <div className="p-2 sm:p-3 bg-black/40 backdrop-blur-sm rounded-lg border-l-4 border-orange-500 border border-white/20">
-                        <p className="text-xs sm:text-sm leading-relaxed">
-                          <span className="font-semibold text-orange-300 drop-shadow-lg">Perché trae in inganno:</span> 
-                          <span className="text-white drop-shadow-lg ml-1"
-                                style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}>{current.ambiguity_note}</span>
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Fonte della citazione */}
-                  <div className="mb-3 sm:mb-4 text-center">
-                    <a
-                      href={current.source_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center min-h-11 px-3 sm:px-4 py-1.5 rounded-lg border border-white/30 bg-black/30 backdrop-blur-sm hover:bg-black/50 text-xs sm:text-sm font-medium transition-colors text-white text-center w-full sm:w-auto drop-shadow-lg"
-                      style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
-                    >
-                      📚 Fonte: {current.source_title}
-                    </a>
-                  </div>
-                                 </div>
-                </div>
-
-                {/* Esito e azioni: sempre visibili in fondo al pannello */}
-                <div className="shrink-0 px-3 pb-3 pt-2 sm:px-6 sm:pb-5 border-t border-white/10">
-                                 <div className="text-center max-w-2xl mx-auto w-full">
-                                    {/* Statistiche finali per Battaglia di Achille quando si sbaglia o scade il tempo, e per Verso l'Olimpo quando si sbaglia o scade il tempo */}
-                  {(gameMode !== 'millionaire' && (isTimeoutGameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ||
-                   (gameMode === 'millionaire' && (gameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ? (
-                      <div className="mb-2 sm:mb-3 text-center">
-                        <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                          <div className={`backdrop-blur-sm rounded-lg border-2 p-2 flex items-center justify-between ${
-                            gameMode === 'millionaire' 
-                              ? 'bg-gradient-to-r from-purple-900/60 to-blue-800/60 border-purple-400/50' 
-                              : 'bg-gradient-to-r from-orange-900/60 to-red-800/60 border-orange-400/50'
-                          }`}>
-                            <div className="flex items-center gap-2">
-                              <div className={`text-xs font-medium ${
-                                gameMode === 'millionaire' ? 'text-purple-200' : 'text-orange-200'
-                              }`}>
-                                {gameMode === 'millionaire' ? 'Fatica' : 'Streak'}
-                              </div>
-                            </div>
-                            <div className={`text-lg font-bold ${
-                              gameMode === 'millionaire' ? 'text-purple-300' : 'text-orange-300'
-                            }`}>
-                              {gameMode === 'millionaire' ? (i + 1) : finalStreak}
-                            </div>
-                          </div>
-                          <div className="bg-gradient-to-r from-blue-900/60 to-indigo-800/60 backdrop-blur-sm rounded-lg border-2 border-blue-400/50 p-2 flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <div className="text-xs text-blue-200 font-medium">Pts</div>
-                            </div>
-                            <div className="text-lg font-bold text-blue-300">{score}</div>
-                          </div>
-                        </div>
-
-                      </div>
-                  ) : null}
-
-                  {/* Bottoni di azione con layout responsive */}
-                  <div className="flex flex-row gap-2 sm:gap-3 justify-center items-stretch sm:items-center">
-                                        {/* Bottoni diversi per modalità Verso l'Olimpo se si è sbagliato O se si è vinto, e per Battaglia di Achille se si è sbagliato O se è scaduto il tempo */}
-                    {(gameMode === 'millionaire' && (gameOver || (selected !== null && (!mappedChoices[selected]?.isCorrect || (mappedChoices[selected]?.isCorrect && i === getQuestionsPerGame(currentTheme, gameMode) - 1))))) || 
-                     (gameMode !== 'millionaire' && (isTimeoutGameOver || (selected !== null && !mappedChoices[selected]?.isCorrect))) ? (
-                      <>
-                        <button 
-                          onClick={onBackToMenu} 
-                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold hover:from-red-600 hover:to-red-700 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
-                          style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
-                        >
-                          🏠 Torna al Menu
-                        </button>
-                        <button 
-                          onClick={() => {
-                            // Reset completo dello stato
-                            setI(0);
-                            setScore(0);
-                            setStreak(0);
-                            setQuestionScores([]);
-                            setIsPreloading(false);
-                            setUsed5050(false);
-                            setUsedHint(false);
-                            setUsedSuperHint(false);
-                                                        setUsed2ndChance(false);
-                            setIs2ndChanceActive(false);
-                            setHintRevealed(false);
-                            setSuperHintRevealed(false);
-                            setDisabledOptions([]);
-                            setRevealed(false);
-                            setSelected(null);
-                            setTimeLeft(gameMode === 'millionaire' ? 60 : 45);
-                            setShowClimbingAnimation(false);
-                            setCurrentLevel(0);
-                            setCompletedLevels(0);
-                            setShowGameOverAnimation(false);
-                            setGameOver(false);
-                            setIsTimeoutGameOver(false);
-                            
-                            // Reset del contatore hints per modalità Eracle (solo per nuova partita)
-                            if (gameMode === 'millionaire') {
-                              setHintsUnused(4);
-                            } else {
-                              setHintsUnused(0);
-                            }
-                            
-                            // Rimescola le domande per la nuova partita
-                            
-                            // Ottieni le domande corrette in base al tema
-                            const currentItems = getQuotesByTheme(currentTheme);
-                            
-                            if (gameMode === 'millionaire') {
-                              // Modalità Verso l'Olimpo: seleziona nuove domande per difficoltà progressiva
-                              const selectedQuestions: number[] = [];
-                              const questionsPerGame = getQuestionsPerGame(currentTheme, gameMode);
-                              const difficultyMap = getDifficultyMap(questionsPerGame);
-                              
-                              if (currentTheme === 'mista') {
-                                // Per il tema misto (Gran Sapiarca), usa selezione ponderata
-                                const weightedQuestions = selectWeightedQuestions(questionsPerGame, usedQuestions);
-                                const allItems = [...CLASSIC_QUOTES, ...ENTERTAINMENT_QUOTES, ...TRASH_QUOTES];
-                                
-                                // Trova gli indici delle domande selezionate
-                                for (const question of weightedQuestions) {
-                                  const originalIndex = allItems.findIndex(item => item.id === question.id);
-                                  if (originalIndex !== -1) {
-                                    selectedQuestions.push(originalIndex);
-                                  }
-                                }
-                              } else {
-                                // Per gli altri temi, usa la logica originale
-                                for (let i = 0; i < questionsPerGame; i++) {
-                                  const difficultyRange = difficultyMap[i];
-                                  const availableQuestions = currentItems.filter(item => 
-                                    item.difficulty >= difficultyRange.min && item.difficulty <= difficultyRange.max
-                                  );
-                                  
-                                  if (availableQuestions.length > 0) {
-                                    const randomQuestion = availableQuestions[Math.floor(Math.random() * availableQuestions.length)];
-                                    const originalIndex = currentItems.findIndex(item => item.id === randomQuestion.id);
-                                    selectedQuestions.push(originalIndex);
-                                  } else {
-                                    // Fallback: se non ci sono domande per questa difficoltà, prendi una casuale
-                                    const randomIndex = Math.floor(Math.random() * currentItems.length);
-                                    const fallbackQuestion = currentItems[randomIndex];
-                                    const originalIndex = currentItems.findIndex(item => item.id === fallbackQuestion.id);
-                                    selectedQuestions.push(originalIndex);
-                                  }
-                                }
-                              }
-                              
-                              setOrder(selectedQuestions);
-                            } else {
-                              // Modalità classica: estrai casualmente nuove domande
-                              if (currentTheme === 'mista') {
-                                // Per il tema misto, usa la selezione ponderata anche per la modalità classic
-                                const weightedQuestions = selectWeightedQuestions(1, usedQuestions);
-                                const allItems = [...CLASSIC_QUOTES, ...ENTERTAINMENT_QUOTES, ...TRASH_QUOTES];
-                                
-                                if (weightedQuestions.length > 0) {
-                                  const selectedQuestion = weightedQuestions[0];
-                                  const originalIndex = allItems.findIndex(item => item.id === selectedQuestion.id);
-                                  if (originalIndex !== -1) {
-                                    setOrder([originalIndex]);
-                                  } else {
-                                    setOrder([]);
-                                  }
-                                } else {
-                                  setOrder([]);
-                                }
-                              } else {
-                                // Per gli altri temi, usa la logica originale
-                                const questionsPerGame = getQuestionsPerGame(currentTheme, gameMode);
-                                const shuffledIndices = shuffle(currentItems.map((_, k) => k));
-                                setOrder(shuffledIndices.slice(0, questionsPerGame));
-                              }
-                            }
-                          }} 
-                          className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold hover:from-purple-600 hover:to-purple-700 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
-                          style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
-                        >
-                          🔄 Nuova Partita
-                        </button>
-                      </>
-                    ) : (
-                      <button 
-                        onClick={next} 
-                        className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold hover:from-amber-600 hover:to-orange-600 transition-colors shadow-lg text-sm sm:text-base flex-1 sm:flex-none min-h-11 drop-shadow-lg"
-                        style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)' }}
-                      >
-                        {gameMode === 'millionaire' 
-                          ? (i < getQuestionsPerGame(currentTheme, gameMode) - 1 ? "Prossima Domanda" : "Nuovo Round")
-                          : (isTimeoutGameOver ? "Nuova Partita" : "Prossima Domanda")
-                        }
-                      </button>
-                    )}
-                  </div>
-                </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        </div>
-      </div>
-      
-      
-      
-      </HeroImagePreloader>
-      
-      {/* Leaderboard */}
       {showLeaderboard && (
         <Leaderboard
           onClose={() => setShowLeaderboard(false)}
@@ -1803,4 +1260,3 @@ export default function ChiLHaDetto({
     </>
   );
 }
-

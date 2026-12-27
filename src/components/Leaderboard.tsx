@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { leaderboardApi, LeaderboardApiError, readCache, writeCache, localUpsert, type LeaderboardData, type LeaderboardEntry } from '../lib/leaderboard';
+import { THEME_TEXT, formatPoints } from '../lib/modes';
+import { Icon, Segmented } from './ui';
 
 interface LeaderboardProps {
   onClose: () => void;
@@ -51,66 +53,6 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
       return mode;
     }
     return `${theme}_${mode}` as keyof LeaderboardData;
-  };
-
-  // Funzione per ottenere i colori dei bottoni di switch in base al tema
-  const getSwitchButtonColors = (mode: 'achille' | 'eracle') => {
-    if (currentTheme === 'intrattenimento') {
-      if (mode === 'eracle') {
-        // HOLLYWOOD - viola
-        return {
-          selected: 'bg-purple-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-purple-500/20'
-        };
-      } else {
-        // Superstar - fucsia/rosa
-        return {
-          selected: 'bg-pink-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-pink-500/20'
-        };
-      }
-    } else if (currentTheme === 'trash') {
-      if (mode === 'eracle') {
-        // Memelord - blu elettrico
-        return {
-          selected: 'bg-blue-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-blue-500/20'
-        };
-      } else {
-        // Memegod - verde neon
-        return {
-          selected: 'bg-green-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-green-500/20'
-        };
-      }
-    } else if (currentTheme === 'mista') {
-      if (mode === 'eracle') {
-        // Gran Sapiarca - arancione
-        return {
-          selected: 'bg-orange-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-orange-500/20'
-        };
-      } else {
-        // Il Supremo - giallo
-        return {
-          selected: 'bg-yellow-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-yellow-500/20'
-        };
-      }
-    } else {
-      // Tema classica - colori originali
-      if (mode === 'eracle') {
-        return {
-          selected: 'bg-purple-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-purple-500/20'
-        };
-      } else {
-        return {
-          selected: 'bg-amber-500 text-white shadow-lg',
-          unselected: 'text-white/70 hover:text-white/90 hover:bg-amber-500/20'
-        };
-      }
-    }
   };
 
   // Blocca il cambio di modalità se disableModeSwitch è true
@@ -277,35 +219,6 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
     }
   };
 
-  const getModeTitle = () => {
-    const baseMode = (gameMode === 'millionaire' || gameMode === 'classic') ? 'Eracle' : 'Achille';
-    
-    // Mappa i temi ai nomi delle modalità
-    const themeNames = {
-      'classica': { eracle: 'Eracle', achille: 'Achille' },
-      'intrattenimento': { eracle: 'Verso la Fama', achille: 'Superstar' },
-      'trash': { eracle: 'Verso la Fama', achille: 'Memelord' },
-      'mista': { eracle: 'Gran Sapiarca', achille: 'Il Supremo' }
-    };
-    
-    return themeNames[currentTheme][showMode] || baseMode;
-  };
-
-  const getModeDescription = () => {
-    const descriptions = {
-      'classica': { eracle: '🏛️ Le 12 Fatiche - Top 5', achille: '🏛️ Aristeia Infinita - Top 5' },
-      'intrattenimento': { eracle: '🎬 Hollywood - Top 5', achille: '🎬 Superstar - Top 5' },
-      'trash': { eracle: '🗑️ Memelord - Top 5', achille: '🗑️ Memegod - Top 5' },
-      'mista': { eracle: '🌟 Gran Sapiarca - Top 5', achille: '🌟 Il Supremo - Top 5' }
-    };
-    
-    return descriptions[currentTheme][showMode] || '🌟 Top 5';
-  };
-
-  const getStreakLabel = () => {
-    return (gameMode === 'millionaire' || gameMode === 'classic') ? 'Fatica' : 'Streak';
-  };
-
   // Crea una versione temporanea della leaderboard con il nuovo record se presente
   const getCurrentLeaderboard = () => {
     const leaderboardKey = getLeaderboardKey(currentTheme, showMode);
@@ -338,344 +251,90 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
   };
 
   const currentModeLeaderboard = getCurrentLeaderboard();
-
-  if (loading) {
-    const isEracleMode = (gameMode === 'millionaire' || gameMode === 'classic');
-    const containerGradient = isEracleMode 
-      ? 'bg-gradient-to-br from-purple-900 to-blue-900' 
-      : 'bg-gradient-to-br from-amber-900 to-orange-900';
-    const borderColor = isEracleMode 
-      ? 'border-purple-400/30' 
-      : 'border-amber-400/30';
-    const spinnerColor = isEracleMode 
-      ? 'border-purple-300/30 border-t-purple-400' 
-      : 'border-amber-300/30 border-t-amber-400';
-
-    return (
-      <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-        <div className={`${containerGradient} rounded-2xl p-4 sm:p-6 border-2 ${borderColor} shadow-2xl`}>
-          <div className="text-center">
-            <div className={`w-8 h-8 sm:w-10 sm:h-10 border-4 ${spinnerColor} rounded-full animate-spin mx-auto mb-3`}></div>
-            <p className="text-white font-semibold text-sm sm:text-base">Caricamento leaderboard...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Determina i colori in base alla modalità visualizzata e al tema
-  const isEracleMode = showMode === 'eracle';
-  
-  // Colori specifici per tema
-  const getThemeColors = () => {
-    if (currentTheme === 'intrattenimento') {
-      return {
-        containerGradient: isEracleMode 
-          ? 'bg-gradient-to-br from-purple-900 to-indigo-900' // HOLLYWOOD - gradiente viola
-          : 'bg-gradient-to-br from-pink-900 to-rose-900', // superstar - gradiente fucsia/rosa
-        borderColor: isEracleMode 
-          ? 'border-purple-400/30' 
-          : 'border-pink-400/30',
-        accentColor: isEracleMode 
-          ? 'text-purple-200' 
-          : 'text-pink-200'
-      };
-    } else if (currentTheme === 'trash') {
-      return {
-        containerGradient: isEracleMode 
-          ? 'bg-gradient-to-br from-blue-900 to-cyan-900' // memelord - gradiente blu elettrico
-          : 'bg-gradient-to-br from-green-900 to-emerald-900', // memegod - gradiente verde neon
-        borderColor: isEracleMode 
-          ? 'border-blue-400/30' 
-          : 'border-green-400/30',
-        accentColor: isEracleMode 
-          ? 'text-blue-200' 
-          : 'text-green-200'
-      };
-    } else {
-      // Tema classica o mista - colori originali
-      return {
-        containerGradient: isEracleMode 
-          ? 'bg-gradient-to-br from-purple-900 to-blue-900' 
-          : 'bg-gradient-to-br from-amber-900 to-orange-900',
-        borderColor: isEracleMode 
-          ? 'border-purple-400/30' 
-          : 'border-amber-400/30',
-        accentColor: isEracleMode 
-          ? 'text-purple-200' 
-          : 'text-amber-200'
-      };
-    }
-  };
-  
-  const themeColors = getThemeColors();
-  const containerGradient = themeColors.containerGradient;
-  const borderColor = themeColors.borderColor;
-  const accentColor = themeColors.accentColor;
-
-  // Funzione per ottenere i colori delle posizioni in base al tema
-  const getPositionColors = (index: number) => {
-    if (currentTheme === 'intrattenimento') {
-      if (isEracleMode) {
-        // HOLLYWOOD - gradiente viola
-        return index === 0 
-          ? 'bg-gradient-to-r from-purple-600/40 to-indigo-600/40 border-purple-400/50 shadow-lg'
-          : index === 1
-          ? 'bg-gradient-to-r from-purple-500/40 to-indigo-500/40 border-purple-400/50'
-          : index === 2
-          ? 'bg-gradient-to-r from-purple-400/40 to-indigo-400/40 border-purple-300/50'
-          : 'bg-gradient-to-r from-purple-800/40 to-indigo-800/40 border-purple-400/30';
-      } else {
-        // superstar - gradiente fucsia/rosa
-        return index === 0 
-          ? 'bg-gradient-to-r from-pink-600/40 to-rose-600/40 border-pink-400/50 shadow-lg'
-          : index === 1
-          ? 'bg-gradient-to-r from-pink-500/40 to-rose-500/40 border-pink-400/50'
-          : index === 2
-          ? 'bg-gradient-to-r from-pink-400/40 to-rose-400/40 border-pink-300/50'
-          : 'bg-gradient-to-r from-pink-800/40 to-rose-800/40 border-pink-400/30';
-      }
-    } else if (currentTheme === 'trash') {
-      if (isEracleMode) {
-        // memelord - gradiente blu elettrico
-        return index === 0 
-          ? 'bg-gradient-to-r from-blue-600/40 to-cyan-600/40 border-blue-400/50 shadow-lg'
-          : index === 1
-          ? 'bg-gradient-to-r from-blue-500/40 to-cyan-500/40 border-blue-400/50'
-          : index === 2
-          ? 'bg-gradient-to-r from-blue-400/40 to-cyan-400/40 border-blue-300/50'
-          : 'bg-gradient-to-r from-blue-800/40 to-cyan-800/40 border-blue-400/30';
-      } else {
-        // memegod - gradiente verde neon
-        return index === 0 
-          ? 'bg-gradient-to-r from-green-600/40 to-emerald-600/40 border-green-400/50 shadow-lg'
-          : index === 1
-          ? 'bg-gradient-to-r from-green-500/40 to-emerald-500/40 border-green-400/50'
-          : index === 2
-          ? 'bg-gradient-to-r from-green-400/40 to-emerald-400/40 border-green-300/50'
-          : 'bg-gradient-to-r from-green-800/40 to-emerald-800/40 border-green-400/30';
-      }
-    } else {
-      // Tema classica o mista - colori originali
-      return index === 0 
-        ? 'bg-gradient-to-r from-yellow-600/40 to-amber-600/40 border-yellow-400/50 shadow-lg' 
-        : index === 1
-        ? 'bg-gradient-to-r from-gray-500/40 to-gray-600/40 border-gray-400/50'
-        : index === 2
-        ? 'bg-gradient-to-r from-orange-600/40 to-red-600/40 border-orange-400/50'
-        : 'bg-gradient-to-r from-amber-800/40 to-orange-800/40 border-amber-400/30';
-    }
-  };
-
-  // Funzione per ottenere i colori dei numeri di posizione
-  const getPositionNumberColors = (index: number) => {
-    if (currentTheme === 'intrattenimento') {
-      if (isEracleMode) {
-        // HOLLYWOOD - viola
-        return index === 0 ? 'bg-purple-500 text-white' :
-               index === 1 ? 'bg-purple-400 text-white' :
-               index === 2 ? 'bg-purple-300 text-black' :
-               'bg-purple-600 text-white';
-      } else {
-        // superstar - fucsia/rosa
-        return index === 0 ? 'bg-pink-500 text-white' :
-               index === 1 ? 'bg-pink-400 text-white' :
-               index === 2 ? 'bg-pink-300 text-black' :
-               'bg-pink-600 text-white';
-      }
-    } else if (currentTheme === 'trash') {
-      if (isEracleMode) {
-        // memelord - blu elettrico
-        return index === 0 ? 'bg-blue-500 text-white' :
-               index === 1 ? 'bg-blue-400 text-white' :
-               index === 2 ? 'bg-blue-300 text-black' :
-               'bg-blue-600 text-white';
-      } else {
-        // memegod - verde neon
-        return index === 0 ? 'bg-green-500 text-white' :
-               index === 1 ? 'bg-green-400 text-white' :
-               index === 2 ? 'bg-green-300 text-black' :
-               'bg-green-600 text-white';
-      }
-    } else {
-      // Tema classica o mista - colori originali
-      return index === 0 ? 'bg-yellow-500 text-black' :
-             index === 1 ? 'bg-gray-400 text-black' :
-             index === 2 ? 'bg-orange-500 text-white' :
-             'bg-amber-600 text-white';
-    }
-  };
+  const { name: themeName, level, modes } = THEME_TEXT[currentTheme];
+  const isLevels = showMode === 'eracle';
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-      <div className={`${containerGradient} rounded-2xl p-3 sm:p-4 border-2 ${borderColor} shadow-2xl max-w-xl w-full max-h-[95vh] overflow-y-auto`}>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-3 sm:mb-4">
+    <div className="appear fixed inset-0 z-50 flex items-center justify-center bg-deep/80 p-2 md:p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="leaderboard-title" className="flex max-h-full w-full max-w-xl flex-col overflow-y-auto rounded-2xl border border-line bg-night p-4 md:p-6">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-white mb-1 drop-shadow-lg">
-              Leaderboard {getModeTitle()}
-            </h2>
-            <p className={`${accentColor} font-medium text-sm`}>
-              {getModeDescription()}
-            </p>
+            <h2 id="leaderboard-title" className="text-2xl font-semibold leading-8 md:text-[28px]">Classifica {modes[showMode].name}</h2>
+            <p className="text-soft">{themeName}, Top 5</p>
           </div>
-          
-          <button
-            onClick={onClose}
-            className="text-white/70 hover:text-white transition-colors duration-200 p-1 sm:p-2 hover:bg-white/10 rounded-full"
-          >
-            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button onClick={onClose} aria-label="Chiudi" className="link -mr-3 -mt-1 h-11 w-11 shrink-0 justify-center">
+            <Icon name="close" size={20} />
           </button>
         </div>
 
-        {/* Mode Switch - Solo se non disabilitato */}
         {!disableModeSwitch && (
-          <div className="flex items-center justify-center mb-3 sm:mb-4">
-            <div className="bg-white/10 rounded-xl p-1 backdrop-blur-sm">
-              <button 
-                onClick={() => setShowMode('eracle')}
-                className={`px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-200 text-sm ${
-                  showMode === 'eracle' 
-                    ? getSwitchButtonColors('eracle').selected 
-                    : getSwitchButtonColors('eracle').unselected
-                }`}
-              >
-                {currentTheme === 'classica' ? '🏔️ Eracle' : 
-                 currentTheme === 'intrattenimento' ? '🏔️ Hollywood' :
-                 currentTheme === 'trash' ? '🏔️ Memelord' :
-                 '🏔️ Gran Sapiarca'}
-              </button>
-              <button 
-                onClick={() => setShowMode('achille')}
-                className={`px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-200 text-sm ${
-                  showMode === 'achille' 
-                    ? getSwitchButtonColors('achille').selected 
-                    : getSwitchButtonColors('achille').unselected
-                }`}
-              >
-                {currentTheme === 'classica' ? '⚔️ Achille' : 
-                 currentTheme === 'intrattenimento' ? '⚔️ Superstar' :
-                 currentTheme === 'trash' ? '⚔️ Memegod' :
-                 '⚔️ Il Supremo'}
-              </button>
-            </div>
-          </div>
+          <Segmented
+            label="Modalità"
+            className="mt-4 grid-cols-2"
+            options={(['eracle', 'achille'] as const).map((mode) => ({ value: mode, label: modes[mode].name }))}
+            value={showMode}
+            onChange={setShowMode}
+          />
         )}
 
         {/* Form per salvare nuovo record */}
         {showSaveForm && (
-          <div className={`mb-3 sm:mb-4 p-3 ${isEracleMode ? 'bg-gradient-to-r from-purple-900/60 to-blue-800/60 border-purple-400/50' : 'bg-gradient-to-r from-green-900/60 to-emerald-800/60 border-green-400/50'} rounded-xl border-2`}>
-            <h3 className={`${isEracleMode ? 'text-purple-200' : 'text-green-200'} font-bold mb-2 flex items-center gap-2 text-sm`}>
-              🎉 Sei nella Top 5!
-            </h3>
-            <p className={`${isEracleMode ? 'text-purple-100' : 'text-green-100'} text-xs mb-2 sm:mb-3`}>
-              Inserisci il tuo nome per confermare il record:
-            </p>
-            
-            <div className="flex flex-row gap-2">
+          <div className="mt-4 rounded-xl bg-raised p-3 md:p-4">
+            <h3 className="text-base font-semibold text-gold">Sei nella Top 5</h3>
+            <label htmlFor="player-name" className="text-soft">Inserisci il tuo nome per confermare il record</label>
+            <div className="mt-2 flex gap-2">
               <input
+                id="player-name"
                 type="text"
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
-                placeholder="Il tuo nome..."
-                className={`flex-1 min-w-0 px-3 py-2 bg-black/40 border ${isEracleMode ? 'border-purple-400/30 focus:border-purple-400' : 'border-green-400/30 focus:border-green-400'} rounded-lg text-white placeholder-gray-400 focus:outline-none text-sm`}
+                placeholder="Il tuo nome"
+                className="h-12 min-w-0 flex-1 rounded-[10px] border border-line bg-deep px-3 text-base text-cream placeholder:text-muted"
                 maxLength={20}
-                onKeyPress={(e) => e.key === 'Enter' && handleSaveRecord()}
+                onKeyDown={(e) => e.key === 'Enter' && handleSaveRecord()}
               />
-              <button
-                onClick={handleSaveRecord}
-                disabled={!playerName.trim() || saving}
-                className={`shrink-0 px-4 py-2 ${isEracleMode ? 'bg-purple-600 hover:bg-purple-700' : 'bg-green-600 hover:bg-green-700'} disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors duration-200 text-sm`}
-              >
-                {saving ? 'Salvando...' : 'Conferma'}
+              <button onClick={handleSaveRecord} disabled={!playerName.trim() || saving} className="btn shrink-0 px-4 disabled:bg-night">
+                {saving ? 'Salvo' : 'Conferma'}
               </button>
             </div>
           </div>
         )}
 
-        {/* Errore */}
-        {error && (
-          <div className="mb-3 sm:mb-4 p-3 bg-red-900/60 rounded-xl border-2 border-red-400/50">
-            <p className="text-red-200 font-medium text-sm">{error}</p>
-          </div>
-        )}
+        {error && <p role="alert" className="mt-4 text-brick">{error}</p>}
 
-        {/* Leaderboard */}
-        <div className="space-y-2">
-          {currentModeLeaderboard.length === 0 ? (
-            <div className="text-center py-4">
-              <p className={`${accentColor} text-sm font-medium`}>
-                Nessun record ancora! Sii il primo a entrare nella leaderboard!
-              </p>
-            </div>
+        {/* Altezza di cinque righe anche mentre carica o se è vuota, così la finestra non salta */}
+        <ol className="mt-3 min-h-[280px]" aria-busy={loading}>
+          {loading ? (
+            <li className="py-4 text-soft">Carico la classifica</li>
+          ) : currentModeLeaderboard.length === 0 ? (
+            <li className="py-4 text-soft">Nessun record ancora, il primo posto è libero</li>
           ) : (
             currentModeLeaderboard.map((entry, index) => {
-              const isTemporary = (entry as any).isTemporary;
+              const isTemporary = 'isTemporary' in entry;
               return (
-                <div
-                  key={entry.id}
-                  className={`flex items-center justify-between px-3 py-2 sm:p-3 rounded-xl border-2 transition-all duration-200 ${
-                    isTemporary
-                      ? 'bg-gradient-to-r from-green-600/60 to-emerald-600/60 border-green-400/70 shadow-xl animate-pulse'
-                      : getPositionColors(index)
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    {/* Posizione */}
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-sm ${
-                      isTemporary
-                        ? 'bg-green-500 text-white'
-                        : getPositionNumberColors(index)
-                    }`}>
-                      {index + 1}
-                    </div>
-                    
-                    {/* Nome */}
-                    <div>
-                      <p className={`font-bold text-sm sm:text-base ${
-                        isTemporary ? 'text-green-100' : 'text-white'
-                      }`}>
-                        {entry.name}
-                        {isTemporary && <span className="ml-2 text-green-300">✨</span>}
-                      </p>
-                      <p className={`text-xs ${
-                        isTemporary ? 'text-green-200' : accentColor
-                      }`}>
-                        {isTemporary ? 'Nuovo record!' : new Date(entry.timestamp).toLocaleDateString('it-IT')}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* Statistiche */}
-                  <div className="text-right">
-                    <p className={`font-bold text-sm sm:text-base ${
-                      isTemporary ? 'text-green-100' : 'text-white'
-                    }`}>
-                      {entry.streak} {showMode === 'eracle' ? (entry.streak === 1 ? 'Fatica' : 'Fatiche') : 'Streak'}
-                    </p>
-                    <p className={`text-xs ${
-                      isTemporary ? 'text-green-200' : accentColor
-                    }`}>
-                      {entry.score.toLocaleString()} pts
-                    </p>
-                  </div>
-                </div>
+                <li key={isTemporary ? 'temp' : entry.id} className={`flex h-14 items-center gap-3 border-b border-line last:border-0 ${isTemporary ? 'text-gold' : ''}`}>
+                  <span className={`w-6 font-read text-2xl tabular-nums ${index === 0 || isTemporary ? 'text-gold' : 'text-soft'}`}>{index + 1}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-base font-semibold leading-6">{entry.name}</span>
+                    <span className="block text-xs text-soft">
+                      {isTemporary ? 'Nuovo record' : new Date(entry.timestamp).toLocaleDateString('it-IT')}
+                    </span>
+                  </span>
+                  <span className="text-right tabular-nums">
+                    <span className="block text-base font-semibold leading-6">
+                      {isLevels ? `${entry.streak} ${(entry.streak === 1 ? level.one : level.many).toLowerCase()}` : `Streak ${entry.streak}`}
+                    </span>
+                    <span className="block text-xs text-soft">{formatPoints(entry.score)} punti</span>
+                  </span>
+                </li>
               );
             })
           )}
-        </div>
+        </ol>
 
-        {/* Footer */}
-        <div className={`mt-2 sm:mt-3 pt-1.5 sm:pt-2 border-t ${borderColor.replace('/30', '/20')}`}>
-          <p className={`${accentColor} text-xs text-center`}>
-            {showMode === 'eracle' 
-              ? 'Ordinati per fatiche superate, poi per punteggio.'
-              : 'Ordinati per streak raggiunta, poi per punteggio.'
-            }
-          </p>
-        </div>
+        <p className="mt-2 text-xs text-muted">
+          In ordine di {isLevels ? `${level.many.toLowerCase()} ${level.passedMany}` : 'streak raggiunta'}, poi di punteggio
+        </p>
       </div>
     </div>
   );
