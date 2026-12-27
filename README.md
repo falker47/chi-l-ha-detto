@@ -122,7 +122,7 @@ The application uses:
 
 The server-side API handles database access, validation, record updates, and rankings. Database credentials are not required by the frontend bundle.
 
-The repository's [`vercel.json`](vercel.json) configures the `fra1` Function region, Vite build output, and SPA routing that excludes `/api` from the frontend fallback.
+The repository's [`vercel.json`](vercel.json) configures the `fra1` Function region, Vite build output, and SPA routing that excludes `/api` and `/assets` from the frontend fallback, so a missing script answers 404 instead of the HTML page.
 
 ## Run locally
 
