@@ -1247,14 +1247,13 @@ export default function ChiLHaDetto({
       {showLeaderboard && (
         <Leaderboard
           onClose={() => setShowLeaderboard(false)}
-          gameMode={gameMode === 'classic' ? 'achille' : gameMode}
-          currentTheme={currentTheme}
+          mode={mode}
+          theme={currentTheme}
           currentStreak={gameMode === 'millionaire' ? currentLevel : finalStreak}
           currentScore={score}
           onSaveRecord={() => {
             setRecordSaved(true);
           }}
-          disableModeSwitch={true} // Disabilita i bottoni di switch nella schermata game over
         />
       )}
     </>

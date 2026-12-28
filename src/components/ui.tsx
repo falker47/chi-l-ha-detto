@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import PosterTitle from './PosterTitle';
 
 // Pezzi usati da più schermate: icone, pulsante Esci, scelta a segmenti, caricamento.
 const ICONS = {
@@ -47,7 +46,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
 export function Loading({ children }: { children: ReactNode }) {
   return (
     <div className="grid h-dvh place-content-center justify-items-center gap-6 bg-night px-6 text-center" role="status">
-      <PosterTitle className="w-[min(82vw,440px)]" />
+      <p className="home-title">Chi l'ha detto?</p>
       <p className="flex items-center gap-3 text-soft">
         <span className="h-5 w-5 animate-spin rounded-full border-2 border-raised border-t-gold" aria-hidden="true" />
         {children}

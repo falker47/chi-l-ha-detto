@@ -1,28 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
 import ChiLHaDetto from "./components/ChiLHaDetto";
 import Leaderboard from "./components/Leaderboard";
-import PosterTitle from "./components/PosterTitle";
-import { BackButton, Loading } from "./components/ui";
-import { THEME_TEXT, toMode, type GameMode } from "./lib/modes";
-import { themes, type Mode, type Theme } from "../shared/leaderboard";
+import { BackButton, Loading, Segmented } from "./components/ui";
+import { THEME_TEXT, openThemes, toMode, type GameMode } from "./lib/modes";
+import { modes as allModes, type Theme } from "../shared/leaderboard";
 
-// Illustrazioni del manifesto. Nella home sono una fascia larga quanto lo schermo: «top» è l'altezza da tenere
-// in vista, «wide» la versione panoramica per il desktop. Nel tutorial su desktop stanno in una colonna: «focus»
-// è il punto da tenere in vista in orizzontale.
+// Illustrazioni del manifesto. Nella home riempiono lo schermo, sul telefono con la versione verticale;
+// nel tutorial su desktop stanno in una colonna: «focus» è il punto da tenere in vista in orizzontale.
 type ArtName = 'hero-bg' | 'hero-bg-entertainment' | 'hero-bg-trash' | 'eracle-mode' | 'achille-mode';
-const ART: Record<ArtName, { focus: string; top: string; wide?: string }> = {
-  'hero-bg': { focus: '62%', top: '20%', wide: 'images/home/hero-bg-wide.webp' },
-  'hero-bg-entertainment': { focus: '50%', top: '12%' },
-  'hero-bg-trash': { focus: '50%', top: '10%' },
-  'eracle-mode': { focus: '14%', top: '16%' },
-  'achille-mode': { focus: '82%', top: '10%' },
+const ART: Record<ArtName, { focus: string; phone: string }> = {
+  'hero-bg': { focus: '62%', phone: 'hero-bg-mobile' },
+  'hero-bg-entertainment': { focus: '50%', phone: 'hero-bg-mobile-entertainment' },
+  'hero-bg-trash': { focus: '50%', phone: 'hero-bg-mobile-trash' },
+  'eracle-mode': { focus: '14%', phone: 'eracle-mode-mobile' },
+  'achille-mode': { focus: '82%', phone: 'achille-mode-mobile' },
 };
-const DESKTOP = '(min-width: 1024px)';
-const artUrl = (name: ArtName) => `images/${name}.png`;
-
-// Ritagli delle stesse illustrazioni: uno per tema e uno per modalità
-const themeArt = (theme: Theme) => `images/home/${theme}.webp`;
-const modeArt = (theme: Theme, mode: Mode) => `images/home/${theme}-${mode}.webp`;
+const PHONE = '(max-width: 767.98px)';
+const artUrl = (name: string) => `images/${name}.png`;
 
 // Il tema sceglie l'illustrazione; Classica e Mista mostrano l'eroe della modalità scelta.
 const getArt = (theme: Theme, gameMode: GameMode | null): ArtName => {
@@ -43,12 +37,12 @@ function PosterArt({ name, home = false }: { name: ArtName; home?: boolean }) {
     <div className="poster-art">
       {layers.map((layer, index) => (
         <picture key={layer}>
-          {home && ART[layer].wide && <source media={DESKTOP} srcSet={ART[layer].wide} />}
+          {home && <source media={PHONE} srcSet={artUrl(ART[layer].phone)} />}
           <img
             src={artUrl(layer)}
             alt=""
             className={index > 0 ? 'appear' : undefined}
-            style={{ '--focus': ART[layer].focus, '--top': ART[layer].top } as React.CSSProperties}
+            style={{ '--focus': ART[layer].focus } as React.CSSProperties}
           />
         </picture>
       ))}
@@ -68,50 +62,48 @@ function MainMenu({ gameMode, setGameMode, currentTheme, setCurrentTheme, onStar
   const { modes } = THEME_TEXT[currentTheme];
 
   return (
-    <main className="poster home">
+    <main className="home">
       <PosterArt home name={getArt(currentTheme, gameMode)} />
-      <section className="poster-panel console">
-        <h1 className="console-title"><PosterTitle /></h1>
+      <div className="home-body">
+        <h1 className="home-title">Chi l'ha detto?</h1>
+        <p className="home-lead">Testa la tua conoscenza su citazioni e il loro contesto storico</p>
 
-        <div role="group" aria-label="Tema" className="themes">
-          {themes.map((theme) => (
-            <button key={theme} aria-pressed={theme === currentTheme} onClick={() => setCurrentTheme(theme)} className="theme">
-              <img src={themeArt(theme)} alt="" />
-              <span>{THEME_TEXT[theme].name}</span>
-            </button>
-          ))}
+        <nav aria-label="Menu" className="home-nav">
+          <button onClick={onShowLeaderboard} className="btn-quiet">Top 5</button>
+          <button onClick={onShowTutorial} className="btn-quiet">Tutorial</button>
+        </nav>
+
+        {openThemes.length > 1 && (
+          <Segmented
+            label="Tema"
+            className="w-full max-w-[640px]"
+            options={openThemes.map((theme) => ({ value: theme, label: THEME_TEXT[theme].name }))}
+            value={currentTheme}
+            onChange={setCurrentTheme}
+          />
+        )}
+
+        <div className="home-panel">
+          <div role="group" aria-label="Modalità di gioco" className="modes">
+            {(['millionaire', 'classic'] as const).map((mode) => {
+              const text = modes[toMode(mode)];
+              return (
+                <button key={mode} aria-pressed={gameMode === mode} onClick={() => setGameMode(mode)} className="mode" data-mode={toMode(mode)}>
+                  <img src={artUrl(`${toMode(mode)}-btn`)} alt="" />
+                  <span className="mode-name">{text.name}</span>
+                  <span className="mode-tagline">{text.tagline}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="home-about">{gameMode ? modes[toMode(gameMode)].about : 'Seleziona una delle due modalità di gioco'}</p>
         </div>
 
-        <div role="group" aria-label="Modalità di gioco" className="modes">
-          {(['millionaire', 'classic'] as const).map((mode) => {
-            const text = modes[toMode(mode)];
-            return (
-              <button key={mode} aria-pressed={gameMode === mode} onClick={() => setGameMode(mode)} className="mode">
-                <span className="mode-art"><img src={modeArt(currentTheme, toMode(mode))} alt="" /></span>
-                <span className="mode-text">
-                  <span className="text-lg font-semibold leading-6 md:text-[22px] md:leading-7">{text.name}</span>
-                  <span className="text-balance text-xs text-soft md:text-sm xl:text-xs">{text.tagline}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="start">
-          <p className="text-pretty text-soft">
-            {gameMode ? modes[toMode(gameMode)].about : 'Testa la tua conoscenza su citazioni e il loro contesto storico. Seleziona una delle due modalità di gioco.'}
-          </p>
-          <button onClick={onStartGame} disabled={!gameMode} className="btn w-full">Inizia la partita</button>
-        </div>
-
-        <div className="console-links">
-          <button onClick={onShowLeaderboard} className="link h-11">Top 5</button>
-          <button onClick={onShowTutorial} className="link h-11">Tutorial</button>
-          <a href="https://falker47.github.io/" target="_blank" rel="noopener noreferrer" className="link ml-auto h-11 text-xs text-muted">
-            © {new Date().getFullYear()} Maurizio Falconi falker47
-          </a>
-        </div>
-      </section>
+        <button onClick={onStartGame} disabled={!gameMode} className="btn home-start">Inizia la partita</button>
+      </div>
+      <a href="https://falker47.github.io/" target="_blank" rel="noopener noreferrer" className="link home-credit">
+        © {new Date().getFullYear()} Maurizio Falconi falker47
+      </a>
     </main>
   );
 }
@@ -137,10 +129,16 @@ const TUTORIAL: Record<TutorialTab, { title: string; items: { term: string; text
       ],
     },
     {
-      title: 'Temi disponibili',
-      items: themes.map((theme) => {
-        const { name, levels, modes } = THEME_TEXT[theme];
-        return { term: name, text: `${modes.eracle.name} (${levels} livelli) e ${modes.achille.name} (infinita)` };
+      title: openThemes.length > 1 ? 'Temi disponibili' : 'Le due modalità',
+      items: openThemes.flatMap((theme) => {
+        const { name, levels, level, modes } = THEME_TEXT[theme];
+        const steps = `${levels} ${level.many.toLowerCase()}`;
+        return openThemes.length > 1
+          ? [{ term: name, text: `${modes.eracle.name} (${steps}) e ${modes.achille.name} (infinita)` }]
+          : [
+              { term: modes.eracle.name, text: `${steps} di difficoltà crescente, con gli aiuti` },
+              { term: modes.achille.name, text: 'Partita infinita, senza aiuti' },
+            ];
       }),
     },
   ],
@@ -148,7 +146,7 @@ const TUTORIAL: Record<TutorialTab, { title: string; items: { term: string; text
     {
       title: 'Modalità a livelli',
       items: [
-        { term: 'Domande', text: '12 di difficoltà crescente, 15 per Gran Sapiarca' },
+        { term: 'Domande', text: `12 di difficoltà crescente${openThemes.includes('mista') ? ', 15 per Gran Sapiarca' : ''}` },
         { term: 'Aiuti', text: '50/50, Hint, Super Hint e 2nd Chance' },
         { term: 'Errore', text: 'Chiude la partita, tranne con 2nd Chance' },
         { term: 'Obiettivo', text: 'Completare tutti i livelli' },
@@ -263,7 +261,7 @@ function TutorialScreen({ art, onBackToMenu }: { art: ArtName; onBackToMenu: () 
 function App() {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameMode, setGameMode] = useState<GameMode | null>(null); // Default: nessuna modalità selezionata
-  const [currentTheme, setCurrentTheme] = useState<Theme>('classica'); // Default: tema classica
+  const [currentTheme, setCurrentTheme] = useState<Theme>(openThemes[0]);
   const [imagesPreloaded, setImagesPreloaded] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
@@ -273,9 +271,11 @@ function App() {
     const ready = () => setImagesPreloaded(true);
     const first = new Image();
     first.onload = first.onerror = ready;
-    first.src = (window.matchMedia(DESKTOP).matches && ART['hero-bg'].wide) || artUrl('hero-bg');
-    const others = [...(Object.keys(ART) as ArtName[]).map(artUrl), ...themes.flatMap((theme) => [modeArt(theme, 'eracle'), modeArt(theme, 'achille')])];
-    others.forEach((url) => { new Image().src = url; });
+    const phone = window.matchMedia(PHONE).matches;
+    const url = (name: ArtName) => artUrl(phone ? ART[name].phone : name);
+    first.src = url('hero-bg');
+    const others = openThemes.flatMap((theme) => [getArt(theme, null), getArt(theme, 'millionaire'), getArt(theme, 'classic')]);
+    [...others.map(url), ...allModes.map((mode) => artUrl(`${mode}-btn`))].forEach((src) => { new Image().src = src; });
 
     // Fallback: dopo 2 secondi apri comunque
     const timer = setTimeout(ready, 2000);
@@ -305,10 +305,8 @@ function App() {
       {showLeaderboard && (
         <Leaderboard
           onClose={() => setShowLeaderboard(false)}
-          gameMode={gameMode === 'classic' ? 'achille' : (gameMode || 'millionaire')}
-          currentTheme={currentTheme}
-          currentStreak={0}
-          currentScore={0}
+          mode={gameMode ? toMode(gameMode) : 'eracle'}
+          theme={currentTheme}
         />
       )}
     </>

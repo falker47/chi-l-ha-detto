@@ -1,37 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { leaderboardApi, LeaderboardApiError, readCache, writeCache, localUpsert, type LeaderboardData, type LeaderboardEntry } from '../lib/leaderboard';
-import { THEME_TEXT, formatPoints } from '../lib/modes';
+import { THEME_TEXT, formatPoints, openThemes } from '../lib/modes';
+import { emptyLeaderboard, leaderboardKey, type Mode, type Theme } from '../../shared/leaderboard';
 import { Icon, Segmented } from './ui';
 
 interface LeaderboardProps {
   onClose: () => void;
-  gameMode: 'achille' | 'millionaire' | 'classic';
-  currentTheme?: 'classica' | 'intrattenimento' | 'trash' | 'mista';
+  mode: Mode; // classifica da cui si parte: quella scelta nel menu o quella appena giocata
+  theme: Theme;
   currentStreak?: number;
   currentScore?: number;
   onSaveRecord?: (name: string) => void;
-  disableModeSwitch?: boolean; // Nuovo parametro per disabilitare i bottoni di switch
 }
 
-const Leaderboard: React.FC<LeaderboardProps> = ({ 
-  onClose, 
-  gameMode, 
-  currentTheme = 'classica',
-  currentStreak = 0, 
-  currentScore = 0,
-  onSaveRecord,
-  disableModeSwitch = false
-}) => {
-  const [leaderboard, setLeaderboard] = useState<LeaderboardData>({ 
-    achille: [], 
-    eracle: [],
-    intrattenimento_achille: [],
-    intrattenimento_eracle: [],
-    trash_achille: [],
-    trash_eracle: [],
-    mista_achille: [],
-    mista_eracle: []
-  });
+const Leaderboard: React.FC<LeaderboardProps> = ({ onClose, mode, theme, currentStreak = 0, currentScore = 0, onSaveRecord }) => {
+  const [leaderboard, setLeaderboard] = useState<LeaderboardData>(emptyLeaderboard);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showSaveForm, setShowSaveForm] = useState(false);
@@ -43,25 +26,11 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
   const [playerName, setPlayerName] = useState('');
   const [saving, setSaving] = useState(false);
   const [recordAlreadySaved, setRecordAlreadySaved] = useState(false);
-  const [showMode, setShowMode] = useState<'achille' | 'eracle'>(
-    (gameMode === 'millionaire' || gameMode === 'classic') ? 'eracle' : 'achille'
-  );
-
-  // Funzione per ottenere la chiave della leaderboard in base al tema e modalità
-  const getLeaderboardKey = (theme: string, mode: 'achille' | 'eracle'): keyof LeaderboardData => {
-    if (theme === 'classica') {
-      return mode;
-    }
-    return `${theme}_${mode}` as keyof LeaderboardData;
-  };
-
-  // Blocca il cambio di modalità se disableModeSwitch è true
-  useEffect(() => {
-    if (disableModeSwitch) {
-      const currentMode = (gameMode === 'millionaire' || gameMode === 'classic') ? 'eracle' : 'achille';
-      setShowMode(currentMode);
-    }
-  }, [disableModeSwitch, gameMode]);
+  // Classifica in vista: si sfoglia liberamente, il record resta legato alla partita giocata
+  const [showMode, setShowMode] = useState(mode);
+  const [showTheme, setShowTheme] = useState(theme);
+  const playedKey = leaderboardKey(theme, mode);
+  const showsPlayed = showMode === mode && showTheme === theme;
 
   // The API returns only this theme's two Top 5 lists.
   useEffect(() => {
@@ -70,11 +39,11 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
     setLeaderboard(cached);
     setLoading(true);
     setError(null);
-    leaderboardApi.getAll(currentTheme).then(data => {
+    leaderboardApi.getAll(showTheme).then(data => {
       if (cancelled) return;
       const merged = { ...cached };
       for (const mode of ['achille', 'eracle'] as const) {
-        const key = getLeaderboardKey(currentTheme, mode);
+        const key = leaderboardKey(showTheme, mode);
         merged[key] = data[key];
       }
       setLeaderboard(merged);
@@ -85,17 +54,14 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [currentTheme]);
+  }, [showTheme]);
 
   // Controlla se il punteggio attuale merita di essere salvato
   useEffect(() => {
     
     // Solo se abbiamo un punteggio valido, non è già stato salvato, e la leaderboard è stata caricata
     if (currentStreak > 0 && currentScore > 0 && !recordAlreadySaved && !loading) {
-      const currentMode = (gameMode === 'millionaire' || gameMode === 'classic') ? 'eracle' : 'achille';
-      const leaderboardKey = getLeaderboardKey(currentTheme, currentMode);
-      const currentModeLeaderboard = leaderboard[leaderboardKey];
-      
+      const currentModeLeaderboard = leaderboard[playedKey];
       
       let isTop5 = false;
       
@@ -121,7 +87,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
     } else {
       setShowSaveForm(false);
     }
-  }, [leaderboard, currentStreak, currentScore, gameMode, currentTheme, recordAlreadySaved, loading]);
+  }, [leaderboard, currentStreak, currentScore, playedKey, recordAlreadySaved, loading]);
 
   // Reset del flag quando si chiude la leaderboard
   useEffect(() => {
@@ -137,13 +103,11 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
     
     try {
       setSaving(true);
-      const currentMode = (gameMode === 'millionaire' || gameMode === 'classic') ? 'eracle' : 'achille';
-      const leaderboardKey = getLeaderboardKey(currentTheme, currentMode);
 
       // Salva su classifica online
       const updatedRecords = await leaderboardApi.addRecord(
-        currentMode,
-        currentTheme,
+        mode,
+        theme,
         playerName.trim(),
         currentStreak,
         currentScore
@@ -152,7 +116,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
       // Aggiorna la leaderboard locale
       const newLeaderboard = {
         ...leaderboard,
-        [leaderboardKey]: updatedRecords
+        [playedKey]: updatedRecords
       };
       setLeaderboard(newLeaderboard);
       setError(null);
@@ -177,15 +141,13 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
       }
       
       // Fallback: salva localmente anche se classifica online non risponde
-      const currentMode = (gameMode === 'millionaire' || gameMode === 'classic') ? 'eracle' : 'achille';
-      const leaderboardKey = getLeaderboardKey(currentTheme, currentMode);
-      const currentModeLeaderboard = leaderboard[leaderboardKey] || [];
+      const currentModeLeaderboard = leaderboard[playedKey] || [];
       
       // Crea il nuovo record
       const newRecord: LeaderboardEntry = {
         id: Date.now(), // ID temporaneo
-        mode: currentMode,
-        theme: currentTheme,
+        mode,
+        theme,
         name: playerName.trim(),
         streak: currentStreak,
         score: currentScore,
@@ -197,7 +159,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 
       const newLeaderboard = {
         ...leaderboard,
-        [leaderboardKey]: updatedLeaderboard
+        [playedKey]: updatedLeaderboard
       };
       
       setLeaderboard(newLeaderboard);
@@ -221,11 +183,10 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 
   // Crea una versione temporanea della leaderboard con il nuovo record se presente
   const getCurrentLeaderboard = () => {
-    const leaderboardKey = getLeaderboardKey(currentTheme, showMode);
-    const baseLeaderboard = leaderboard[leaderboardKey] || [];
+    const baseLeaderboard = leaderboard[leaderboardKey(showTheme, showMode)] || [];
     
     // Se c'è un nuovo record da salvare, inseriscilo temporaneamente nella classifica
-    if (showSaveForm && currentStreak > 0 && currentScore > 0) {
+    if (showSaveForm && showsPlayed) {
       const newRecord = {
         id: 'temp-' + Date.now(),
         name: 'Tu',
@@ -251,7 +212,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
   };
 
   const currentModeLeaderboard = getCurrentLeaderboard();
-  const { name: themeName, level, modes } = THEME_TEXT[currentTheme];
+  const { name: themeName, level, modes } = THEME_TEXT[showTheme];
   const isLevels = showMode === 'eracle';
 
   return (
@@ -267,18 +228,25 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
           </button>
         </div>
 
-        {!disableModeSwitch && (
+        {openThemes.length > 1 && (
           <Segmented
-            label="Modalità"
-            className="mt-4 grid-cols-2"
-            options={(['eracle', 'achille'] as const).map((mode) => ({ value: mode, label: modes[mode].name }))}
-            value={showMode}
-            onChange={setShowMode}
+            label="Tema"
+            className="mt-4"
+            options={openThemes.map((value) => ({ value, label: THEME_TEXT[value].name }))}
+            value={showTheme}
+            onChange={setShowTheme}
           />
         )}
+        <Segmented
+          label="Modalità"
+          className={`${openThemes.length > 1 ? 'mt-2' : 'mt-4'} shrink-0 grid-cols-2`}
+          options={(['eracle', 'achille'] as const).map((value) => ({ value, label: modes[value].name }))}
+          value={showMode}
+          onChange={setShowMode}
+        />
 
         {/* Form per salvare nuovo record */}
-        {showSaveForm && (
+        {showSaveForm && showsPlayed && (
           <div className="mt-4 rounded-xl bg-raised p-3 md:p-4">
             <h3 className="text-base font-semibold text-gold">Sei nella Top 5</h3>
             <label htmlFor="player-name" className="text-soft">Inserisci il tuo nome per confermare il record</label>

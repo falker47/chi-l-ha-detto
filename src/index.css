@@ -42,32 +42,32 @@
     background: inherit; clip-path: polygon(0 0, 100% 0, 18% 100%);
   }
 
-  /* Home: l'illustrazione è una fascia larga quanto lo schermo, così nessun soggetto resta tagliato di lato;
-     il titolo del manifesto sta a cavallo del bordo, sotto ci sono temi e modalità con le loro illustrazioni. */
-  .home { grid-template-rows: minmax(110px, 1fr) minmax(min-content, 70dvh); }
-  .home .poster-art img { object-position: 50% var(--top); }
-  .console { @apply gap-2; padding-top: calc(var(--title) * 0.1 + 6px); --title: min(82vw, 330px); }
-  .console-title { @apply absolute left-1/2 top-0; width: var(--title); transform: translate(-50%, -42%); }
-  /* Il font è quello di sistema: ogni colonna si allarga se la sua scritta è più lunga della parte che le spetta. */
-  .themes { @apply grid gap-1.5; grid-template-columns: repeat(var(--columns, 2), minmax(min-content, 1fr)); }
-  .theme, .mode { @apply overflow-hidden rounded-xl bg-raised text-left ring-1 ring-inset ring-line transition-colors; position: relative; }
-  .theme { @apply flex h-10 items-center gap-2.5 rounded-[10px] pr-2 text-soft; }
-  .theme img { @apply h-full w-11 shrink-0 object-cover; }
-  .modes { @apply grid min-h-0 flex-1 grid-cols-2 gap-2; }
-  .mode { @apply flex flex-col; }
-  .mode-art { @apply relative min-h-16 flex-1 self-stretch overflow-hidden; }
-  .mode-art img { @apply absolute inset-0 h-full w-full object-cover transition-transform duration-300; object-position: 50% 25%; }
-  .mode-text { @apply flex flex-col gap-0.5 p-3 pt-2; overflow-wrap: anywhere; }
-  .theme::after, .mode::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--ring, transparent); }
-  .theme[aria-pressed="true"] { @apply font-semibold text-cream; }
-  .theme[aria-pressed="true"], .mode[aria-pressed="true"] { --ring: theme("colors.gold"); }
-  .mode[aria-pressed="true"] .mode-art img { transform: scale(1.05); }
-  .start { @apply flex flex-col justify-between gap-2; }
-  .start p { min-height: 60px; }
-  .console-links { @apply flex items-center gap-5; }
-  @media (hover: hover) {
-    .theme:hover, .mode:hover { @apply text-cream; background: theme("colors.raised-hover"); }
-  }
+  /* Home: l'illustrazione riempie lo schermo, scurita quanto basta per leggere; tutto il resto sta al centro. */
+  .home { @apply relative flex min-h-dvh flex-col; }
+  .home .poster-art { @apply absolute inset-0; }
+  .home .poster-art img { object-position: center; }
+  .home .poster-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(11 17 41 / 0.5), rgb(11 17 41 / 0.42) 45%, rgb(11 17 41 / 0.72)); }
+  .home-body { @apply relative flex flex-1 flex-col items-center justify-center gap-3 px-4 pt-4 text-center; }
+  .home-title { @apply text-[40px] font-black leading-none tracking-tight text-cream; text-shadow: 0 2px 4px rgb(11 17 41 / 0.9), 0 4px 24px rgb(11 17 41 / 0.7); }
+  .home-lead { @apply text-balance font-medium; text-shadow: 0 1px 3px rgb(11 17 41 / 0.95), 0 0 16px rgb(11 17 41 / 0.9); }
+  .home-nav { @apply flex gap-2; }
+  .home-nav .btn-quiet { @apply h-11 w-28 px-0 text-sm; }
+  .home-panel { @apply w-full max-w-[420px] rounded-3xl border border-line p-3; background: rgb(11 17 41 / 0.82); }
+  .modes { @apply grid gap-2; }
+  .mode { @apply relative flex h-[84px] flex-col items-center justify-center gap-0.5 overflow-hidden rounded-xl bg-deep px-3; color: var(--tone); }
+  .mode[data-mode="eracle"] { --tone: #cbb8ff; }
+  .mode[data-mode="achille"] { --tone: #ffc75e; }
+  .mode img { @apply absolute inset-0 h-full w-full object-cover transition-opacity duration-300; opacity: 0.22; }
+  .mode span { @apply relative; }
+  .mode::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--ring, 1px) var(--tone); }
+  .mode-name { @apply text-2xl font-black leading-7; }
+  .mode-tagline { @apply text-sm font-semibold; }
+  .mode[aria-pressed="true"] { --ring: 3px; @apply text-cream; }
+  .mode[aria-pressed="true"] img { opacity: 0.6; }
+  .home-about { @apply mt-2 grid min-h-[72px] place-items-center text-pretty px-1 text-sm; }
+  .home-start { @apply h-14 rounded-full px-14 text-lg; }
+  .home-credit { @apply relative h-11 self-center text-xs; }
+  @media (hover: hover) { .mode:hover img { opacity: 0.45; } .mode[aria-pressed="true"]:hover img { opacity: 0.6; } }
 
   .game { @apply mx-auto flex h-dvh max-w-[1200px] flex-col px-4 pb-4 pt-2; --portrait: 72px; }
   .aid { @apply h-full flex-1 whitespace-nowrap rounded-lg bg-raised px-1 text-xs transition-colors; }
@@ -103,15 +103,14 @@
 
   @media (min-width: 768px) {
     .poster-panel { @apply px-16 pt-8; }
-    .home { grid-template-rows: minmax(120px, 1fr) minmax(min-content, 58dvh); }
-    .console { @apply gap-3; padding-top: calc(var(--title) * 0.1 + 14px); --title: 520px; }
-    .themes { @apply gap-2; --columns: 4; }
-    .theme { @apply h-12 gap-2 pr-1 text-[13px]; }
-    .theme img { @apply w-9; }
-    .modes { @apply gap-3; }
+    .home-body { @apply gap-4; }
+    .home-title { @apply text-6xl; }
+    .home-nav { @apply gap-3; }
+    .home-panel { @apply w-auto max-w-none p-5; }
+    .modes { @apply grid-cols-2 gap-3; }
+    .mode { @apply h-32 w-[260px]; }
+    .home-about { @apply mt-3 max-w-[532px] text-base; }
     .title { @apply text-[52px] leading-[56px]; }
-    .mode-text { @apply p-4 pt-3; }
-    .start p { @apply text-[15px] leading-[22px]; min-height: 44px; }
     .game { @apply px-8 pb-8 pt-4; --portrait: 100%; }
     .aid { @apply flex-none px-5 text-sm; }
     .hints { @apply mt-3 px-4 py-3 text-[15px] leading-[22px]; }
@@ -131,31 +130,11 @@
     .poster-below .poster-art { order: 2; }
     .poster-below .poster-panel { @apply px-12; }
     .poster-below .poster-panel::before { left: calc(100% - 1px); top: 44%; width: 28px; height: 52px; clip-path: polygon(0 0, 0 100%, 100% 22%); }
-    .home { grid-template-rows: minmax(0, 1fr) auto; }
-    /* Il pannello cresce solo con l'altezza che non serve all'illustrazione panoramica (43vw). */
-    .console {
-      @apply grid gap-x-5 pb-6; --title: clamp(440px, 42vw, 680px);
-      padding-inline: max(32px, calc(50vw - 640px)); padding-top: calc(var(--title) * 0.03);
-      grid-template: 44px clamp(136px, calc(100vh - 43vw - 90px), 190px) / 320px minmax(0, 1fr) 320px; row-gap: clamp(8px, 2vh, 20px);
-    }
-    .console-links { grid-area: 1 / 1 / 2 / -1; }
-    .themes { --columns: 2; }
-    .theme { @apply h-auto pl-1.5; }
-    .theme img { @apply h-9 rounded-md; }
-    .start p { @apply text-sm; }
     .game { --portrait: 300px; }
     .faces { grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); }
     .answer { @apply gap-x-10; grid-template: auto minmax(0, 1fr) auto / var(--portrait) minmax(0, 1fr); }
     .answer-face { grid-row: 1 / -1; }
     .answer-text { max-width: 68ch; }
-  }
-
-  @media (min-width: 1024px) and (max-width: 1279px) { .console { grid-template-columns: 324px minmax(0, 1fr) 224px; } }
-
-  @media (min-width: 1280px) {
-    .mode { @apply flex-row-reverse; }
-    .mode-art { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
-    .mode-text { @apply w-[58%] justify-center py-4 pl-3.5 pr-0; }
   }
 
   @container (max-height: 230px) {

@@ -83,4 +83,8 @@ export const THEME_TEXT: Record<Theme, ThemeText> = {
   },
 };
 
+// Temi giocabili: menu, tutorial e classifica mostrano solo questi. Quando un tema è pronto si aggiunge qui
+// (gli altri sono 'intrattenimento', 'trash' e 'mista', che pesca da tutti e tre).
+export const openThemes: readonly Theme[] = ['classica'];
+
 export const formatPoints = (points: number) => points.toLocaleString('it-IT', { useGrouping: true });

@@ -80,21 +80,9 @@ const VIOLATIONS = `(() => { ${HELPERS}
   return out;
 })()`;
 
-// Nella home l'illustrazione si vede in tutta la sua larghezza e nessuna scritta di temi e modalità resta tagliata.
-const HOME = `(() => {
-  const out = [];
-  const art = [...document.querySelectorAll('.home .poster-art img')].pop();
-  const seen = (art.clientWidth / art.clientHeight) / (art.naturalWidth / art.naturalHeight);
-  if (!(seen > 0.95)) out.push('illustrazione tagliata di lato: se ne vede il ' + Math.round(seen * 100) + '%');
-  for (const el of document.querySelectorAll('.theme, .mode-text')) {
-    const box = el.getBoundingClientRect();
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const r = range.getBoundingClientRect();
-    if (r.right > box.right + 1 || r.bottom > box.bottom + 1) out.push('scritta tagliata: ' + el.textContent);
-  }
-  return out;
-})()`;
+// Nella home nessuna scritta delle modalità resta tagliata.
+const HOME = `[...document.querySelectorAll('.mode')].filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+  .map((el) => 'scritta tagliata: ' + el.textContent)`;
 
 const js = JSON.stringify;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -145,13 +133,11 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
   try {
     await openMenu();
     await check('menu');
-    await click('button', 'Eracle');
-    await check('menu, modalità scelta');
-    for (const theme of ['Trash', 'Mista', 'Intrattenimento', 'Classica']) {
-      await click('button', `^${theme}$`);
-      await check(`menu, tema ${theme}`);
-      for (const v of await page.evaluate<string[]>(HOME)) failures.push(`${where} menu, tema ${theme}: ${v}`);
+    for (const name of ['Eracle', 'Achille']) {
+      await click('button', name);
+      await check(`menu, ${name} scelta`);
     }
+    for (const v of await page.evaluate<string[]>(HOME)) failures.push(`${where} menu: ${v}`);
     await click('button', 'Tutorial');
     await shows('^Tutorial$');
     const tabs = await page.evaluate<number>(`document.querySelectorAll('[role="tab"]').length`);
@@ -161,8 +147,11 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     }
     await openMenu();
     await click('button', 'Top 5');
-    await shows('^Classifica ');
-    await check('classifica dal menu');
+    for (const name of ['Achille', 'Eracle']) {
+      await click('[role="dialog"] button', `^${name}$`);
+      await shows(`^Classifica ${name}$`);
+      await check(`classifica ${name} dal menu`);
+    }
 
     await startGame('Eracle');
     await check('Eracle, domanda');
@@ -182,6 +171,12 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     await check('Eracle, risultato');
     await shows('Sei nella Top 5');
     await check('Eracle, classifica con salvataggio');
+    // A fine partita si sfoglia anche l'altra Top 5; il modulo torna con la classifica giocata
+    await click('[role="dialog"] button', '^Achille$');
+    await shows('^Classifica Achille$');
+    if (await page.evaluate(`!!document.querySelector('#player-name')`)) failures.push(`${where}: salvataggio visibile nella classifica non giocata`);
+    await click('[role="dialog"] button', '^Eracle$');
+    await shows('Sei nella Top 5');
 
     await startGame('Achille');
     await check('Achille, domanda');

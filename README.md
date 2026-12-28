@@ -12,7 +12,7 @@ The game also includes quotations that are popularly attributed to someone witho
 
 ## Choose your challenge
 
-The game offers four Italian-language themes:
+**Only Classica is playable at the moment.** The other three themes are written but hidden until their records are ready; `openThemes` in [`src/lib/modes.ts`](src/lib/modes.ts) lists the themes shown by the menu, tutorial, and leaderboard.
 
 | Theme | Quotation records | Focus |
 | --- | ---: | --- |
@@ -70,7 +70,7 @@ The datasets have not undergone a complete independent, source-by-source histori
 
 ## Leaderboards
 
-The application maintains a **Top 5 for each theme and gameplay mode**, producing eight separate leaderboards.
+The application maintains a **Top 5 for each theme and gameplay mode**, producing eight separate leaderboards. The interface shows those of the playable themes, and players can switch between them from the menu and at the end of a run.
 
 Entries are ranked by:
 
