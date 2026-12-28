@@ -10,8 +10,8 @@
       "F. D. Roosevelt"
     ],
     "correctIndex": 0,
-    "year_or_period": "1943, Seconda guerra mondiale",
-    "source_title": "Operazione Bodyguard - Piano di depistaggio per il D-Day",
+    "year_or_period": "1943",
+    "source_title": "Frase detta a Stalin alla conferenza di Teheran, 30 novembre 1943",
     "source_link": "https://en.wikipedia.org/wiki/Operation_Bodyguard",
     "tags": [
       "guerra",
@@ -20,11 +20,11 @@
     ],
     "difficulty": 4,
     "spiciness": 1,
-    "hint_short": "Strategia militare del XX secolo",
-    "hint_more": "Leader britannico che orchestrò operazioni di depistaggio per confondere il nemico durante la Seconda guerra mondiale, incluso il celebre piano Bodyguard per il D-Day.",
-    "ambiguity_note": "Le opzioni includono Hitler e Stalin, che erano i nemici di Churchill. La frase potrebbe sembrare cinica, ma rifletteva la filosofia militare di Churchill: l'inganno come arma strategica.",
+    "hint_short": "Teheran, 1943",
+    "hint_more": "La disse a un alleato mentre si discuteva dello sbarco in Normandia.",
+    "ambiguity_note": "Attribuzione solida, ma il testimone è lui stesso: la racconta nel quinto volume delle sue memorie di guerra.",
     "language_orig": "EN",
-    "context": "Durante la Seconda guerra mondiale, Churchill sviluppò una filosofia militare basata sull'inganno sistematico. Credeva che in guerra la verità fosse così preziosa da dover essere protetta da una scorta di bugie, trasformando la propaganda in arma strategica."
+    "context": "La disse a Stalin il 30 novembre 1943, mentre si parlava dello sbarco in Normandia. Il piano per ingannare i tedeschi su data e luogo si chiamava ancora Jael: dopo quella battuta fu ribattezzato Bodyguard, «guardia del corpo»."
   },
   {
     "id": "q2",
@@ -38,8 +38,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1892",
-    "source_title": "Lady Windermere's Fan (1892)",
-    "source_link": "https://en.wikipedia.org/wiki/Lady_Windermere%27s_Fan",
+    "source_title": "Il ventaglio di Lady Windermere (1892), atto I",
+    "source_link": "https://it.wikiquote.org/wiki/Oscar_Wilde",
     "tags": [
       "aforismi",
       "edonismo",
@@ -47,15 +47,15 @@
     ],
     "difficulty": 2,
     "spiciness": 0,
-    "hint_short": "Letteratura inglese del XIX secolo",
-    "hint_more": "Scrittore irlandese di commedie teatrali, noto per il suo estetismo e per aver trasformato la propria vita in un'opera d'arte, autore di 'Il ritratto di Dorian Gray'.",
-    "ambiguity_note": "Le opzioni includono Nietzsche (filosofo tedesco) e D'Annunzio (esteta italiano), entrambi noti per il loro edonismo. Kanye West è un'anomalia moderna che potrebbe confondere.",
+    "hint_short": "Londra, a teatro, 1892",
+    "hint_more": "Alla prima comparve davanti al sipario con la sigaretta in mano, e i critici si offesero.",
+    "ambiguity_note": "Nella commedia la dice un personaggio, Lord Darlington: non è una confessione dell'autore.",
     "language_orig": "EN",
-    "context": "Nell'Inghilterra vittoriana del 1892, Wilde sviluppò una filosofia estetica basata sull'edonismo e l'autoironia. Credeva che la vita dovesse essere vissuta come un'opera d'arte, celebrando la bellezza e la tentazione."
+    "context": "È di Lord Darlington, nel primo atto de «Il ventaglio di Lady Windermere». Ha appena chiamato la padrona di casa «affascinante puritana»; lei lo rimprovera per l'aggettivo e lui si giustifica così. La commedia debuttò al St James's Theatre il 20 febbraio 1892."
   },
   {
     "id": "q3",
-    "quote": "Chi combatte con i mostri tema di non diventare egli stesso un mostro…",
+    "quote": "Chi lotta con i mostri deve guardarsi di non diventare, così facendo, un mostro.",
     "author": "Friedrich Nietzsche",
     "choices": [
       "Friedrich Nietzsche",
@@ -65,8 +65,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1886",
-    "source_title": "Al di là del bene e del male (1886), §146",
-    "source_link": "https://en.wikipedia.org/wiki/Beyond_Good_and_Evil",
+    "source_title": "Al di là del bene e del male (1886), aforisma 146",
+    "source_link": "https://it.wikiquote.org/wiki/Friedrich_Nietzsche",
     "tags": [
       "etica",
       "potere",
@@ -74,11 +74,11 @@
     ],
     "difficulty": 5,
     "spiciness": 1,
-    "hint_short": "Filosofia tedesca del XIX secolo",
-    "hint_more": "Filosofo tedesco che scrisse 'Al di là del bene e del male', noto per aver proclamato la 'morte di Dio' e per aver influenzato profondamente il pensiero del Novecento con le sue critiche alla morale tradizionale.",
-    "ambiguity_note": "Le opzioni includono Hitler, che potrebbe sembrare logico dato il tema dei 'mostri', ma Nietzsche morì nel 1900, prima dell'ascesa del nazismo. Jung e Lovecraft sono fuorvianti per il contesto filosofico.",
+    "hint_short": "Lipsia, 1886",
+    "hint_more": "Il libro lo pubblicò a proprie spese. La riga successiva parla di un abisso che ricambia lo sguardo.",
+    "ambiguity_note": "Attribuzione certa. In italiano la frase cambia da una traduzione all'altra.",
     "language_orig": "DE",
-    "context": "Nella Germania del 1886, Nietzsche sviluppò una filosofia critica della morale tradizionale. Credeva che chi lotta contro il male rischia di assorbirne i metodi, trasformandosi nel male stesso."
+    "context": "È l'aforisma 146 di «Al di là del bene e del male», e ha una seconda metà: «E se tu scruterai a lungo in un abisso, anche l'abisso scruterà dentro di te». Nietzsche fece stampare il libro a Lipsia nel 1886, pagandolo di tasca propria."
   },
   {
     "id": "q4",
@@ -92,8 +92,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1887",
-    "source_title": "Lettera a Mandell Creighton (1887)",
-    "source_link": "https://en.wikipedia.org/wiki/John_Dalberg-Acton,_1st_Baron_Acton",
+    "source_title": "Lettera a Mandell Creighton, 5 aprile 1887",
+    "source_link": "https://it.wikiquote.org/wiki/John_Emerich_Edward_Dalberg-Acton",
     "tags": [
       "potere",
       "etica",
@@ -101,11 +101,11 @@
     ],
     "difficulty": 6,
     "spiciness": 1,
-    "hint_short": "Storiografia inglese del XIX secolo",
-    "hint_more": "Storico inglese cattolico, primo barone, noto per aver studiato la storia della libertà.",
-    "ambiguity_note": "Le opzioni includono Machiavelli e Stalin, entrambi associati al potere assoluto. Hobbes potrebbe confondere perché scrisse 'Il Leviatano' sul potere dello stato, ma con prospettiva diversa.",
+    "hint_short": "Inghilterra, 1887",
+    "hint_more": "Era cattolico, ma andò a Roma per opporsi al dogma dell'infallibilità del papa.",
+    "ambiguity_note": "Attenzione a «tende a»: nell'originale c'è («Power tends to corrupt»), nelle citazioni a memoria spesso sparisce.",
     "language_orig": "EN",
-    "context": "Nell'Inghilterra vittoriana del 1887, Acton sviluppò una filosofia liberale basata sulla limitazione del potere. Credeva che il potere assoluto corrompesse inevitabilmente, anche le persone più virtuose."
+    "context": "È in una lettera a Mandell Creighton, autore di una storia del papato che Acton aveva recensito con durezza. Subito dopo la frase rincara la dose: «Great men are almost always bad men», i grandi uomini sono quasi sempre uomini cattivi."
   },
   {
     "id": "q5",
@@ -118,20 +118,20 @@
       "Niccolò Machiavelli"
     ],
     "correctIndex": 0,
-    "year_or_period": "XIX secolo",
-    "source_title": "Aforisma attribuito - Realpolitik (XIX secolo)",
-    "source_link": "https://en.wikipedia.org/wiki/Realpolitik",
+    "year_or_period": "1867 (forma documentata)",
+    "source_title": "Colloquio con Friedrich Meyer von Waldeck, 11 agosto 1867",
+    "source_link": "https://de.wikiquote.org/wiki/Otto_von_Bismarck",
     "tags": [
       "realpolitik",
       "pragmatismo"
     ],
     "difficulty": 5,
     "spiciness": 0,
-    "hint_short": "Politica tedesca del XIX secolo",
-    "hint_more": "Cancelliere prussiano soprannominato 'Cancelliere di ferro', architetto dell'unificazione tedesca e maestro della Realpolitik, noto per aver affermato che 'la politica è l'arte del possibile'.",
-    "ambiguity_note": "Le opzioni includono Cavour (unificatore italiano) e Machiavelli (teorico del potere), entrambi associati al pragmatismo politico. Churchill è fuorviante perché è del XX secolo.",
+    "hint_short": "Europa, 1867",
+    "hint_more": "Diceva che contano solo «sangue e ferro», non i discorsi, le feste popolari e i canti.",
+    "ambiguity_note": "La formula esatta non è documentata: quella riportata da un giornalista è «la politica è la dottrina del possibile». Già nel 1875 una rivista attribuiva «arte del possibile» a Dahlmann, non a lui.",
     "language_orig": "DE",
-    "context": "Nella Germania del XIX secolo, Bismarck sviluppò la Realpolitik, una filosofia politica basata sul pragmatismo. Credeva che la politica dovesse adattarsi alla realtà, non agli ideali, privilegiando il possibile sull'ideale."
+    "context": "L'11 agosto 1867, a Berlino, disse a un giornalista della «St. Petersburgische Zeitung» che la politica è «die Lehre vom Möglichen», la dottrina del possibile. Il colloquio uscì solo nel 1876. La versione con «arte» gli fu attribuita quando era ancora vivo."
   },
   {
     "id": "q6",
@@ -144,8 +144,8 @@
       "Heinrich Himmler"
     ],
     "correctIndex": 0,
-    "year_or_period": "1873 (origine) → 1933–45 (uso nazista)",
-    "source_title": "Romanzo 'Arbeit macht frei' (1873) - Origine della frase",
+    "year_or_period": "1873",
+    "source_title": "Arbeit macht frei (1873), titolo del romanzo",
     "source_link": "https://en.wikipedia.org/wiki/Arbeit_macht_frei",
     "tags": [
       "nazismo",
@@ -154,15 +154,15 @@
     ],
     "difficulty": 7,
     "spiciness": 2,
-    "hint_short": "Storia tedesca del XX secolo",
-    "hint_more": "Autore tedesco del XIX secolo che scrisse un romanzo dal titolo 'Arbeit macht frei', frase che venne poi utilizzata come slogan sui cancelli dei campi di concentramento nazisti.",
-    "ambiguity_note": "Le opzioni includono Hitler, Goebbels e Himmler, tutti leader nazisti. La frase è associata ai campi di concentramento, ma l'autore originale (Diefenbach) non aveva intenzioni malvagie.",
+    "hint_short": "Germania, 1873",
+    "hint_more": "Filologo, pastore e bibliotecario a Francoforte. È il titolo di un suo romanzo su giocatori d'azzardo e truffatori.",
+    "ambiguity_note": "Chi l'ha resa tristemente celebre non è chi l'ha scritta: il romanzo precede di sessant'anni i campi di concentramento nazisti.",
     "language_orig": "DE",
-    "context": "Nel 1873, Diefenbach scrisse un romanzo dal titolo 'Arbeit macht frei' per celebrare la dignità del lavoro. La frase fu poi appropriata dai nazisti e posta sui cancelli dei campi di concentramento come strumento di propaganda ingannevole."
+    "context": "È il titolo di un romanzo del 1873 in cui giocatori d'azzardo e truffatori ritrovano la virtù lavorando. Riecheggia il Vangelo di Giovanni: «la verità vi farà liberi». L'SS Theodor Eicke lo volle all'ingresso di Dachau, e Rudolf Höss lo copiò ad Auschwitz."
   },
   {
     "id": "q7",
-    "quote": "Meglio vivere un giorno da leoni che cent'anni da pecora.",
+    "quote": "È meglio vivere un giorno da leone che cento anni da pecora.",
     "author": "Ignazio Pisciotta",
     "choices": [
       "Ignazio Pisciotta",
@@ -171,21 +171,21 @@
       "Ottaviano Augusto"
     ],
     "correctIndex": 0,
-    "year_or_period": "XIX secolo",
-    "source_title": "Opere di Ignazio Pisciotta (XIX secolo)",
+    "year_or_period": "1918",
+    "source_title": "Scritta sul muro di una casa a Sant'Andrea di Barbarana (1918)",
     "source_link": "https://it.wikipedia.org/wiki/Ignazio_Pisciotta",
     "tags": [
-      "letteratura",
-      "poesia",
-      "filosofia"
+      "guerra",
+      "coraggio",
+      "motti"
     ],
     "difficulty": 4,
     "spiciness": 1,
-    "hint_short": "Generale e scultore italiano",
-    "hint_more": "Generale e scultore italiano del XIX secolo, noto anche per la frase «Tutti eroi! O il Piave, o tutti accoppati!».",
-    "ambiguity_note": "Le opzioni includono Mussolini e D'Annunzio, entrambi noti per il loro culto del coraggio e dell'eroismo. Augusto è fuorviante perché è dell'antichità. La frase è associata al fascismo ma l'autore originale non era fascista.",
+    "hint_short": "Fronte del Piave, 1918",
+    "hint_more": "Tenente dei bersaglieri e scultore, aveva perso la mano destra in Libia.",
+    "ambiguity_note": "Attribuzione tradizionale: lui dipinse la scritta, ma il motto è più antico, forse un proverbio arabo. Poi lo usò Mussolini in un discorso.",
     "language_orig": "IT",
-    "context": "Nell'Italia del XIX secolo, Pisciotta sviluppò una filosofia basata sul culto del coraggio e dell'eroismo. Credeva che una vita breve ma intensa fosse preferibile a una lunga ma insignificante, celebrando il valore dell'azione audace."
+    "context": "Nel 1918, durante la battaglia del Solstizio, la dipinse sul muro di una casa bombardata a Sant'Andrea di Barbarana, vicino al Piave. È sua anche «Tutti eroi! O il Piave, o tutti accoppati!». Di quella del leone, invece, non amava parlare."
   },
   {
     "id": "q8",
@@ -199,7 +199,7 @@
     ],
     "correctIndex": 0,
     "year_or_period": "2010",
-    "source_title": "POWER (2010) - My Beautiful Dark Twisted Fantasy",
+    "source_title": "POWER (2010), da «My Beautiful Dark Twisted Fantasy»",
     "source_link": "https://en.wikipedia.org/wiki/Power_(Kanye_West_song)",
     "tags": [
       "musica",
@@ -208,15 +208,15 @@
     ],
     "difficulty": 6,
     "spiciness": 1,
-    "hint_short": "Musica hip-hop contemporanea",
-    "hint_more": "Rapper e produttore musicale americano, noto per i suoi album 'My Beautiful Dark Twisted Fantasy' e per aver spesso affrontato temi di potere e celebrità nei suoi testi.",
-    "ambiguity_note": "Le opzioni includono Nietzsche (filosofo del potere) e Machiavelli (teorico del potere), entrambi associati al tema. Elon Musk è fuorviante perché è un imprenditore moderno. Kanye critica il potere che lui stesso possiede.",
-    "language_orig": "IT",
-    "context": "Nell'America del 2010, Kanye West sviluppò una filosofia critica del potere e della celebrità attraverso l'hip-hop. Credeva che il potere assoluto corrompesse inevitabilmente, anche chi lo possedeva, trasformando la musica in critica sociale."
+    "hint_short": "Stati Uniti, 2010",
+    "hint_more": "È il verso di una canzone registrata alle Hawaii. Dichiarò che c'erano volute cinquemila ore.",
+    "ambiguity_note": "È un verso tradotto: in inglese dice «No one man should have all that power».",
+    "language_orig": "EN",
+    "context": "È in «POWER», primo singolo dell'album «My Beautiful Dark Twisted Fantasy». Lo registrò alle Hawaii, dove si era ritirato dopo lo scandalo degli MTV Awards 2009, quando aveva interrotto Taylor Swift. La base campiona i King Crimson."
   },
   {
     "id": "q9",
-    "quote": "Mostrati debole quando sei forte, e forte quando sei debole.",
+    "quote": "Quando sei capace, fingi di essere incapace. Quando sei attivo, fingi di essere inattivo.",
     "author": "Sun Tzu",
     "choices": [
       "Sun Tzu",
@@ -226,8 +226,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "VI sec. a.C. (attribuzione tradizionale)",
-    "source_title": "L'arte della guerra (VI sec. a.C.)",
-    "source_link": "https://en.wikipedia.org/wiki/The_Art_of_War",
+    "source_title": "L'arte della guerra, capitolo 1",
+    "source_link": "https://it.wikiquote.org/wiki/Sun_Tzu",
     "tags": [
       "strategia",
       "guerra",
@@ -235,11 +235,11 @@
     ],
     "difficulty": 4,
     "spiciness": 0,
-    "hint_short": "Strategia militare antico",
-    "hint_more": "Stratega militare cinese del VI secolo a.C., autore del celebre trattato 'L'arte della guerra', considerato uno dei più influenti manuali di strategia mai scritti.",
-    "ambiguity_note": "Le opzioni includono Musashi (samurai giapponese), Napoleone e Mao, tutti strategi militari. La frase è attribuita a Sun Tzu ma potrebbe essere di autori successivi. L'inganno come strategia è universale.",
-    "language_orig": "IT",
-    "context": "Nella Cina del VI secolo a.C., Sun Tzu sviluppò una filosofia militare basata sull'inganno strategico. Credeva che la guerra si vincesse con l'intelligenza, non con la forza bruta, trasformando l'inganno in scienza militare."
+    "hint_short": "Asia orientale",
+    "hint_more": "Dal XII secolo si dubita che sia esistito. Nel 1972 il suo libro riemerse da una tomba, su listelli di bambù.",
+    "ambiguity_note": "La versione più nota, «Mostrati debole quando sei forte», è una parafrasi. Anche l'autore è incerto: gli studiosi cinesi ne discutono dal XII secolo.",
+    "language_orig": "ZH",
+    "context": "È nel primo capitolo de «L'arte della guerra», dove le operazioni militari sono «un Tao di stratagemmi». L'elenco continua: «Quando sei vicino, fingi di essere lontano». Nel 1972, a Yinqueshan, il testo è riemerso su listelli di bambù da tombe del II secolo a.C."
   },
   {
     "id": "q10",
@@ -253,8 +253,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1933",
-    "source_title": "First Inaugural Address (1933)",
-    "source_link": "https://en.wikipedia.org/wiki/First_inauguration_of_Franklin_D._Roosevelt",
+    "source_title": "Discorso d'insediamento, 4 marzo 1933",
+    "source_link": "https://it.wikiquote.org/wiki/Franklin_Delano_Roosevelt",
     "tags": [
       "politica",
       "crisi",
@@ -262,11 +262,11 @@
     ],
     "difficulty": 4,
     "spiciness": 0,
-    "hint_short": "Politica americana del XX secolo",
-    "hint_more": "Presidente americano che guidò il paese durante la Grande Depressione e la Seconda guerra mondiale, noto per i suoi 'Fireside Chats' e per aver istituito il New Deal.",
-    "ambiguity_note": "Le opzioni includono JFK, Churchill e MLK, tutti leader carismatici. La frase è diventata famosa ma FDR non fu il primo a usarla. Il concetto di 'paura della paura' è universale.",
-    "language_orig": "IT",
-    "context": "Nell'America del 1933, durante la Grande Depressione, FDR sviluppò una filosofia politica basata sulla psicologia di massa. Credeva che la paura fosse il vero nemico, non la crisi economica, e che vincere la paura fosse il primo passo per risolvere i problemi."
+    "hint_short": "Washington, 4 marzo 1933",
+    "hint_more": "Era il suo primo giorno di mandato, con circa un lavoratore su quattro disoccupato.",
+    "ambiguity_note": "La frase è sua, l'idea è più antica: pensieri simili si trovano in Seneca, Montaigne, Bacone e Thoreau.",
+    "language_orig": "EN",
+    "context": "È all'inizio del primo discorso da presidente, preparato con Raymond Moley: 1.883 parole, una ventina di minuti. Quella paura la descrive subito: «terrore senza nome, irragionevole, ingiustificato», che paralizza gli sforzi per ripartire."
   },
   {
     "id": "q11",
@@ -280,19 +280,19 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1926",
-    "source_title": "Lettera a Max Born (1926)",
-    "source_link": "https://en.wikipedia.org/wiki/God_does_not_play_dice",
+    "source_title": "Lettera a Max Born, 4 dicembre 1926",
+    "source_link": "https://it.wikiquote.org/wiki/Dio_non_gioca_a_dadi",
     "tags": [
       "fisica",
       "filosofia della scienza"
     ],
     "difficulty": 2,
     "spiciness": 0,
-    "hint_short": "Fisica del XX secolo",
-    "hint_more": "Fisico tedesco naturalizzato americano, autore della teoria della relatività, che espresse scetticismo verso l'interpretazione probabilistica della meccanica quantistica nelle sue lettere con Max Born.",
-    "ambiguity_note": "Le opzioni includono Sant'Agostino (teologo) e Schrödinger (fisico quantistico), entrambi associati al determinismo. Adam Smith è fuorviante perché è un economista. Einstein si sbagliava sulla meccanica quantistica.",
+    "hint_short": "Una lettera del 1926",
+    "hint_more": "L'anno dopo Niels Bohr gli rispose che non spettava a loro dire come deve andare il mondo.",
+    "ambiguity_note": "Forma popolare. Nella lettera scrive del «Grande Vecchio»: «sono convinto che questi non gioca a dadi col mondo».",
     "language_orig": "DE",
-    "context": "Nella Germania del 1926, Einstein sviluppò una filosofia della scienza basata sul determinismo. Credeva che l'universo fosse governato da leggi deterministiche, non probabilistiche, rifiutando l'interpretazione probabilistica della meccanica quantistica."
+    "context": "Lo scrisse al fisico Max Born: la meccanica quantistica è «degna di ogni rispetto», ma non svela «il segreto del Grande Vecchio». Secondo Heisenberg, nel 1927 Bohr ribatté: «non tocca a noi dire a Dio come deve far andare il mondo»."
   },
   {
     "id": "q12",
@@ -305,9 +305,9 @@
       "Voltaire"
     ],
     "correctIndex": 0,
-    "year_or_period": "1513",
-    "source_title": "Il Principe (1513), cap. XVII",
-    "source_link": "https://it.wikipedia.org/wiki/Il_Principe",
+    "year_or_period": "1513 (stampato nel 1532)",
+    "source_title": "Il Principe, capitolo XVII",
+    "source_link": "https://it.wikiquote.org/wiki/Niccol%C3%B2_Machiavelli",
     "tags": [
       "politica",
       "potere",
@@ -315,11 +315,11 @@
     ],
     "difficulty": 3,
     "spiciness": 1,
-    "hint_short": "Pensiero politico rinascimentale",
-    "hint_more": "Politico e filosofo fiorentino del Rinascimento, autore de 'Il Principe', considerato il fondatore del pensiero politico moderno per il suo realismo e la separazione tra etica e politica.",
-    "ambiguity_note": "Le opzioni includono Hobbes (teorico del potere) e Cesare Borgia (modello di Machiavelli), entrambi associati al tema. Voltaire è fuorviante perché è dell'Illuminismo. Machiavelli si basava sull'osservazione della politica fiorentina.",
+    "hint_short": "Italia, 1513",
+    "hint_more": "Il libro uscì a stampa cinque anni dopo la sua morte.",
+    "ambiguity_note": "Manca la condizione. Il testo aggiunge «quando s'abbi a mancare dell'un de' duoi»: vale se non si possono avere entrambe le cose.",
     "language_orig": "IT",
-    "context": "Nell'Italia rinascimentale del 1513, Machiavelli sviluppò una filosofia politica basata sul realismo. Credeva che governare significasse controllare le emozioni, privilegiando la paura (più stabile) sull'amore (più volubile)."
+    "context": "Per il capitolo XVII de «Il Principe» l'ideale sarebbe essere amati e temuti insieme. Se bisogna scegliere, meglio il timore, ma senza farsi odiare. Per questo il principe non tocchi i beni dei sudditi: «gli uomini dimenticano piuttosto la morte del padre, che la perdita del patrimonio»."
   },
   {
     "id": "q13",
@@ -342,15 +342,15 @@
     ],
     "difficulty": 2,
     "spiciness": 1,
-    "hint_short": "Letteratura inglese del XX secolo",
-    "hint_more": "Scrittore inglese del Novecento, autore di '1984' e 'La fattoria degli animali', noto per le sue critiche al totalitarismo e per aver coniato termini come 'Grande Fratello' e 'Neolingua'.",
-    "ambiguity_note": "Le opzioni includono Huxley (autore di 'Il mondo nuovo') e Marx (teorico del comunismo), entrambi associati al tema dell'uguaglianza. Malcolm X è fuorviante perché è un attivista per i diritti civili. Orwell critica l'ipocrisia del potere.",
+    "hint_short": "Inghilterra, 1945",
+    "hint_more": "Una bomba volante gli distrusse la casa: il manoscritto fu ripescato dalle macerie.",
+    "ambiguity_note": "Nessun dubbio sull'attribuzione. Nel romanzo però non parla l'autore: è la regola imposta dai maiali.",
     "language_orig": "EN",
-    "context": "Nell'Inghilterra del 1945, Orwell sviluppò una filosofia politica basata sulla critica del totalitarismo. Credeva che il potere corrompesse anche i principi più nobili, trasformando l'uguaglianza in ipocrisia attraverso la satira."
+    "context": "Nel finale de «La fattoria degli animali» è l'unico comandamento rimasto, al posto dei sette della rivolta. Il libro faticò a uscire: quattro editori lo rifiutarono, e T. S. Eliot, per Faber, lo giudicò «trotzkista». Arrivò in libreria il 17 agosto 1945."
   },
   {
     "id": "q14",
-    "quote": "Donna non si nasce: lo si diventa.",
+    "quote": "Donne non si nasce, lo si diventa.",
     "author": "Simone de Beauvoir",
     "choices": [
       "Simone de Beauvoir",
@@ -361,7 +361,7 @@
     "correctIndex": 0,
     "year_or_period": "1949",
     "source_title": "Il secondo sesso (1949)",
-    "source_link": "https://it.wikipedia.org/wiki/Il_secondo_sesso",
+    "source_link": "https://it.wikiquote.org/wiki/Simone_de_Beauvoir",
     "tags": [
       "femminismo",
       "filosofia",
@@ -369,11 +369,11 @@
     ],
     "difficulty": 5,
     "spiciness": 1,
-    "hint_short": "Filosofia francese del XX secolo",
-    "hint_more": "Filosofa francese esistenzialista, compagna di Sartre, autrice de 'Il secondo sesso', considerata una delle fondatrici del pensiero femminista moderno.",
-    "ambiguity_note": "Le opzioni includono Woolf, Arendt e Wollstonecraft, tutte femministe. La frase è diventata famosa ma il concetto esisteva già. De Beauvoir lo sistematizzò in una teoria filosofica completa.",
+    "hint_short": "Francia, 1949",
+    "hint_more": "Il libro vendette circa 22.000 copie in una settimana. Nel 1956 il Vaticano lo mise all'Indice.",
+    "ambiguity_note": "Attribuzione certa. L'originale è al singolare: «On ne naît pas femme: on le devient».",
     "language_orig": "FR",
-    "context": "Nella Francia del 1949, De Beauvoir sviluppò una filosofia femminista basata sull'esistenzialismo. Credeva che l'identità di genere fosse una costruzione sociale, non biologica, liberando le donne dalla determinazione naturale."
+    "context": "È ne «Il secondo sesso». La frase dopo spiega che cosa intende: «Nessun destino biologico, psichico, economico definisce l'aspetto che riveste in seno alla società la femmina dell'uomo». A definirlo, scrive, sono la storia e la civiltà."
   },
   {
     "id": "q15",
@@ -387,7 +387,7 @@
     ],
     "correctIndex": 0,
     "year_or_period": "III–II sec. a.C.",
-    "source_title": "Asinaria (III-II sec. a.C.), v. 495",
+    "source_title": "Asinaria, v. 495",
     "source_link": "https://it.wikipedia.org/wiki/Homo_homini_lupus",
     "tags": [
       "latino",
@@ -396,11 +396,11 @@
     ],
     "difficulty": 7,
     "spiciness": 0,
-    "hint_short": "Letteratura latina antica",
-    "hint_more": "Commediografo latino del III-II secolo a.C., autore di commedie come 'Asinaria', dove scrive 'Lupus est homo homini, non homo, quom qualis sit non novit' (v. 495). La forma sintetica 'Homo homini lupus' è un adattamento posteriore, reso celebre da Hobbes nel 'Leviatano'.",
-    "ambiguity_note": "Le opzioni includono Hobbes (che rese famosa la forma sintetica nel 'Leviatano') e Seneca (filosofo stoico), entrambi associati al pessimismo. Cicerone è fuorviante. L'originale plautino è più articolato: 'Lupus est homo homini, non homo, quom qualis sit non novit' — l'uomo è lupo per l'altro uomo quando non ne conosce la natura.",
+    "hint_short": "Roma repubblicana",
+    "hint_more": "In scena la dice un mercante che non vuole consegnare del denaro a uno sconosciuto.",
+    "ambiguity_note": "Il verso completo è «lupus est homo homini, non homo, quom qualis sit non novit». La forma breve è posteriore; Hobbes riprese l'idea nella dedica del «De cive».",
     "language_orig": "LA",
-    "context": "Nell'Asinaria (v. 495), commedia del III-II secolo a.C., Plauto mette in bocca a un personaggio la frase 'Lupus est homo homini, non homo, quom qualis sit non novit': l'uomo è un lupo per l'altro uomo, finché non lo conosce. La forma sintetica e aforistica 'Homo homini lupus' fu canonizzata secoli dopo da Thomas Hobbes nel 'Leviatano' (1651) come emblema della guerra di tutti contro tutti allo stato di natura."
+    "context": "Nell'«Asinaria» un mercante deve pagare degli asini, ma non si fida di chi ha davanti. Fa bene: è uno schiavo che si finge l'amministratore. L'uomo è un lupo, dice, finché non sai chi è. Erasmo raccolse il proverbio negli «Adagia», nel 1500."
   },
   {
     "id": "q16",
@@ -413,9 +413,9 @@
       "Jean-Jacques Rousseau"
     ],
     "correctIndex": 0,
-    "year_or_period": "1670",
-    "source_title": "Pensieri (1670)",
-    "source_link": "https://it.wikipedia.org/wiki/Pensieri_(Pascal)",
+    "year_or_period": "1670 (postumo)",
+    "source_title": "Pensieri, n. 277 (ed. Brunschvicg)",
+    "source_link": "https://it.wikiquote.org/wiki/Blaise_Pascal",
     "tags": [
       "filosofia",
       "fede",
@@ -423,11 +423,11 @@
     ],
     "difficulty": 5,
     "spiciness": 0,
-    "hint_short": "Filosofia francese del XVII secolo",
-    "hint_more": "Matematico e filosofo francese, inventore della calcolatrice meccanica, noto per i suoi 'Pensieri' e per aver difeso la fede cristiana contro il razionalismo cartesiano.",
-    "ambiguity_note": "Le opzioni includono Descartes (razionalista) e Rousseau (romantico), entrambi associati al tema ragione/sentimento. Voltaire è fuorviante perché è un illuminista. Pascal difendeva la fede contro il razionalismo.",
+    "hint_short": "Francia, Seicento",
+    "hint_more": "A 18 anni iniziò a costruire una macchina per fare i conti: il padre lavorava alle tasse.",
+    "ambiguity_note": "Sembra un motto romantico, ma parla di fede. Il pensiero seguente dice: «Il cuore, e non la ragione, sente Dio».",
     "language_orig": "FR",
-    "context": "Nella Francia del 1670, Pascal sviluppò una filosofia basata sulla limitazione della ragione. Credeva che esistessero verità che solo il cuore poteva conoscere, difendendo la fede cristiana contro il razionalismo cartesiano."
+    "context": "Viene dagli appunti per una difesa del cristianesimo che Pascal non finì: morì a Parigi nel 1662, a 39 anni. Altri riordinarono i foglietti e li pubblicarono nel 1670 con il titolo di «Pensieri»."
   },
   {
     "id": "q17",
@@ -441,7 +441,7 @@
     ],
     "correctIndex": 0,
     "year_or_period": "I sec. a.C.",
-    "source_title": "De Legibus (I sec. a.C.), III, 3, 8",
+    "source_title": "De legibus, III, 8",
     "source_link": "https://it.wikipedia.org/wiki/Salus_populi_suprema_lex_esto",
     "tags": [
       "diritto",
@@ -450,11 +450,11 @@
     ],
     "difficulty": 7,
     "spiciness": 0,
-    "hint_short": "Diritto romano antico",
-    "hint_more": "Oratore e politico romano del I secolo a.C., autore di 'De Legibus', noto per le sue orazioni contro Catilina e per aver difeso la repubblica romana contro Cesare.",
-    "ambiguity_note": "Le opzioni includono Cesare (rivale di Cicerone) e Tacito (storico), entrambi associati al tema del potere. Sant'Agostino è fuorviante perché è un teologo cristiano. Cicerone difendeva la repubblica contro Cesare.",
+    "hint_short": "Roma, I secolo a.C.",
+    "hint_more": "Sta in un codice immaginario, scritto apposta in un latino antiquato.",
+    "ambiguity_note": "Nel testo riguarda i consoli al comando: «Ollis salus populi suprema lex esto», per loro sia questa la legge suprema.",
     "language_orig": "LA",
-    "context": "Nell'antica Roma del I secolo a.C., Cicerone sviluppò una filosofia politica basata sul diritto naturale. Credeva che la salvezza del popolo fosse la legge suprema, trasformando la politica in giurisprudenza e difendendo la repubblica contro il cesarismo."
+    "context": "Nel «De legibus» Cicerone immagina le leggi di uno Stato ideale. Questa tocca ai consoli in guerra, che non prendono ordini da nessuno. Diciassette secoli dopo Locke la mise in epigrafe al «Secondo trattato sul governo». Oggi è il motto del Missouri."
   },
   {
     "id": "q18",
@@ -468,8 +468,8 @@
     ],
     "correctIndex": 1,
     "year_or_period": "399 a.C.",
-    "source_title": "Apologia di Socrate (trascritta da Platone)",
-    "source_link": "https://it.wikipedia.org/wiki/Apologia_di_Socrate_(Platone)",
+    "source_title": "Platone, Apologia di Socrate, 38a",
+    "source_link": "https://it.wikiquote.org/wiki/Socrate",
     "tags": [
       "filosofia",
       "etica",
@@ -477,11 +477,11 @@
     ],
     "difficulty": 7,
     "spiciness": 0,
-    "hint_short": "Filosofo ateniese del V secolo a.C.",
-    "hint_more": "Filosofo greco del V secolo a.C., maestro di Platone, noto per il metodo socratico e per aver pronunciato questa frase durante il suo processo nel 399 a.C.",
-    "ambiguity_note": "Le opzioni includono Platone (allievo di Socrate), Aristotele (allievo di Platone) e Epicuro (filosofo successivo), tutti associati alla filosofia greca. La frase è attribuita a Socrate ma è stata trascritta da Platone.",
+    "hint_short": "Atene, 399 a.C.",
+    "hint_more": "Parla ai giudici che lo hanno appena dichiarato colpevole.",
+    "ambiguity_note": "La conosciamo solo attraverso Platone, che la riporta nell'«Apologia». In italiano cambia da una traduzione all'altra.",
     "language_orig": "EL",
-    "context": "Nell'Atene del V secolo a.C., Socrate sviluppò una filosofia basata sulla ricerca continua della verità. Credeva che una vita senza ricerca intellettuale non fosse degna di essere vissuta, trasformando la filosofia in pratica esistenziale."
+    "context": "È già stato giudicato colpevole e si discute la pena. Qualcuno potrebbe chiedergli di andare in esilio e starsene zitto: risponde che non può, e spiega perché con questa frase. Poi propone una multa: una mina, che gli amici fanno salire a trenta."
   },
   {
     "id": "q19",
@@ -494,9 +494,9 @@
       "Woodrow Wilson"
     ],
     "correctIndex": 0,
-    "year_or_period": "1901",
-    "source_title": "Big Stick ideology (1901)",
-    "source_link": "https://en.wikipedia.org/wiki/Big_Stick_ideology",
+    "year_or_period": "1900-1901",
+    "source_title": "Lettera a Henry L. Sprague (1900) e discorso in Minnesota (1901)",
+    "source_link": "https://en.wikipedia.org/wiki/Big_stick_ideology",
     "tags": [
       "diplomazia",
       "politica estera",
@@ -504,11 +504,11 @@
     ],
     "difficulty": 6,
     "spiciness": 0,
-    "hint_short": "Politica americana del XX secolo",
-    "hint_more": "Presidente americano del primo Novecento, noto per la sua politica del 'Big Stick' e per aver promosso la costruzione del Canale di Panama.",
-    "ambiguity_note": "Le opzioni includono Thatcher (Iron Lady) e Churchill (leader di guerra), entrambi associati al tema della forza. Wilson è fuorviante perché è un idealista. Roosevelt combinava diplomazia e minaccia militare.",
+    "hint_short": "Stati Uniti, 1901",
+    "hint_more": "La disse in pubblico da vicepresidente. Quattro giorni dopo spararono al presidente.",
+    "ambiguity_note": "Lui la presentava come un proverbio dell'Africa occidentale, ma ci sono poche prove che lo sia.",
     "language_orig": "EN",
-    "context": "Nell'America del 1901, Roosevelt sviluppò una filosofia diplomatica basata sulla 'Big Stick ideology'. Credeva che la pace si mantenesse con la minaccia credibile della forza, combinando diplomazia e potenza militare."
+    "context": "La scrive in una lettera del 26 gennaio 1900, quando è governatore di New York. Il 2 settembre 1901, da vicepresidente, la ripete alla fiera del Minnesota. Il 6 un anarchico spara a McKinley, che muore il 14: Roosevelt diventa presidente."
   },
   {
     "id": "q20",
@@ -521,9 +521,9 @@
       "Max Weber"
     ],
     "correctIndex": 0,
-    "year_or_period": "1843–1844",
-    "source_title": "Per la critica della filosofia del diritto di Hegel (1843-1844)",
-    "source_link": "https://it.wikipedia.org/wiki/L%27oppio_dei_popoli",
+    "year_or_period": "1844",
+    "source_title": "Per la critica della filosofia del diritto di Hegel. Introduzione (1844)",
+    "source_link": "https://it.wikiquote.org/wiki/Karl_Marx",
     "tags": [
       "filosofia",
       "religione",
@@ -531,11 +531,11 @@
     ],
     "difficulty": 2,
     "spiciness": 1,
-    "hint_short": "Filosofia tedesca del XIX secolo",
-    "hint_more": "Filosofo tedesco del XIX secolo, autore del 'Manifesto del Partito Comunista' insieme a Engels, noto per la sua critica del capitalismo e per aver influenzato il pensiero socialista.",
-    "ambiguity_note": "Le opzioni includono Lenin (rivoluzionario marxista) e Weber (sociologo della religione), entrambi associati al tema. Kant è fuorviante perché è un filosofo morale. Marx critica la religione come strumento di oppressione.",
+    "hint_short": "Una piccola rivista, 1844",
+    "hint_more": "Poco prima la chiama «il sospiro della creatura oppressa».",
+    "ambiguity_note": "Nel testo è «l'oppio del popolo» («das Opium des Volkes»). L'immagine non era nuova: l'avevano già usata Novalis e Heine.",
     "language_orig": "DE",
-    "context": "Nella Germania del 1843-1844, Marx sviluppò una filosofia critica della religione basata sul materialismo storico. Credeva che la religione fosse un oppio che addormentava le coscienze dei popoli, impedendo la ribellione sociale."
+    "context": "Uscì nel febbraio 1844 su una rivista da mille copie, che Marx curava con Arnold Ruge. Prima dell'oppio scrive: «La religione è il sospiro della creatura oppressa, il sentimento di un mondo senza cuore». La frase diventò famosa solo negli anni Trenta del Novecento."
   },
   {
     "id": "q21",
@@ -549,8 +549,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1776",
-    "source_title": "La ricchezza delle nazioni (1776)",
-    "source_link": "https://it.wikipedia.org/wiki/La_ricchezza_delle_nazioni",
+    "source_title": "La ricchezza delle nazioni (1776), libro I, cap. 2",
+    "source_link": "https://it.wikiquote.org/wiki/Adam_Smith",
     "tags": [
       "economia",
       "mercati",
@@ -558,11 +558,11 @@
     ],
     "difficulty": 6,
     "spiciness": 0,
-    "hint_short": "Economia del XVIII secolo",
-    "hint_more": "Filosofo scozzese del XVIII secolo, considerato il padre dell'economia moderna, autore de 'La ricchezza delle nazioni' e teorico della 'mano invisibile' del mercato.",
-    "ambiguity_note": "Le opzioni includono Locke (teorico dei diritti naturali) e Kant (filosofo morale), entrambi associati al tema dell'interesse. Voltaire è fuorviante perché è un illuminista francese. Smith teorizzò la 'mano invisibile' del mercato.",
+    "hint_short": "Scozia, 1776",
+    "hint_more": "Visse con la madre fino alla morte di lei. La prima edizione del libro andò esaurita in sei mesi.",
+    "ambiguity_note": "Attribuzione certa. In italiano le parole cambiano un po' da una traduzione all'altra.",
     "language_orig": "EN",
-    "context": "Nella Scozia del 1776, Smith sviluppò una filosofia economica basata sull'interesse personale. Credeva che l'egoismo individuale producesse benessere collettivo attraverso la 'mano invisibile' del mercato, trasformando l'interesse privato in bene pubblico."
+    "context": "È all'inizio de «La ricchezza delle nazioni», dove Smith spiega perché gli uomini scambiano. Continua così: ci rivolgiamo «non alla loro umanità, ma al loro amor proprio», e non parliamo mai dei nostri bisogni, ma dei loro vantaggi."
   },
   {
     "id": "q22",
@@ -604,7 +604,7 @@
     "correctIndex": 0,
     "year_or_period": "1950",
     "source_title": "Computing Machinery and Intelligence (1950)",
-    "source_link": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+    "source_link": "https://it.wikiquote.org/wiki/Alan_Turing",
     "tags": [
       "informatica",
       "intelligenza artificiale",
@@ -612,11 +612,11 @@
     ],
     "difficulty": 5,
     "spiciness": 0,
-    "hint_short": "Informatica del XX secolo",
-    "hint_more": "Matematico britannico del XX secolo, considerato il padre dell'informatica, noto per aver decifrato il codice Enigma durante la Seconda guerra mondiale e per aver teorizzato l'intelligenza artificiale.",
-    "ambiguity_note": "Le opzioni includono Sun Yat-sen (rivoluzionario cinese) e Sun Tzu (stratega antico), entrambi associati al tema della visione. Wiener è fuorviante perché è un cibernetico. Turing scrisse questo mentre lavorava sull'intelligenza artificiale.",
+    "hint_short": "Inghilterra, 1950",
+    "hint_more": "È l'ultima riga dell'articolo che propone il «gioco dell'imitazione».",
+    "ambiguity_note": "Attribuzione certa. Non è una massima sulla vita: parla di come costruire macchine capaci di imparare.",
     "language_orig": "EN",
-    "context": "Nell'Inghilterra del 1950, Turing sviluppò una filosofia della ricerca basata sull'umiltà intellettuale. Credeva che l'ignoranza non fosse un limite ma un'opportunità, trasformando l'incertezza in creatività scientifica per l'intelligenza artificiale."
+    "context": "Chiude l'articolo uscito su «Mind» nel 1950, quello che si apre chiedendo se le macchine possano pensare. Poco prima Turing si domanda da dove cominciare: dagli scacchi, oppure insegnando a una macchina a capire e parlare l'inglese."
   },
   {
     "id": "q24",
@@ -630,8 +630,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1905",
-    "source_title": "The Life of Reason (1905)",
-    "source_link": "https://en.wikipedia.org/wiki/George_Santayana",
+    "source_title": "La vita della ragione (1905), vol. I",
+    "source_link": "https://it.wikiquote.org/wiki/George_Santayana",
     "tags": [
       "storia",
       "memoria",
@@ -639,11 +639,11 @@
     ],
     "difficulty": 6,
     "spiciness": 0,
-    "hint_short": "Filosofia americana del XX secolo",
-    "hint_more": "Filosofo spagnolo naturalizzato americano, autore de 'La vita della ragione', noto per questa celebre massima sulla memoria storica che è stata ripresa da molti politici e storici.",
-    "ambiguity_note": "Le opzioni includono Churchill (che citava spesso questa frase) e Arendt (filosofa della storia), entrambi associati al tema della memoria storica. Orwell è fuorviante perché è un romanziere. Santayana era spagnolo naturalizzato americano.",
+    "hint_short": "Stati Uniti, 1905",
+    "hint_more": "Arrivò in America a otto anni, ma tenne per sempre il passaporto spagnolo.",
+    "ambiguity_note": "Attribuzione certa. Nel testo non parla di guerre o dittature, ma di come si impara dall'esperienza.",
     "language_orig": "EN",
-    "context": "Nell'America del 1905, Santayana sviluppò una filosofia della storia basata sulla memoria. Credeva che l'oblio del passato condannasse inevitabilmente alla ripetizione degli errori, trasformando l'esperienza storica in saggezza filosofica."
+    "context": "È nel primo volume de «La vita della ragione». La riga prima dice che dove l'esperienza non si conserva «l'infanzia è perpetua»: il progresso, per Santayana, dipende dalla capacità di trattenere, non dal cambiare."
   },
   {
     "id": "q25",
@@ -657,8 +657,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1970",
-    "source_title": "On Violence (1970)",
-    "source_link": "https://en.wikipedia.org/wiki/On_Violence",
+    "source_title": "Sulla violenza (1970)",
+    "source_link": "https://en.wikiquote.org/wiki/Hannah_Arendt",
     "tags": [
       "politica",
       "potere",
@@ -666,11 +666,11 @@
     ],
     "difficulty": 5,
     "spiciness": 1,
-    "hint_short": "Filosofia politica del XX secolo",
-    "hint_more": "Filosofa tedesca naturalizzata americana, allieva di Heidegger, nota per le sue analisi sul totalitarismo e per aver distinto tra potere, violenza e autorità nel pensiero politico moderno.",
-    "ambiguity_note": "Le opzioni includono Fanon (teorico della violenza rivoluzionaria) e Weber (sociologo del potere), entrambi associati al tema. Gandhi è fuorviante perché è un pacifista. Arendt distingueva tra potere (consenso) e violenza (coercizione).",
+    "hint_short": "Stati Uniti, 1970",
+    "hint_more": "Il saggio fu poi ristampato in un libro sulle crisi della repubblica americana.",
+    "ambiguity_note": "Attribuzione certa. Va contro l'idea comune: per l'autrice violenza e potere sono opposti.",
     "language_orig": "EN",
-    "context": "Nell'America del 1970, Arendt sviluppò una filosofia politica basata sulla distinzione tra potere e violenza. Credeva che il potere fosse basato sul consenso, mentre la violenza fosse solo coercizione, trasformando la politica in teoria del consenso."
+    "context": "È nel saggio «On Violence». La tesi sta in un'altra riga: «Potere e violenza sono opposti; dove l'uno domina in modo assoluto, l'altra è assente». Nel 1972 il saggio entrò in «Crises of the Republic», accanto a quello sui Pentagon Papers."
   },
   {
     "id": "q26",
@@ -684,7 +684,7 @@
     ],
     "correctIndex": 0,
     "year_or_period": "47 a.C.",
-    "source_title": "Commentarii (47 a.C.) - Formula trionfale",
+    "source_title": "Svetonio, Vita di Cesare, 37; Plutarco, Vita di Cesare, 50",
     "source_link": "https://it.wikipedia.org/wiki/Veni,_vidi,_vici",
     "tags": [
       "roma",
@@ -693,11 +693,11 @@
     ],
     "difficulty": 1,
     "spiciness": 0,
-    "hint_short": "Storia romana antica",
-    "hint_more": "Generale e politico romano del I secolo a.C., noto per aver attraversato il Rubicone, per le sue conquiste in Gallia e per aver pronunciato questa frase dopo una rapida vittoria in Asia Minore.",
-    "ambiguity_note": "Le opzioni includono Augusto (successore di Cesare) e Alessandro Magno (altro conquistatore), entrambi associati al tema della conquista. Cicerone è fuorviante perché è un oratore, non un generale. Cesare scrisse questa frase dopo una rapida vittoria.",
+    "hint_short": "Zela, nell'attuale Turchia",
+    "hint_more": "Annunciava così una guerra finita in cinque giorni.",
+    "ambiguity_note": "Le fonti sono posteriori e non concordano: per Plutarco era in una lettera a un amico, per Appiano in una al Senato, per Svetonio su un cartello del trionfo.",
     "language_orig": "LA",
-    "context": "Nell'antica Roma del 47 a.C., durante la guerra civile contro Pompeo, Cesare sviluppò una filosofia militare basata sulla velocità e l'efficacia. Dopo la vittoria di Zela contro Farnace II del Ponto, pronunciò questa frase per comunicare la rapidità del successo. Credeva che la vittoria si ottenesse con rapidità e precisione, trasformando la guerra in arte della comunicazione attraverso la retorica."
+    "context": "Il 2 agosto del 47 a.C. Cesare sconfisse a Zela Farnace, re del Ponto. Svetonio racconta che nel trionfo fece sfilare un cartello con queste tre parole: non elencava le imprese, come gli altri, ma diceva quanto era stato veloce."
   },
   {
     "id": "q27",
@@ -711,8 +711,8 @@
     ],
     "correctIndex": 0,
     "year_or_period": "1964",
-    "source_title": "Understanding Media (1964)",
-    "source_link": "https://en.wikipedia.org/wiki/The_medium_is_the_message",
+    "source_title": "Gli strumenti del comunicare (1964), capitolo 1",
+    "source_link": "https://it.wikipedia.org/wiki/Gli_strumenti_del_comunicare",
     "tags": [
       "media",
       "comunicazione",
@@ -720,11 +720,11 @@
     ],
     "difficulty": 6,
     "spiciness": 0,
-    "hint_short": "Teoria della comunicazione del XX secolo",
-    "hint_more": "Teorico canadese della comunicazione del XX secolo, noto per aver studiato l'impatto dei media sulla società e per aver coniato la celebre frase 'il mezzo è il messaggio'.",
-    "ambiguity_note": "Le opzioni includono Postman (critico dei media) e Stalin/Marx (teorici del controllo), entrambi associati al tema della comunicazione. La frase è diventata famosa ma il concetto esisteva già. McLuhan era canadese.",
-    "language_orig": "IT",
-    "context": "Nel Canada del 1964, McLuhan sviluppò una teoria della comunicazione basata sull'impatto dei media. Credeva che il medium non trasportasse solo contenuti ma plasmasse la mente, trasformando la comunicazione in teoria della cultura."
+    "hint_short": "Canada, 1964",
+    "hint_more": "Tre anni dopo, raccontano gli eredi, un refuso cambiò il titolo di un suo libro. Gli piacque, e lo lasciò.",
+    "ambiguity_note": "In italiano circola anche come «Il medium è il messaggio». «The Medium Is the Massage» è invece il titolo del libro del 1967.",
+    "language_orig": "EN",
+    "context": "È il titolo del primo capitolo de «Gli strumenti del comunicare». L'esempio è la lampadina: non ha un contenuto, come un giornale o un programma TV, eppure cambia la vita delle persone, perché crea spazi dove ci sarebbe solo buio."
   },
   {
     "id": "q28",
