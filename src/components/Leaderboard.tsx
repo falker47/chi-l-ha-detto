@@ -1,12 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import { leaderboardApi, LeaderboardApiError, readCache, writeCache, localUpsert, type LeaderboardData, type LeaderboardEntry } from '../lib/leaderboard';
-import { THEME_TEXT, formatPoints, openThemes } from '../lib/modes';
+import { heroArt } from '../lib/art';
+import { MODES, THEME_TEXT, formatPoints, openThemes } from '../lib/modes';
 import { emptyLeaderboard, leaderboardKey, type Mode, type Theme } from '../../shared/leaderboard';
 import { Icon, Segmented } from './ui';
 
+// Corona d'alloro del primo posto: due rami simmetrici di foglie
+const LAUREL = [1, -1].flatMap((side) => Array.from({ length: 13 }, (_, k) => {
+  const outer = k % 2 === 0; // foglie alterne, fuori e dentro il ramo
+  const row = Math.floor(k / 2);
+  const angle = 100 - row * 24;
+  const [radians, radius, tilt, scale] = [(angle * Math.PI) / 180, outer ? 37 : 35, outer ? 24 : -30, (outer ? 1 : 0.8) - row * 0.045];
+  const x = 50 + side * radius * Math.cos(radians);
+  const y = 50 + radius * Math.sin(radians);
+  const turn = side === 1 ? angle - 90 + tilt : 270 - angle - tilt;
+  return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${scale.toFixed(2)})`;
+}));
+
+const formatDate = (timestamp: string) => new Date(timestamp).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+// Un nome lungo senza spazi può andare a capo dopo le virgole
+const breakable = (name: string) => name.replace(/,/g, ',\u200b');
+
 interface LeaderboardProps {
   onClose: () => void;
-  mode: Mode; // classifica da cui si parte: quella scelta nel menu o quella appena giocata
+  mode: Mode; // classifica da cui si parte: quella dell'ultima partita
   theme: Theme;
   currentStreak?: number;
   currentScore?: number;
@@ -212,98 +229,126 @@ const Leaderboard: React.FC<LeaderboardProps> = ({ onClose, mode, theme, current
   };
 
   const currentModeLeaderboard = getCurrentLeaderboard();
-  const { name: themeName, level, modes } = THEME_TEXT[showTheme];
-  const isLevels = showMode === 'eracle';
+  const { level, modes } = THEME_TEXT[showTheme];
+  const places = [0, 1, 2, 3, 4].map((index) => {
+    const entry = loading ? undefined : currentModeLeaderboard[index];
+    if (!entry) return { place: index + 1, name: loading ? '' : 'Libero' };
+    const isNew = 'isTemporary' in entry;
+    return {
+      place: index + 1,
+      name: breakable(entry.name),
+      result: {
+        count: entry.streak,
+        unit: showMode === 'achille' ? 'di fila' : (entry.streak === 1 ? level.one : level.many).toLowerCase(),
+        points: `${formatPoints(entry.score)} punti`,
+        date: isNew ? 'Nuovo record' : formatDate(entry.timestamp),
+        isNew,
+      },
+    };
+  });
 
   return (
-    <div className="appear fixed inset-0 z-50 flex items-center justify-center bg-deep/80 p-2 md:p-4">
-      <div role="dialog" aria-modal="true" aria-labelledby="leaderboard-title" className="flex max-h-full w-full max-w-xl flex-col overflow-y-auto rounded-2xl border border-line bg-night p-4 md:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 id="leaderboard-title" className="text-2xl font-semibold leading-8 md:text-[28px]">Classifica {modes[showMode].name}</h2>
-            <p className="text-soft">{themeName}, Top 5</p>
+    <div role="dialog" aria-modal="true" aria-labelledby="leaderboard-title" className="top5 appear" data-mode={showMode}>
+      <img key={heroArt(showTheme, showMode)} src={heroArt(showTheme, showMode)} alt="" className="top5-art appear" />
+
+      <header className="top5-head">
+        <h2 id="leaderboard-title">Top 5<span className="sr-only"> {modes[showMode].name}</span></h2>
+        <button onClick={onClose} aria-label="Chiudi" className="btn-quiet top5-close"><Icon name="close" size={20} /></button>
+        <div className="top5-picks">
+          <Segmented
+            label="Modalità"
+            className="grid-cols-2"
+            options={MODES.map((value) => ({ value, label: modes[value].name }))}
+            value={showMode}
+            onChange={setShowMode}
+          />
+          {openThemes.length > 1 && (
+            <Segmented
+              label="Tema"
+              options={openThemes.map((value) => ({ value, label: THEME_TEXT[value].name }))}
+              value={showTheme}
+              onChange={setShowTheme}
+            />
+          )}
+        </div>
+      </header>
+
+      {/* Form per salvare nuovo record */}
+      {showSaveForm && showsPlayed && (
+        <div className="top5-save">
+          <div className="top5-save-text">
+            <h3>Sei nella Top 5</h3>
+            <label htmlFor="player-name">Inserisci il tuo nome per confermare il record</label>
           </div>
-          <button onClick={onClose} aria-label="Chiudi" className="link -mr-3 -mt-1 h-11 w-11 shrink-0 justify-center">
-            <Icon name="close" size={20} />
+          <input
+            id="player-name"
+            type="text"
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
+            placeholder="Il tuo nome"
+            maxLength={20}
+            onKeyDown={(e) => e.key === 'Enter' && handleSaveRecord()}
+          />
+          <button onClick={handleSaveRecord} disabled={!playerName.trim() || saving} className="btn shrink-0 px-4">
+            {saving ? 'Salvo' : 'Conferma'}
           </button>
         </div>
+      )}
 
-        {openThemes.length > 1 && (
-          <Segmented
-            label="Tema"
-            className="mt-4"
-            options={openThemes.map((value) => ({ value, label: THEME_TEXT[value].name }))}
-            value={showTheme}
-            onChange={setShowTheme}
-          />
-        )}
-        <Segmented
-          label="Modalità"
-          className={`${openThemes.length > 1 ? 'mt-2' : 'mt-4'} shrink-0 grid-cols-2`}
-          options={(['eracle', 'achille'] as const).map((value) => ({ value, label: modes[value].name }))}
-          value={showMode}
-          onChange={setShowMode}
-        />
+      {error && <p role="alert" className="top5-note text-brick">{error}</p>}
+      {loading && <p role="status" className="sr-only">Carico la classifica</p>}
+      {!loading && currentModeLeaderboard.length === 0 && <p className="top5-note">Nessun record ancora, il primo posto è libero</p>}
 
-        {/* Form per salvare nuovo record */}
-        {showSaveForm && showsPlayed && (
-          <div className="mt-4 rounded-xl bg-raised p-3 md:p-4">
-            <h3 className="text-base font-semibold text-gold">Sei nella Top 5</h3>
-            <label htmlFor="player-name" className="text-soft">Inserisci il tuo nome per confermare il record</label>
-            <div className="mt-2 flex gap-2">
-              <input
-                id="player-name"
-                type="text"
-                value={playerName}
-                onChange={(e) => setPlayerName(e.target.value)}
-                placeholder="Il tuo nome"
-                className="h-12 min-w-0 flex-1 rounded-[10px] border border-line bg-deep px-3 text-base text-cream placeholder:text-muted"
-                maxLength={20}
-                onKeyDown={(e) => e.key === 'Enter' && handleSaveRecord()}
-              />
-              <button onClick={handleSaveRecord} disabled={!playerName.trim() || saving} className="btn shrink-0 px-4 disabled:bg-night">
-                {saving ? 'Salvo' : 'Conferma'}
-              </button>
+      {/* Il podio sale a ogni cambio di classifica; i gradini restano anche mentre carica o se un posto è libero */}
+      <ol key={`${showTheme}-${showMode}`} className="podium" aria-busy={loading}>
+        {places.slice(0, 3).map(({ place, name, result }) => (
+          <li key={place} className="step" data-place={place} data-new={result?.isNew || undefined}>
+            <div className="step-who">
+              {place === 1 ? (
+                <span className="crown">
+                  <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    {LAUREL.map((transform) => <path key={transform} transform={transform} d="M0 0C5 -6 13 -6 19 0C13 5 5 5 0 0Z" />)}
+                  </svg>
+                  1
+                </span>
+              ) : (
+                <span className="coin">{place}</span>
+              )}
+              <span className="step-name" data-long={name.length > 10 || undefined} data-free={!result || undefined}>{name}</span>
+              {result && <span className="step-date">{result.date}</span>}
             </div>
-          </div>
-        )}
-
-        {error && <p role="alert" className="mt-4 text-brick">{error}</p>}
-
-        {/* Altezza di cinque righe anche mentre carica o se è vuota, così la finestra non salta */}
-        <ol className="mt-3 min-h-[280px]" aria-busy={loading}>
-          {loading ? (
-            <li className="py-4 text-soft">Carico la classifica</li>
-          ) : currentModeLeaderboard.length === 0 ? (
-            <li className="py-4 text-soft">Nessun record ancora, il primo posto è libero</li>
-          ) : (
-            currentModeLeaderboard.map((entry, index) => {
-              const isTemporary = 'isTemporary' in entry;
-              return (
-                <li key={isTemporary ? 'temp' : entry.id} className={`flex h-14 items-center gap-3 border-b border-line last:border-0 ${isTemporary ? 'text-gold' : ''}`}>
-                  <span className={`w-6 font-read text-2xl tabular-nums ${index === 0 || isTemporary ? 'text-gold' : 'text-soft'}`}>{index + 1}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-base font-semibold leading-6">{entry.name}</span>
-                    <span className="block text-xs text-soft">
-                      {isTemporary ? 'Nuovo record' : new Date(entry.timestamp).toLocaleDateString('it-IT')}
-                    </span>
-                  </span>
-                  <span className="text-right tabular-nums">
-                    <span className="block text-base font-semibold leading-6">
-                      {isLevels ? `${entry.streak} ${(entry.streak === 1 ? level.one : level.many).toLowerCase()}` : `Streak ${entry.streak}`}
-                    </span>
-                    <span className="block text-xs text-soft">{formatPoints(entry.score)} punti</span>
-                  </span>
-                </li>
-              );
-            })
-          )}
-        </ol>
-
-        <p className="mt-2 text-xs text-muted">
-          In ordine di {isLevels ? `${level.many.toLowerCase()} ${level.passedMany}` : 'streak raggiunta'}, poi di punteggio
-        </p>
-      </div>
+            <div className="step-block">
+              <svg className="meander" aria-hidden="true">
+                <pattern id={`meander-${place}`} width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M0 21H21V5H6V15H14V10" fill="none" stroke="#0b1129" strokeOpacity="0.62" strokeWidth="2.6" />
+                </pattern>
+                <rect width="100%" height="26" fill={`url(#meander-${place})`} />
+              </svg>
+              {result && (
+                <p>
+                  <span className="step-count">{result.count}</span>
+                  <span className="step-unit">{result.unit}</span>
+                  <span className="step-points">{result.points}</span>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <ol className="runners" start={4}>
+        {places.slice(3).map(({ place, name, result }) => (
+          <li key={place} data-new={result?.isNew || undefined}>
+            <span className="runner-place">{place}</span>
+            <span className="runner-name" data-free={!result || undefined}>{name}</span>
+            {result && (
+              <span className="runner-result">
+                <strong>{result.count} {result.unit}</strong>
+                {result.points}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 };

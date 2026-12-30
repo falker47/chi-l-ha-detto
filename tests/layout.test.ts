@@ -80,9 +80,32 @@ const VIOLATIONS = `(() => { ${HELPERS}
   return out;
 })()`;
 
-// Nella home nessuna scritta delle modalità resta tagliata.
-const HOME = `[...document.querySelectorAll('.mode')].filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
-  .map((el) => 'scritta tagliata: ' + el.textContent)`;
+// Sugli eroi (menu e fine tutorial) ogni scritta sta nella sua metà e il titolo non la copre.
+const HEROES = `(() => {
+  const title = document.querySelector('.menu-title')?.getBoundingClientRect();
+  return [...document.querySelectorAll('.hero-body > *')].filter((el) => {
+    const r = el.getBoundingClientRect(), hero = el.closest('.hero').getBoundingClientRect();
+    if (!r.width) return false;
+    const covered = title && r.top < title.bottom && r.bottom > title.top && r.left < title.right && r.right > title.left;
+    return covered || el.scrollWidth > el.clientWidth + 1 || r.left < hero.left || r.right > hero.right || r.top < hero.top || r.bottom > hero.bottom;
+  }).map((el) => 'scritta tagliata o coperta: ' + el.textContent);
+})()`;
+
+// Sul podio il primo è il più alto, poi secondo e terzo; nomi e punti stanno nel loro spazio.
+const PODIUM = `(() => {
+  const out = [];
+  const box = (el) => el.getBoundingClientRect();
+  const steps = [...document.querySelectorAll('.step')];
+  const tops = steps.map((el) => box(el.querySelector('.step-block')).top);
+  if (steps.length !== 3 || !(tops[0] < tops[1] && tops[1] < tops[2])) out.push('gradini del podio in ordine sbagliato: ' + tops.map(Math.round));
+  const head = box(document.querySelector('.podium')).top;
+  for (const el of steps) {
+    if (box(el).top < head - 1) out.push('nome sopra il podio: ' + el.textContent);
+    const result = el.querySelector('.step-block p');
+    if (result && box(result).bottom > box(el).bottom + 1) out.push('punti fuori dal gradino: ' + el.textContent);
+  }
+  return out;
+})()`;
 
 const js = JSON.stringify;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -118,39 +141,57 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     }
     for (const v of found) failures.push(`${where} ${state}: ${v}`);
   };
+  const measure = async (state: string, expression: string) => {
+    for (const v of await page.evaluate<string[]>(expression)) failures.push(`${where} ${state}: ${v}`);
+  };
   const openMenu = async () => {
     await page.goto(baseURL);
-    await shows('Inizia la partita');
-    await until(`!document.body.textContent.includes("Preparando l'epica")`, 'la fine del caricamento');
+    await shows('^Gioca con Eracle$');
   };
   const startGame = async (mode: string) => {
     await openMenu();
-    await click('button', mode);
-    await click('button', 'Inizia la partita');
+    await click('button', `^Gioca con ${mode}$`);
     await until(`!!document.querySelector('blockquote')`, 'la domanda', 20000);
   };
 
   try {
     await openMenu();
     await check('menu');
-    for (const name of ['Eracle', 'Achille']) {
-      await click('button', name);
-      await check(`menu, ${name} scelta`);
-    }
-    for (const v of await page.evaluate<string[]>(HOME)) failures.push(`${where} menu: ${v}`);
+    await measure('menu', HEROES);
+    // Tutorial: si prova un volto sbagliato, quello giusto e ogni aiuto, fino alla scelta dell'eroe
     await click('button', 'Tutorial');
-    await shows('^Tutorial$');
-    const tabs = await page.evaluate<number>(`document.querySelectorAll('[role="tab"]').length`);
-    for (let i = 0; i < Math.max(tabs, 1); i++) {
-      if (tabs) await page.evaluate(`document.querySelectorAll('[role="tab"]')[${i}].click()`);
-      await check(tabs ? `tutorial, scheda ${i + 1}` : 'tutorial');
+    await shows('^Leggi la frase$');
+    await check('tutorial, passo 1');
+    await click('button', '^Avanti$');
+    await shows("^Scegli chi l'ha detta$");
+    for (const name of ['Alessandro Magno', 'Gaio Giulio Cesare']) {
+      await click('.face', name);
+      await check(`tutorial, tocca ${name}`);
     }
+    await click('button', '^Avanti$');
+    await shows('^Batti il tempo$');
+    await check('tutorial, passo 3');
+    await click('button', '^Avanti$');
+    await shows('^Fatti aiutare$');
+    for (const name of ['50/50', 'Hint', 'Super Hint', '2nd Chance']) {
+      await click('.aid', `^${name}$`);
+      await check(`tutorial, aiuto ${name}`);
+    }
+    await click('button', '^Avanti$');
+    await shows('^Scegli il tuo eroe$');
+    await check('tutorial, passo 5');
+    await measure('tutorial, passo 5', HEROES);
+    await click('button', '^Gioca con Achille$');
+    await until(`!!document.querySelector('blockquote.speech') && !document.querySelector('.tutorial')`, 'la partita aperta dal tutorial', 20000);
+
     await openMenu();
     await click('button', 'Top 5');
     for (const name of ['Achille', 'Eracle']) {
       await click('[role="dialog"] button', `^${name}$`);
-      await shows(`^Classifica ${name}$`);
+      await shows(`^Top 5 ${name}$`);
+      await until(`document.querySelectorAll('.step-count').length === 3`, 'il podio');
       await check(`classifica ${name} dal menu`);
+      await measure(`classifica ${name} dal menu`, PODIUM);
     }
 
     await startGame('Eracle');
@@ -171,9 +212,10 @@ async function checkViewport(browser: NonNullable<Awaited<ReturnType<typeof laun
     await check('Eracle, risultato');
     await shows('Sei nella Top 5');
     await check('Eracle, classifica con salvataggio');
+    await measure('Eracle, classifica con salvataggio', PODIUM);
     // A fine partita si sfoglia anche l'altra Top 5; il modulo torna con la classifica giocata
     await click('[role="dialog"] button', '^Achille$');
-    await shows('^Classifica Achille$');
+    await shows('^Top 5 Achille$');
     if (await page.evaluate(`!!document.querySelector('#player-name')`)) failures.push(`${where}: salvataggio visibile nella classifica non giocata`);
     await click('[role="dialog"] button', '^Eracle$');
     await shows('Sei nella Top 5');

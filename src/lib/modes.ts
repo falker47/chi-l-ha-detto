@@ -4,11 +4,14 @@ import type { Mode, Theme } from '../../shared/leaderboard';
 // «eracle» è la modalità a livelli con gli aiuti, «achille» quella infinita.
 export type GameMode = 'classic' | 'millionaire';
 export const toMode = (gameMode: GameMode): Mode => (gameMode === 'millionaire' ? 'eracle' : 'achille');
+export const toGameMode = (mode: Mode): GameMode => (mode === 'eracle' ? 'millionaire' : 'classic');
+export const MODES = ['eracle', 'achille'] as const satisfies readonly Mode[]; // nell'ordine in cui si mostrano
 
 // Una tappa della modalità a livelli, con le parole già concordate
 const FATICA = { one: 'Fatica', many: 'Fatiche', at: 'alla fatica', passed: 'superata', passedMany: 'superate', all: 'tutte le fatiche', climb: "Continua la scalata verso l'Olimpo" };
 const LIVELLO: typeof FATICA = { one: 'Livello', many: 'Livelli', at: 'al livello', passed: 'superato', passedMany: 'superati', all: 'tutti i livelli', climb: 'Continua la scalata' };
 
+// «about» è la descrizione estesa: oggi nessuna schermata la mostra
 interface ModeText { name: string; tagline: string; about: string }
 interface ThemeText { name: string; level: typeof FATICA; levels: number; modes: Record<Mode, ModeText> }
 
@@ -81,6 +84,14 @@ export const THEME_TEXT: Record<Theme, ThemeText> = {
       },
     },
   },
+};
+
+// I numeri di una modalità, come li mostrano menu e tutorial
+export const modeFacts = (theme: Theme, mode: Mode) => {
+  const { level, levels } = THEME_TEXT[theme];
+  return mode === 'eracle'
+    ? [{ value: String(levels), label: level.many.toLowerCase() }, { value: '60', label: 'secondi' }, { value: '4', label: 'aiuti' }]
+    : [{ value: '∞', label: 'domande' }, { value: '45', label: 'secondi' }, { value: '0', label: 'aiuti' }];
 };
 
 // Temi giocabili: menu, tutorial e classifica mostrano solo questi. Quando un tema è pronto si aggiunge qui
